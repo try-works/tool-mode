@@ -1,0 +1,28 @@
+# M4a red episode — R23 tier-1 loader / router / digest replace (task-127)
+
+Command (from `D:/DEV/tool-mode/dsh-tool-mode`):
+```
+npx tsx --test packages/dsh-tool-mode/tests/task-router.test.ts packages/dsh-tool-mode/tests/task-router-tier2.test.ts packages/dsh-tool-mode/tests/task-router-digest.test.ts
+```
+
+Result: tests 5, pass 2, fail 3 (two suites could not import the not-yet-written modules; the digest replace test failed on the unchanged Use line). The pass cases are the controls (no task shape keeps the Use line; disabled stays empty).
+
+Key verbatim failures:
+```
+✖ replace mode emits exactly one Task shape directive and no Use line
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  + 'Use workflow_lang_counts (stored lang_counts) — Count words per language.\n' +
+  +   'Completed without a recorded error: 10 uses, undefined failures across 2 sessions (NaN% failed).'
+  - 'Task shape: language — try lang_detect first.'
+  at packages\dsh-tool-mode\tests\task-router-digest.test.ts:28:12
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '...\src\task-shape-patterns.ts'
+  imported from ...\tests\task-router-tier2.test.ts
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '...\src\task-shape-patterns.ts'
+  imported from ...\tests\task-router.test.ts
+```
+
+Red evidence for the loader/classifier/tier-2 suites is the absent modules; the digest suite
+shows the real behavioural red: with a router hint the builder still renders the R14 `Use`
+line and no `Task shape:` directive.

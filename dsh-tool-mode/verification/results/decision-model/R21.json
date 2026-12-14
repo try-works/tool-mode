@@ -1,0 +1,65 @@
+{
+  "requirementId": "R21",
+  "requirement": "R21 native batching",
+  "status": "PASS (live direct host measurement). The snapshot probe harness is BLOCKED on the prepared-asset cache, recorded separately.",
+  "implemented": [
+    "decision_batch schemas/manifest/implementation; one call -> ordered atomic rows; >100 and caller-threshold refused",
+    "scripts/probe-decision-batch.mjs with --check; now classifies an unprepared-asset snapshot as BLOCKED, not a batch FAIL"
+  ],
+  "tests": [
+    "packages/extension-laya/tests/decision-batch.test.ts"
+  ],
+  "liveMeasurement": {
+    "recordedAt": "2026-11-23T19:35+08:00",
+    "method": "call the live host's registered decision_batch through the agent's bound Tool Mode tool (not the snapshot harness)",
+    "hostVersion": "0.7.5",
+    "extensionVersion": "2.1.0",
+    "contractVersion": "1.1.0",
+    "items": 60,
+    "rows": 60,
+    "idsOrdered": true,
+    "rowsWithNumericMargin": 60,
+    "elapsedMs": 14687,
+    "budgetMs": 120000,
+    "threshold": null,
+    "probabilityKind": "model_probability",
+    "thresholdNote": "threshold is null because the reviewed R19 abstainMargin config is not active; this does not affect R21 mechanics",
+    "failureArm": {
+      "item": {
+        "id": "invalid-empty-prompt",
+        "prompt": ""
+      },
+      "refused": true,
+      "rowsReturned": 0,
+      "message": "value violates the decision_batch input schema: /items/0/prompt must NOT have fewer than 1 characters"
+    },
+    "rerunOn076": {
+      "recordedAt": "2026-11-23T22:37+08:00",
+      "hostVersion": "0.7.6",
+      "extensionVersion": "2.1.0",
+      "items": 60,
+      "rows": 60,
+      "idsOrdered": true,
+      "rowsWithNumericMargin": 60,
+      "elapsedMs": 10960,
+      "budgetMs": 120000,
+      "threshold": null,
+      "note": "second live run after the 0.7.6 restart; the failure arm was not repeated in this run"
+    }
+  },
+  "probeHarness": {
+    "artifact": "decision-batch-probe.json",
+    "status": "BLOCKED",
+    "reason": "the snapshot host cannot resolve the live prepared-assets cache: text-backbone was not prepared (ASSET_SOURCE_UNAVAILABLE). The live host has it prepared and the direct measurement above ran."
+  },
+  "evidence": [
+    "red/m2-r21-batch.log",
+    "green/m2-r21-batch.log",
+    "decision-batch-probe.json (snapshot harness: BLOCKED on prepared assets)",
+    "liveMeasurement above (60 rows in 14.687 s on 0.7.5, failure arm refused; rerun on 0.7.6: 60 rows in 10.960 s)"
+  ],
+  "remaining": [
+    "the snapshot probe should inherit or prepare the asset cache before it can reproduce the live result"
+  ],
+  "recordedAt": "2026-11-23"
+}

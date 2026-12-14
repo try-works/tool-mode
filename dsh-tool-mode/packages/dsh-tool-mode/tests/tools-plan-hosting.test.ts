@@ -693,7 +693,14 @@ describe('the host serves tools_plan through the frozen-snapshot pipeline, end t
     const ctx = await mountPlugin({ extensionStore: storeDir })
 
     // Give the restore chain time to attempt publication and record the refusal.
-    await new Promise(resolve => setTimeout(resolve, 600))
+    // Poll to a bounded deadline: the lifecycle's async rollback can land after the
+    // publication refusal, and a fixed sleep made the assertion timing-sensitive.
+    const deadline = Date.now() + 10_000
+    let state = store.readProfileState('default').value[0]
+    while (Date.now() < deadline && state?.observedActivation === 'active') {
+      await new Promise(resolve => setTimeout(resolve, 50))
+      state = store.readProfileState('default').value[0]
+    }
     assert.equal(
       ctx.tools.schemas().some(schema => schema.name === 'tools_plan'),
       false,
@@ -704,7 +711,6 @@ describe('the host serves tools_plan through the frozen-snapshot pipeline, end t
       false,
       'the narrow rollback must withdraw the whole extension, not leave a half-published set',
     )
-    const state = store.readProfileState('default').value[0]
     assert.ok(
       state?.observedActivation === 'failed' || state?.observedActivation === 'quarantined',
       `the extension must be failed or quarantined, not ${state?.observedActivation}`,

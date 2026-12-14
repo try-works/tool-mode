@@ -1,0 +1,29 @@
+{
+  "requirementId": "R25",
+  "requirement": "R25 speech/vision on real fixtures",
+  "status": "BLOCKED (live): baseline probe could not activate fixtures while the host owns them; comparison is implemented and refuses to judge",
+  "implemented": [
+    "scripts/probe-speech-vision.mjs (honest BLOCKED/FAIL/PASS)",
+    "scripts/lib/speech-vision-compare.mjs + scripts/compare-speech-vision.mjs: blind expected files (reviewedAt/reviewer/blind:true), required --min-overlap (no default), token F1 / OCR line containment, BLOCKED on missing/non-PASS baseline, missing expected/provenance/threshold; writes speech-vision-comparison.json"
+  ],
+  "probe": {
+    "status": "BLOCKED",
+    "reason": "8 calls attempted, 0 model calls: voz/mirage owned by live PID 18652 (0.7.6); harness-vision has no temp-store record",
+    "lastRun": "2026-11-23T23:24+08:00"
+  },
+  "comparison": {
+    "status": "BLOCKED",
+    "reason": "baseline status BLOCKED + no *.expected.json files (operator must author blind ground truth)"
+  },
+  "evidence": [
+    "speech-vision-baseline.json",
+    "speech-vision-comparison.json",
+    "red/m3-r25-compare.log"
+  ],
+  "remaining": [
+    "disposable profile/restart for the probe",
+    "operator blind expected files (reviewedAt/reviewer/blind:true)",
+    "acceptance run through the comparison CLI"
+  ],
+  "recordedAt": "2026-11-22"
+}

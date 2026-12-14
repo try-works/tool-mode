@@ -1,0 +1,30 @@
+# M4b red episode — R26 cold start + synthesized-rule registry (task-128)
+
+Command (from `D:/DEV/tool-mode/dsh-tool-mode`):
+```
+npx tsx --test packages/dsh-tool-mode/tests/artifact-invariant.test.ts packages/dsh-tool-mode/tests/cold-start-digest.test.ts packages/dsh-tool-mode/tests/adoption-digest-ranking.test.ts
+```
+
+Result: tests 11, pass 8, fail 3. The two new-module suites failed with ERR_MODULE_NOT_FOUND
+(`src/artifact-invariant.ts`, `src/cold-start-digest.ts`); the real behavioural red is the
+zero-usage ranking fallback:
+
+```
+✖ R26 zero-usage fallback: perItem outranks aggregate, never rank-by-zero
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+    [
+  +   'agg',
+  +   'plain',
+      'per',
+  -   'plain',
+  -   'agg'
+    ]
+  actual: [ 'agg', 'plain', 'per' ]
+  expected: [ 'per', 'plain', 'agg' ]
+  at packages\dsh-tool-mode\tests\adoption-digest-ranking.test.ts:112:12
+```
+
+The eight passing cases are the existing R14 ranking controls. After the implementation the
+zero-usage order must be perItem > plain > aggregate, while any use still outranks an unused
+perItem artifact.

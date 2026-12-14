@@ -1,0 +1,66 @@
+# M1a red episode — tool_mode_describe contract attribution (task-112)
+
+Command (run from `D:/DEV/tool-mode/dsh-tool-mode`):
+```
+npx tsx --test packages/dsh-tool-mode/tests/describe-extension-contract.test.ts
+```
+
+Test ids:
+- `M1a — tool_mode_describe attributes the declared contract > reports the extension-local contract for an extension tool, not the built-in standard one`
+- `M1a — tool_mode_describe attributes the declared contract > keeps the built-in contract facts for a host-registered tool`
+
+Result: fail 1, pass 1. The host-tool control passes both before and after the fix (it is the non-regression control).
+
+Failing output (verbatim):
+```
+▶ M1a — tool_mode_describe attributes the declared contract
+  ✖ reports the extension-local contract for an extension tool, not the built-in standard one (2690.4518ms)
+  ✔ keeps the built-in contract facts for a host-registered tool (1660.8118ms)
+✖ M1a — tool_mode_describe attributes the declared contract (4357.0101ms)
+ℹ tests 2
+ℹ suites 1
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8777.5232
+
+✖ failing tests:
+
+test at packages\dsh-tool-mode\tests\describe-extension-contract.test.ts:128:3
+✖ reports the extension-local contract for an extension tool, not the built-in standard one (2690.4518ms)
+  AssertionError [ERR_ASSERTION]: the extension-declared contract id must win over the name-keyed host fact
+  + actual - expected
+
+  + 'decision.test'
+  - '@try-works/fixture-local-contract-attribution/decision_test'
+
+      at TestContext.<anonymous> (D:\DEV\tool-mode\dsh-tool-mode\packages\dsh-tool-mode\tests\describe-extension-contract.test.ts:131:12)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1516:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'decision.test',
+    expected: '@try-works/fixture-local-contract-attribution/decision_test',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+```
+
+Cause confirmed in the RED: the fixture's manifest tool `decision_test` declares
+`@try-works/fixture-local-contract-attribution/decision_test`, but discovery published
+`decision.test` — the name-keyed `hostContractFacts` entry won at
+`packages/dsh-tool-mode/src/discovery-control.ts:166` because the host map is read first.
+
+Expected after the fix: the extension-local contract id for the extension-owned tool, and
+`decision.combine@1.1.0` unchanged for the host tool.
+
+# MUTATION CHECK (2026-11-22, after green)
+# change: reverted contractFactsFor to the original host-map-first expression for ALL names
+# command: npx tsx --test packages/dsh-tool-mode/tests/describe-extension-contract.test.ts
+# result: fail 1, pass 1 — the extension test went RED ("decision.test" instead of the local id);
+#         the host-tool control stayed green; restoring the owned-name branch returned 2/2.
+# A post-fix GREEN capture is in verification/results/decision-model/green/m1a-describe-attribution.log

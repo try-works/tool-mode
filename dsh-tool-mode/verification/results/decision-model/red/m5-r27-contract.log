@@ -1,0 +1,35 @@
+# R27 M5e — RED (additive optional shadow + local contracts 2.1.0)
+# date: 2026-11-22
+# command:
+npx tsx --test packages/extension-laya/tests/decision-shadow-contract.test.ts
+
+# test ids:
+# - the local schemas admit an OPTIONAL shadow:true/absent marker and still reject unknown fields
+# - the builder emits shadow only when explicitly requested true and the gate preserves it
+# - the local contracts are 2.1.0 (batch 1.1.0) and the release identity is 2.1.0
+
+# exit code: 1
+# result: tests 3, pass 0, fail 3
+
+# failures (verbatim, condensed):
+✖ the local schemas admit an OPTIONAL shadow:true/absent marker and still reject unknown fields
+  AssertionError [ERR_ASSERTION]: decision-test.output.json must declare the optional shadow field
+✖ the builder emits shadow only when explicitly requested true and the gate preserves it
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  + undefined
+  - true
+✖ the local contracts are 2.1.0 (batch 1.1.0) and the release identity is 2.1.0
+  AssertionError [ERR_ASSERTION]: '2.0.0' !== '2.1.0'
+
+# interpretation: no shadow field exists in the local schemas/builder, and the local contracts,
+# batch contract and release identity are still 2.0.0/1.0.0/2.0.0.
+
+# MUTATION CHECK (after green) — 2026-11-22
+# command: npx tsx --test packages/extension-laya/tests/decision-shadow-contract.test.ts
+# change: buildLocalDecisionPayload always emitted shadow:true (instead of only when requested)
+# result: tests 3, pass 2, fail 1 (exit 1)
+# failure (verbatim):
+✖ the builder emits shadow only when explicitly requested true and the gate preserves it
+  AssertionError [ERR_ASSERTION]: shadow is absent by default
+# restored the explicit-only emission; focused suite green again (tests 3, pass 3).

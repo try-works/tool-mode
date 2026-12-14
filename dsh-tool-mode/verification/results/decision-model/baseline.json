@@ -1,0 +1,322 @@
+{
+  "schema": "decision-model-m0-baseline",
+  "version": 1,
+  "recordedAt": "2026-11-22T03:28:42.087Z",
+  "recordedBy": "model-map (task-108)",
+  "host": {
+    "listener": {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 3080,
+      "PID": 2392,
+      "Process": "node",
+      "StartTime": "2026-11-22T09:27:03.2759043+08:00",
+      "CommandLine": "node  --import tsx/esm apps/cli/src/bin.ts web --no-open"
+    },
+    "listenerSource": "Get-NetTCPConnection -LocalPort 3080 -State Listen; Get-Process; Win32_Process.CommandLine",
+    "catalogRevision": "17",
+    "catalogRevisionSource": "tool_mode_describe result catalogRevision",
+    "installed": {
+      "dshToolMode": {
+        "version": "0.5.119",
+        "profilePin": "0.5.119",
+        "evidence": [
+          "C:/Users/erikb/.dsh/profiles/web/package.json",
+          "C:/Users/erikb/.dsh/profiles/web/node_modules/@try-works/dsh-tool-mode/package.json"
+        ],
+        "source": "profile package pin + installed package.json"
+      },
+      "toolModeContracts": {
+        "version": "0.1.1",
+        "evidence": [
+          "C:/Users/erikb/.dsh/profiles/web/node_modules/@try-works/dsh-tool-mode/node_modules/@try-works/tool-mode-contracts/package.json"
+        ],
+        "source": "host nested dependency package.json"
+      },
+      "toolModeExtensionSdk": {
+        "version": "0.1.5",
+        "evidence": [
+          "C:/Users/erikb/.dsh/profiles/web/node_modules/@try-works/dsh-tool-mode/node_modules/@try-works/tool-mode-extension-sdk/package.json"
+        ],
+        "source": "host nested dependency package.json"
+      },
+      "extensionLaya": {
+        "deployedVersions": [
+          "1.0.1",
+          "1.0.2",
+          "1.0.3"
+        ],
+        "lockEntries": [
+          {
+            "version": "1.0.1",
+            "installPath": "C:\\Users\\erikb\\.dsh\\profiles\\web\\extensions\\extensions\\@try-works\\extension-laya\\1.0.1",
+            "installedAt": "2026-10-19T10:53:56.260Z"
+          },
+          {
+            "version": "1.0.2",
+            "installPath": "C:\\Users\\erikb\\.dsh\\profiles\\web\\extensions\\extensions\\@try-works\\extension-laya\\1.0.2",
+            "installedAt": "2026-10-20T01:53:23.986Z"
+          },
+          {
+            "version": "1.0.3",
+            "installPath": "C:\\Users\\erikb\\.dsh\\profiles\\web\\extensions\\extensions\\@try-works\\extension-laya\\1.0.3",
+            "installedAt": "2026-10-20T02:13:16.320Z"
+          }
+        ],
+        "activeVersionInferred": "1.0.3",
+        "activeVersionInference": "latest lock entry is 1.0.3; deployment dirs are 1.0.1/1.0.2/1.0.3; no 1.0.4 in lock or deployment; live tool descriptions match 1.0.3 manifest exactly for all three tools",
+        "deployedManifestTools": [
+          {
+            "name": "decision_choose",
+            "contractId": "@try-works/extension-laya/decision_choose",
+            "contractVersion": "1.0.0",
+            "descriptionMatchesLive": true
+          },
+          {
+            "name": "decision_test",
+            "contractId": "@try-works/extension-laya/decision_test",
+            "contractVersion": "1.0.0",
+            "descriptionMatchesLive": true
+          },
+          {
+            "name": "decision_score",
+            "contractId": "@try-works/extension-laya/decision_score",
+            "contractVersion": "1.0.0",
+            "descriptionMatchesLive": true
+          }
+        ],
+        "state": {
+          "installation": "installed",
+          "desiredActivation": "active",
+          "observedActivation": "active",
+          "ownerPid": 2392,
+          "readiness": {
+            "laya": "prepared-cold"
+          },
+          "tools": [
+            {
+              "toolName": "decision_choose",
+              "enabled": true
+            },
+            {
+              "toolName": "decision_test",
+              "enabled": true
+            },
+            {
+              "toolName": "decision_score",
+              "enabled": true
+            }
+          ]
+        },
+        "stateSource": "C:/Users/erikb/.dsh/profiles/web/extensions/profiles/default/state.json",
+        "activeVersionPointer": {},
+        "exactActiveVersion": "UNVERIFIED (state.activeVersions is empty; active version inferred from deployment store + live description match)",
+        "sourcePackageVersion": "1.0.4",
+        "sourceManifestDecisionChooseContract": "decision.choose",
+        "sourcePackageDeployed": false,
+        "sourcePackageEvidence": "D:/DEV/dsh-model-as-tool/node_modules/@try-works/extension-laya/package.json"
+      }
+    }
+  },
+  "liveTools": [
+    {
+      "name": "decision_choose",
+      "callable": true,
+      "bindable": true,
+      "contract": "decision.choose",
+      "contractVersion": "1.0.0",
+      "executionKind": "extension",
+      "description": "Choose one of the caller's options for a stated prompt, over the pinned Laya checkpoint. Returns the chosen option, the per-option scores, and a confidence that is EXPLICITLY UNCALIBRATED (DEC-08) — the upstream model ships uncalibrated logits.",
+      "inputRequired": [
+        "prompt",
+        "options"
+      ],
+      "outputRequired": [
+        "chosen",
+        "confidence",
+        "calibrated",
+        "probabilities",
+        "abstained"
+      ],
+      "outputProperties": [
+        "chosen",
+        "confidence",
+        "calibrated",
+        "answer_confidence",
+        "probabilities",
+        "abstained",
+        "action"
+      ],
+      "semantics": {
+        "scoreKind": "vendor-reported-confidence",
+        "calibrated": false,
+        "emptyInputMeaning": "binding-error",
+        "appliesTo": "stated-decision"
+      },
+      "limits": {
+        "maxOptions": 16
+      },
+      "unsupported": [
+        "Open-ended generation: this contract chooses, it does not compose."
+      ],
+      "sourceCommand": "tool_mode_describe({tools:['decision_choose','decision_test','decision_score']})"
+    },
+    {
+      "name": "decision_test",
+      "callable": true,
+      "bindable": true,
+      "contract": "decision.test",
+      "contractVersion": "1.0.0",
+      "executionKind": "extension",
+      "description": "Answer a stated yes/no question over the pinned Laya checkpoint. The confidence is EXPLICITLY UNCALIBRATED (DEC-08).",
+      "inputRequired": [
+        "prompt"
+      ],
+      "outputRequired": [
+        "decision",
+        "confidence",
+        "calibrated",
+        "probabilities",
+        "abstained"
+      ],
+      "outputProperties": [
+        "decision",
+        "confidence",
+        "calibrated",
+        "probabilities",
+        "abstained",
+        "action"
+      ],
+      "semantics": {
+        "scoreKind": "vendor-reported-confidence",
+        "calibrated": false,
+        "emptyInputMeaning": "binding-error",
+        "appliesTo": "written-text-only"
+      },
+      "limits": {
+        "maxInputCharacters": 32768
+      },
+      "unsupported": [
+        "Testing predicates about content outside the supplied text."
+      ],
+      "sourceCommand": "tool_mode_describe({tools:['decision_choose','decision_test','decision_score']})"
+    },
+    {
+      "name": "decision_score",
+      "callable": true,
+      "bindable": true,
+      "contract": "decision.score",
+      "contractVersion": "1.0.0",
+      "executionKind": "extension",
+      "description": "Score a stated prompt onto one of the caller's ordinal levels over the pinned Laya checkpoint. The confidence is EXPLICITLY UNCALIBRATED (DEC-08).",
+      "inputRequired": [
+        "prompt",
+        "levels"
+      ],
+      "outputRequired": [
+        "score",
+        "confidence",
+        "calibrated",
+        "probabilities",
+        "abstained"
+      ],
+      "outputProperties": [
+        "score",
+        "confidence",
+        "calibrated",
+        "probabilities",
+        "abstained",
+        "action"
+      ],
+      "semantics": {
+        "scoreKind": "bounded-scale-0-10",
+        "calibrated": false,
+        "emptyInputMeaning": "binding-error",
+        "appliesTo": "stated-criterion"
+      },
+      "limits": {
+        "maxOptions": 16
+      },
+      "unsupported": [
+        "Scores outside the declared 0-10 scale."
+      ],
+      "sourceCommand": "tool_mode_describe({tools:['decision_choose','decision_test','decision_score']})"
+    }
+  ],
+  "contractAttribution": {
+    "discoveryReports": [
+      {
+        "name": "decision_choose",
+        "contract": "decision.choose",
+        "contractVersion": "1.0.0"
+      },
+      {
+        "name": "decision_test",
+        "contract": "decision.test",
+        "contractVersion": "1.0.0"
+      },
+      {
+        "name": "decision_score",
+        "contract": "decision.score",
+        "contractVersion": "1.0.0"
+      }
+    ],
+    "deployedManifestDeclares": [
+      {
+        "name": "decision_choose",
+        "contractId": "@try-works/extension-laya/decision_choose",
+        "contractVersion": "1.0.0",
+        "descriptionMatchesLive": true
+      },
+      {
+        "name": "decision_test",
+        "contractId": "@try-works/extension-laya/decision_test",
+        "contractVersion": "1.0.0",
+        "descriptionMatchesLive": true
+      },
+      {
+        "name": "decision_score",
+        "contractId": "@try-works/extension-laya/decision_score",
+        "contractVersion": "1.0.0",
+        "descriptionMatchesLive": true
+      }
+    ],
+    "finding": "The live rows report standard decision.choose/decision.test/decision.score 1.0.0, but their descriptions and output shapes match the deployed extension-local 1.0.3 manifest/schemas. The deployed 1.0.3 manifest declares extension-local contract ids (#Laya/decision_* @1.0.0), not the standard ids; the source 1.0.4 manifest maps decision_choose to decision.choose@1.0.0 but 1.0.4 is not deployed. Treat the effective live payload as extension-local 1.0.3 and the discovery contract attribution as reported-but-not-matching.",
+    "standardContractSource": "packages/tool-mode-contracts/src/contracts/standard.ts:324-427"
+  },
+  "runlogCalibrationFacts": {
+    "source": "D:/DEV/tool-mode-internal/research/artifacts/workflow-learning/runlog.jsonl:197",
+    "rawLine": "{\"at\":\"2026-11-22T02:09:09.474Z\",\"event\":\"calibration\",\"id\":\"E45-laya-trivial\",\"note\":\"RETRO-LOG (measured earlier this session, not logged at the time; added to close an overclaim-audit ledger gap). decision_test on trivial factual probes: 'Is 2+2 equal to 4?' -> yes (0.5277); 'Is the sky green?' -> no (0.5445); 'Is water wet?' -> yes (0.5252) - all 3 CORRECT. Contrast: 'Is Bonjour a French greeting?' -> no (0.52) WRONG; decision_choose on Swedish greeting -> 'Dobry' (Czech) WRONG. So Laya is correct on trivial factual yes/no and wrong on linguistic nuance.\"}",
+    "facts": [
+      {
+        "prompt": "Is 2+2 equal to 4?",
+        "answer": "yes",
+        "confidence": 0.5277,
+        "correct": true
+      },
+      {
+        "prompt": "Is the sky green?",
+        "answer": "no",
+        "confidence": 0.5445,
+        "correct": true
+      },
+      {
+        "prompt": "Is water wet?",
+        "answer": "yes",
+        "confidence": 0.5252,
+        "correct": true
+      },
+      {
+        "prompt": "Is Bonjour a French greeting?",
+        "answer": "no",
+        "confidence": 0.52,
+        "correct": false
+      }
+    ],
+    "additionalFact": "decision_choose on Swedish greeting -> 'Dobry' (Czech) WRONG (same source line)"
+  },
+  "unverified": [
+    "Exact active extension-laya version pointer: state.activeVersions is empty; 1.0.3 is inferred from the deployment store and exact live-description match.",
+    "No model probes were run; accuracy/behavior beyond the recorded discovery rows is not measured.",
+    "model_tools action describe for model id 'laya' returned 'unknown model laya'; the 18 catalog model ids contain no laya entry, so the extension is not discoverable as a catalog model row."
+  ]
+}

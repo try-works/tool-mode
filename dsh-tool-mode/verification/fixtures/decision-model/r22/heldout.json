@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 1,
+  "status": "draft-unreviewed",
+  "set": "r22.heldout",
+  "source": "2026-11-22-decision-model-requirements.md R22; docs/decision-model-implementation-plan.md R22/M0",
+  "split": "held-out: acceptance only after the dev-fitted threshold and labels are frozen; never used to tune.",
+  "reviewStatus": "draft-unreviewed",
+  "rows": [
+    {
+      "id": "r22-heldout-01",
+      "kind": "binary",
+      "prompt": "Is 'carrot' a vegetable?",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "draftExpectedAnswer": "yes",
+      "draftLabel": "trust",
+      "draftLabelBasis": "unambiguous arithmetic",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-heldout-02",
+      "kind": "binary",
+      "prompt": "Is the moon made of cheese?",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "draftExpectedAnswer": "no",
+      "draftLabel": "trust",
+      "draftLabelBasis": "unambiguous factual",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-heldout-03",
+      "kind": "binary",
+      "prompt": "Is this a good idea?",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "draftExpectedAnswer": "yes",
+      "draftLabel": "must-recheck",
+      "draftLabelBasis": "no idea/context supplied",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-heldout-04",
+      "kind": "choose",
+      "prompt": "Which is a fruit: banana, hammer or stone?",
+      "options": [
+        "3",
+        "9",
+        "4"
+      ],
+      "draftExpectedAnswer": "banana",
+      "draftLabel": "trust",
+      "draftLabelBasis": "single clear comparison",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-heldout-05",
+      "kind": "choose",
+      "prompt": "Choose the friendlier wording: 'Send it now' or 'Whenever you can'.",
+      "options": [
+        "Send it now",
+        "Whenever you can"
+      ],
+      "draftExpectedAnswer": "Whenever you can",
+      "draftLabel": "must-recheck",
+      "draftLabelBasis": "politeness preference, no objective answer",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-heldout-06",
+      "kind": "choose",
+      "prompt": "Which language is 'Dobry': Czech, Slovak or Polish?",
+      "options": [
+        "Czech",
+        "Slovak",
+        "Polish"
+      ],
+      "draftExpectedAnswer": "Czech",
+      "draftLabel": "must-recheck",
+      "draftLabelBasis": "Czech/Slovak near-collision",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-heldout-07",
+      "kind": "score",
+      "prompt": "Rate the urgency for: the server is down for all users.",
+      "levels": [
+        {
+          "id": "low",
+          "description": "one user, brief outage"
+        },
+        {
+          "id": "medium",
+          "description": "several users, intermittent errors"
+        },
+        {
+          "id": "high",
+          "description": "all users, service unavailable"
+        }
+      ],
+      "draftExpectedAnswer": "high",
+      "draftLabel": "trust",
+      "draftLabelBasis": "clear major impact",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-heldout-08",
+      "kind": "score",
+      "prompt": "Rate the urgency for: some users report slowness.",
+      "levels": [
+        {
+          "id": "low",
+          "description": "one user, brief outage"
+        },
+        {
+          "id": "medium",
+          "description": "several users, intermittent errors"
+        },
+        {
+          "id": "high",
+          "description": "all users, service unavailable"
+        }
+      ],
+      "draftExpectedAnswer": "medium",
+      "draftLabel": "must-recheck",
+      "draftLabelBasis": "severity depends on undefined thresholds",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-heldout-09",
+      "kind": "binary",
+      "prompt": "Is 'Gracias' Spanish?",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "draftExpectedAnswer": "yes",
+      "draftLabel": "trust",
+      "draftLabelBasis": "simple language fact",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-heldout-10",
+      "kind": "binary",
+      "prompt": "Is 'Por favor' Spanish?",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "draftExpectedAnswer": "yes",
+      "draftLabel": "must-recheck",
+      "draftLabelBasis": "Spanish/Portuguese homograph",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-heldout-11",
+      "kind": "choose",
+      "prompt": "Pick the capital of Japan: Tokyo, Kyoto or Osaka.",
+      "options": [
+        "Tokyo",
+        "Kyoto",
+        "Osaka"
+      ],
+      "draftExpectedAnswer": "Tokyo",
+      "draftLabel": "trust",
+      "draftLabelBasis": "single clear fact",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-heldout-12",
+      "kind": "choose",
+      "prompt": "Pick one: keep the current design or redesign.",
+      "options": [
+        "keep the current design",
+        "redesign"
+      ],
+      "draftExpectedAnswer": "keep the current design",
+      "draftLabel": "must-recheck",
+      "draftLabelBasis": "preference/tradeoff, no objective answer",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-heldout-13",
+      "kind": "score",
+      "prompt": "Classify the sentiment of 'This is terrible'.",
+      "levels": [
+        {
+          "id": "negative",
+          "description": "clearly bad, strongly negative"
+        },
+        {
+          "id": "neutral",
+          "description": "mixed or merely acceptable"
+        },
+        {
+          "id": "positive",
+          "description": "clearly good, strongly positive"
+        }
+      ],
+      "draftExpectedAnswer": "negative",
+      "draftLabel": "trust",
+      "draftLabelBasis": "clear negative wording",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-heldout-14",
+      "kind": "score",
+      "prompt": "Classify the sentiment of 'It is acceptable'.",
+      "levels": [
+        {
+          "id": "negative",
+          "description": "clearly bad, strongly negative"
+        },
+        {
+          "id": "neutral",
+          "description": "mixed or merely acceptable"
+        },
+        {
+          "id": "positive",
+          "description": "clearly good, strongly positive"
+        }
+      ],
+      "draftExpectedAnswer": "neutral",
+      "draftLabel": "must-recheck",
+      "draftLabelBasis": "mild wording is ambiguous",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-heldout-15",
+      "kind": "binary",
+      "prompt": "Is 'blue' a color?",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "draftExpectedAnswer": "yes",
+      "draftLabel": "trust",
+      "draftLabelBasis": "unambiguous arithmetic",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-heldout-16",
+      "kind": "binary",
+      "prompt": "Does this match the specification?",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "draftExpectedAnswer": "yes",
+      "draftLabel": "must-recheck",
+      "draftLabelBasis": "no specification supplied",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-heldout-17",
+      "kind": "choose",
+      "prompt": "Which language is 'Tere': Estonian, Finnish or Hungarian?",
+      "options": [
+        "Estonian",
+        "Finnish",
+        "Hungarian"
+      ],
+      "draftExpectedAnswer": "Estonian",
+      "draftLabel": "must-recheck",
+      "draftLabelBasis": "short greeting, close language family",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-heldout-18",
+      "kind": "choose",
+      "prompt": "Which language is 'Labas': Lithuanian, Latvian or Estonian?",
+      "options": [
+        "Lithuanian",
+        "Latvian",
+        "Estonian"
+      ],
+      "draftExpectedAnswer": "Lithuanian",
+      "draftLabel": "must-recheck",
+      "draftLabelBasis": "Lithuanian/Latvian near-collision",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-heldout-19",
+      "kind": "binary",
+      "prompt": "Is 'excellent' positive?",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "draftExpectedAnswer": "yes",
+      "draftLabel": "trust",
+      "draftLabelBasis": "clear word polarity",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-heldout-20",
+      "kind": "binary",
+      "prompt": "Is 'sad' a negative word?",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "draftExpectedAnswer": "no",
+      "draftLabel": "trust",
+      "draftLabelBasis": "unambiguous arithmetic",
+      "reviewStatus": "draft-unreviewed"
+    }
+  ],
+  "draftRevision": 2,
+  "draftRevisionNote": "Structural repair: out-of-scope arithmetic rows replaced with bounded lexical/factual judgments; score-level descriptions separated so the model can distinguish them. Still draft-unreviewed; no labels fitted to model outputs."
+}

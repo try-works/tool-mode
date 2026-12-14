@@ -1,0 +1,35 @@
+{
+  "requirementId": "R26",
+  "requirement": "R26 cold-start structural digest",
+  "status": "PARTIAL (unit + structural probe); live fresh-install acceptance NOT_RUN",
+  "implemented": [
+    "artifact-invariant closed registry v1 (counts_total, rows_per_input, schema_valid, labels_in_enum, probability_sum_one; bare counts -> no rule)",
+    "cold-start-digest catalog + routing hint + at most one Rule, 'no usage yet', no Use X/counters",
+    "zero-usage perItem>plain>aggregate ranking; structural fallback; empty-store pre-step"
+  ],
+  "tests": [
+    "tests/artifact-invariant.test.ts",
+    "tests/cold-start-digest.test.ts",
+    "tests/adoption-digest-ranking.test.ts"
+  ],
+  "probe": {
+    "status": "PASS (function-level)",
+    "checks": "cold-start-probe.json: proposed mapping refused, reviewed temp routes, catalog line, no hint on proposed, exactly one directive, no usage yet, no Use imperative/counters, no starter artifacts, no invented rule, within budget",
+    "notMeasured": "the prompt-embedded section and the live neutral-task/auto-keep path (needs a restarted host)"
+  },
+  "evidence": [
+    "red/m4-r26-coldstart.log",
+    "green/m5-r24-r27-focused.log",
+    "cold-start-probe.json",
+    "red/r26-digest-system-role.log + green/r26-digest-system-role.log (first-turn digest now a system message, not a fake user turn)"
+  ],
+  "promptInjection": {
+    "defect": "the first-turn digest was appended as a user-role message, so a new session showed the tool catalog as if the operator typed it",
+    "fix": "createSystemMessage(text) in the agent/pre-step hook; the operator's task message is untouched",
+    "test": "tests/adoption-session-prompt.test.ts asserts the appended message role is 'system'"
+  },
+  "remaining": [
+    "live fresh-install neutral-task acceptance: digest in the prompt, routed decision abstains to solver, solver completes, auto-keep records the first artifact"
+  ],
+  "recordedAt": "2026-11-22"
+}

@@ -1,0 +1,22 @@
+{
+  "state": "A payment service will be migrated to a new database engine next quarter; rollback is documented and rehearsed.",
+  "question": "How risky is this migration?",
+  "levels": [
+    {
+      "id": "low",
+      "description": "Routine change with rehearsed rollback."
+    },
+    {
+      "id": "medium",
+      "description": "Non-trivial change, contained blast radius."
+    },
+    {
+      "id": "high",
+      "description": "Wide blast radius, partial rollback."
+    },
+    {
+      "id": "critical",
+      "description": "Irreversible data change."
+    }
+  ]
+}

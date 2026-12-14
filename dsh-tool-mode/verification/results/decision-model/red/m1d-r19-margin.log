@@ -1,0 +1,46 @@
+# R19 M1d — RED (margin gate blocked without a REVIEWED thresholds file)
+# date: 2026-11-22
+# command:
+npx tsx --test packages/extension-laya/tests/decision-margin-abstention.test.ts
+
+# test ids:
+# - refuses the committed PROPOSED config with a named error (never a default)
+# - requires provenance: a reviewed status with a null ReviewedAt is refused
+# - loads a REVIEWED temp fixture and exposes its values
+# - abstains choose/test below the margin and answers at or above it, echoing the threshold
+# - reports a coverage-budget failure when the gate loses more correct rows than reviewed
+# - exposes the gate status BLOCKED on the provider inspection (no silent ungated answer)
+
+# exit code: 1
+# result: tests 6, pass 0, fail 6
+
+# failures (verbatim, condensed):
+✖ refuses the committed PROPOSED config with a named error (never a default)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module ...src\decision-thresholds.ts
+✖ requires provenance: a reviewed status with a null ReviewedAt is refused
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module ...src\decision-thresholds.ts
+✖ loads a REVIEWED temp fixture and exposes its values
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module ...src\decision-thresholds.ts
+✖ abstains choose/test below the margin and answers at or above it, echoing the threshold
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module ...src\decision-thresholds.ts
+✖ reports a coverage-budget failure when the gate loses more correct rows than reviewed
+  AssertionError [ERR_ASSERTION]: pure.ts must export marginGate
+  + actual - expected
+  + 'undefined'
+  - 'function'
+✖ exposes the gate status BLOCKED on the provider inspection (no silent ungated answer)
+  AssertionError [ERR_ASSERTION]: features must expose the blocked gate
+  (actual false, expected true)
+
+# interpretation: no reviewed-thresholds loader exists, pure.ts has no margin/coverage gate,
+# and the provider inspection does not expose the BLOCKED gate. These are the intended missing
+# behaviours for R19; the committed config is still status:'proposed' with null ReviewedAt.
+
+# MUTATION CHECK (after green) — 2026-11-22
+# command: npx tsx --test packages/extension-laya/tests/decision-margin-abstention.test.ts
+# change: disabled the gate in src/pure.ts (marginGate returned abstain:false)
+# result: tests 6, pass 4, fail 2 (exit 1)
+# failure (verbatim):
+✖ abstains choose/test below the margin and answers at or above it, echoing the threshold
+✖ reports a coverage-budget failure when the gate loses more correct rows than reviewed
+# restored the gate; focused suite green again (tests 6, pass 6).

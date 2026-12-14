@@ -1,0 +1,33 @@
+# R27 M5b — RED (shadow ledger + per-band graduation core)
+# date: 2026-11-22
+# command:
+npx tsx --test packages/dsh-tool-mode/tests/shadow-ledger.test.ts
+
+# test ids:
+# - bands are the fixed R23 family x R20 scope taxonomy; unknown members yield no band
+# - appends rows only with a verified outcome and a known band, always shadow:true
+# - a missing or corrupt ledger disables shadow and never throws
+# - is bounded at 2000 rows and evicts the oldest
+# - the file key is deterministic per workspace+root session and scope-isolated
+# - needs BOTH >=100 rule-verified samples and a reviewed threshold (99 vs 100)
+# - caller-reported outcomes are labelled but never the accuracy denominator and cannot graduate
+# - graduates per band independently and deterministically
+# - the committed PROPOSED threshold config BLOCKS graduation with a named code (no default)
+# - an unreadable, unreviewed or invalid threshold config is BLOCKED, never a default
+
+# exit code: 1
+# result: tests 1, pass 0, fail 1 (file-level)
+# failure (verbatim):
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module
+'...\packages\dsh-tool-mode\src\shadow-ledger.ts'
+# interpretation: the shadow/graduation core does not exist yet; this is the intended
+# missing behaviour for R27. No index/router/digest wiring is in scope.
+
+# MUTATION CHECK (after green) — 2026-11-22
+# command: npx tsx --test packages/dsh-tool-mode/tests/shadow-ledger.test.ts
+# change: graduation counted ALL rows in the accuracy denominator instead of rule-verified only
+# result: tests 10, pass 8, fail 2 (exit 1)
+# failures (verbatim):
+✖ caller-reported outcomes are labelled but never the accuracy denominator and cannot graduate
+✖ graduates per band independently and deterministically
+# restored the rule-verified-only denominator; focused suite green again (tests 10, pass 10).

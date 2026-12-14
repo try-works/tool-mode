@@ -163,7 +163,17 @@ export function registerDiscoveryControlTools(deps: DiscoveryControlDeps): void 
     }] as const),
   ])
   const contractFactsFor = (name: string): { readonly contract: string | null; readonly contractVersion: string | null } => {
-    const declared = hostContractFacts.get(name) ?? deps.toolContracts().get(name)
+    /**
+     * M1a: an EXTENSION tool publishes the contract its manifest declares. The
+     * host fact map is keyed by tool NAME and holds the built-in standard
+     * contracts, so consulting it first mis-attributed an extension-local
+     * `decision_test` as the built-in `decision.test`. Only host-registered
+     * tools keep the built-in facts; an extension-owned name prefers the facts
+     * it registered at publication and falls back to the host map.
+     */
+    const declared = ownedExtensionToolNames.has(name)
+      ? deps.toolContracts().get(name) ?? hostContractFacts.get(name)
+      : hostContractFacts.get(name) ?? deps.toolContracts().get(name)
     return declared === undefined
       ? { contract: null, contractVersion: null }
       : { contract: declared.contract, contractVersion: declared.contractVersion }

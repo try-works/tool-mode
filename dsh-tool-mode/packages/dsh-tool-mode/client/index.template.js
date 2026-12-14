@@ -343,7 +343,7 @@ window.__ModuleLoader__.load({
     }
 
     /** How an in-flight Install/Enable/Disable is spelled in the card. */
-    const EXTENSION_ACTION_LABELS = { install: 'Installing', prepare: 'Preparing', enable: 'Enabling', disable: 'Disabling' }
+    const EXTENSION_ACTION_LABELS = { install: 'Installing', update: 'Updating', prepare: 'Preparing', enable: 'Enabling', disable: 'Disabling' }
 
     // The extension Remote is a package-local lazy chunk (`client.model-tools.js`)
     // mounted by the wire half: it installs the generated Typert namespace on
@@ -1305,6 +1305,9 @@ window.__ModuleLoader__.load({
       if (state !== null && typeof state.version === 'string' && state.version.length > 0) {
         parts.push('installed v' + state.version)
       }
+      const updateAvailable = installed && state !== null && state.updateAvailable === true
+        && typeof state.availableVersion === 'string' && state.availableVersion.length > 0
+      if (updateAvailable) parts.push('update available v' + state.availableVersion)
       if (installed && state.disabled === true) parts.push('disabled in config')
 
       // Note kinds: 'note' is muted disclosure, 'blocker' is an unmet requirement
@@ -1362,6 +1365,9 @@ window.__ModuleLoader__.load({
       if (installed && !active && !ui.listed) {
         addNote('The config list does not name this extension; it will not block a restore.')
       }
+      if (updateAvailable) {
+        addNote('Update available: v' + state.availableVersion + ' (installed v' + state.version + '). Updating installs the newer bytes; the host prepares and activates it, and a restart may be required.')
+      }
       if (!installed && !ui.canInstall) {
         addNote('This host exposes extension state but not the install action; install it through the extension store.')
       }
@@ -1418,6 +1424,16 @@ window.__ModuleLoader__.load({
           }, note.text))),
         h('div', { className: 'mtt-control' },
           control,
+          updateAvailable
+            ? h('button', {
+              type: 'button',
+              className: 'mtt-button mtt-button-small',
+              disabled: ui.busy || !ui.writable || !ui.canInstall || requirementControls.installBlocked,
+              'aria-busy': pending === 'update',
+              title: 'Install v' + state.availableVersion + ' over the installed v' + state.version,
+              onClick: () => ui.onAction(entry.id, 'update'),
+            }, pending === 'update' ? 'Updating…' : 'Update to v' + state.availableVersion)
+            : null,
           // Preparation is offered only when the HOST names it as the blocker (or
           // an unmet assets/executable requirement names it); it is not a second
           // way to force activation. After a successful prepare the row's
@@ -1468,6 +1484,11 @@ window.__ModuleLoader__.load({
       if (state !== null && state.integrity === 'changed') {
         addNote('The installed content changed since it was recorded; reinstall before enabling it.')
       }
+      const modelUpdateAvailable = installed && state !== null && state.updateAvailable === true
+        && typeof state.availableVersion === 'string' && state.availableVersion.length > 0
+      if (modelUpdateAvailable) {
+        addNote('Update available: v' + state.availableVersion + ' (installed v' + state.version + ').')
+      }
       if (row.extensionId !== null && installed) {
         if (active && ui.listed) addNote('The config list still names this extension; it will be disabled on restart.')
         if (!active && !ui.listed) addNote('The config list does not name this extension; it will not block a restore.')
@@ -1490,6 +1511,16 @@ window.__ModuleLoader__.load({
       const toggleOn = row.lifecycle === 'active'
       const blockedEnable = row.actions.toggle === 'enable' && row.extensionId !== null && requirementControls.enableBlocked
       const controls = []
+      if (modelUpdateAvailable) {
+        controls.push(h('button', {
+          type: 'button',
+          className: 'mtt-button mtt-button-small',
+          disabled: ui.readonly || !ui.extWritable || !ui.ready || !ui.canInstall || requirementControls.installBlocked,
+          'aria-busy': pending === 'update',
+          title: 'Install v' + state.availableVersion + ' over the installed v' + state.version,
+          onClick: () => ui.onAction(row.extensionId, 'update'),
+        }, pending === 'update' ? 'Updating…' : 'Update to v' + state.availableVersion))
+      }
       if (row.actions.install === true) {
         controls.push(h('button', {
           type: 'button',
@@ -1539,6 +1570,10 @@ window.__ModuleLoader__.load({
       const badgeText = checking ? 'checking…' : UNIFIED_LIFECYCLE_LABELS[row.lifecycle] ?? row.lifecycle
       const badgeClass = !checking && row.lifecycle === 'active' ? 'mtt-badge mtt-badge-on' : 'mtt-badge'
       const metaParts = [row.id, row.providerLabel]
+      if (installed && state !== null && typeof state.version === 'string' && state.version.length > 0) {
+        metaParts.push('installed v' + state.version)
+      }
+      if (modelUpdateAvailable) metaParts.push('update available v' + state.availableVersion)
       if (row.tools.length > 0) metaParts.push('tools: ' + row.tools.join(', '))
       return h('div', { className: 'mtt-row', key: row.id },
         h('div', { className: 'mtt-row-text' },
@@ -1888,7 +1923,19 @@ window.__ModuleLoader__.load({
             setExtRemote({ kind: 'absent' })
             return
           }
-          if (action === 'install') {
+          if (action === 'update') {
+            // Stop the old binding before replacing its bytes: an active extension
+            // cannot be swapped in place, and the operator asked for an update, not a
+            // second parallel copy. A refusal here is non-fatal (the install's own
+            // refusal is the authoritative error).
+            try {
+              unwrapRemoteResult(await namespace.disable(id))
+              await dualWriteDisabledExtensions(id, 'disable')
+            } catch {
+              // best-effort deactivation; install still reports its own result
+            }
+          }
+          if (action === 'install' || action === 'update') {
             const install = extensionInstallMethod(namespace)
             if (install === null) throw new Error('This host does not expose the extension install action.')
             // The wire descriptor is installExtension(id, source): Typert counts

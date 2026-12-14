@@ -1,0 +1,32 @@
+# R22 M1f — RED (confident-row accuracy cost in the replay)
+# date: 2026-11-22
+# command:
+npx tsx --test packages/extension-laya/tests/decision-margin-abstention.test.ts
+
+# new test ids (existing 18 tests stayed green):
+# - a confident row with a wrong actual answer makes the accuracy cost false
+# - all confident rows correct makes the accuracy cost true
+# - partial accuracy on trust rows is BLOCKED with a named code, never silently partial
+# - absent accuracy keeps the containment result and reports accuracyChecked:false
+
+# exit code: 1
+# result: tests 22, pass 18, fail 4
+
+# failures (verbatim, condensed):
+✖ a confident row with a wrong actual answer makes the accuracy cost false
+✖ all confident rows correct makes the accuracy cost true
+✖ partial accuracy on trust rows is BLOCKED with a named code, never silently partial
+✖ absent accuracy keeps the containment result and reports accuracyChecked:false
+
+# interpretation: evaluateR22Replay ignores per-row expectedAnswer/actualAnswer/correct and
+# does not report accuracyChecked/confidentCorrect/confidentTotal/confidentAccuracyCostOk;
+# partial annotation is not refused. This is the intended missing R22 acceptance seam.
+
+# MUTATION CHECK (after green) — 2026-11-22
+# command: npx tsx --test packages/extension-laya/tests/decision-margin-abstention.test.ts
+# change: confidentAccuracyCostOk forced to true (ignoring a wrong confident row)
+# result: tests 22, pass 21, fail 1 (exit 1)
+# failure (verbatim):
+✖ a confident row with a wrong actual answer makes the accuracy cost false
+  AssertionError [ERR_ASSERTION]: a wrong confident row costs accuracy
+# restored the all-confident-correct comparison; focused suite green again (tests 22, pass 22).

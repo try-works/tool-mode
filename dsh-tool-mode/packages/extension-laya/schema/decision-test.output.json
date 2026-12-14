@@ -1,18 +1,102 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Bounded judgment (System One, not a reasoner): a yes/no, choice or ordinal judgment over the supplied text. Generation, arithmetic, dates, multi-hop reasoning and greeting/thanks judgments are out-of-scope, where the answer is withheld (null answer, abstained:true).",
   "type": "object",
   "additionalProperties": false,
-  "required": ["decision", "confidence", "calibrated", "probabilities", "abstained"],
+  "required": [
+    "decision",
+    "probabilities",
+    "probabilityKind",
+    "margin",
+    "scope",
+    "abstained",
+    "marginThreshold",
+    "reliability",
+    "abstainMargin"
+  ],
   "properties": {
-    "decision": { "type": ["string", "null"], "enum": ["yes", "no", null], "description": "The yes/no decision, or null when abstained." },
-    "confidence": { "type": "number", "minimum": 0, "maximum": 1, "description": "EXPLICITLY UNCALIBRATED (DEC-08)." },
-    "calibrated": { "const": false },
-    "probabilities": { "type": "object", "additionalProperties": true, "description": "{yes, no} softmax scores (uncalibrated)." },
-    "abstained": { "type": "boolean" },
+    "decision": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "yes",
+        "no",
+        null
+      ],
+      "description": "The yes/no decision, or null when abstained."
+    },
+    "probabilities": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "{yes, no} model probabilities; explicitly not calibrated (DEC-04/DEC-08)."
+    },
+    "probabilityKind": {
+      "const": "model_probability",
+      "description": "The probabilities are the model's raw mass, never a calibrated probability."
+    },
+    "margin": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Top-two probability gap (|p_yes - p_no| for this binary question)."
+    },
+    "abstainMargin": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "R19: the reviewed abstainMargin echoed for audit; null while the threshold gate is BLOCKED. Never a default."
+    },
+    "marginThreshold": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "R22: the reviewed trustMargin echoed for audit; null while the margin gate is BLOCKED (no reviewed threshold exists)."
+    },
+    "reliability": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "confident",
+        "tentative",
+        null
+      ],
+      "description": "R22: per-item reliability, confident when margin >= the reviewed trustMargin and tentative otherwise; null when the gate is BLOCKED or the answer is withheld. Never guessed."
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "in-scope",
+        "out-of-scope"
+      ],
+      "description": "System One, not a reasoner: 'in-scope' is a bounded judgment over the supplied text; 'out-of-scope' (generation, arithmetic, dates, multi-hop reasoning, greetings/thanks) withholds the answer (null, abstained:true)."
+    },
+    "shadow": {
+      "type": "boolean",
+      "description": "R27: optional shadow-mode marker. Absent means a normal answer; it is never required and the builder only emits it when explicitly true."
+    },
+    "abstained": {
+      "type": "boolean",
+      "description": "True when the decision is withheld instead of reported."
+    },
     "action": {
       "type": "object",
       "additionalProperties": false,
-      "properties": { "act_probability": { "type": "number" } }
+      "properties": {
+        "act_probability": {
+          "type": "number"
+        }
+      },
+      "description": "The model's act-gate output, when the runtime reported one."
     }
   }
 }

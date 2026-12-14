@@ -1,0 +1,20 @@
+{
+  "requirementId": "R20",
+  "requirement": "R20 scope boundary",
+  "status": "PASS (unit)",
+  "implemented": [
+    "scopeOf direct-pattern gate incl. bare arithmetic equations, ISO dates, polite generation; greeting/thanks judgments narrowed to avoid the 'thank you note' false positive",
+    "out-of-scope withholds answer; JEV boundary in descriptions"
+  ],
+  "tests": [
+    "packages/extension-laya/tests/decision-scope.test.ts"
+  ],
+  "evidence": [
+    "red/m1c-r20-scope.log",
+    "green/m1c-r20-scope.log"
+  ],
+  "remaining": [
+    "production call shape is scopeOf(prompt,prompt); a separate document/predicate API is not part of the local contract"
+  ],
+  "recordedAt": "2026-11-22"
+}

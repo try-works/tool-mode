@@ -1,0 +1,14 @@
+▶ session artifacts in the per-turn prompt
+  ✔ names the caller auto-draft at assembly time, with its call shape (2538.8532ms)
+  ✔ appends the digest to the first task step, not only the standing section (709.1483ms)
+  ✔ does not leak one session auto-draft into another session assembly (894.2606ms)
+  ✔ presents the caller draft and a workspace workflow together (1790.0107ms)
+✔ session artifacts in the per-turn prompt (5942.833ms)
+ℹ tests 4
+ℹ suites 1
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18371.8838

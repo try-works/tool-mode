@@ -1,0 +1,111 @@
+{
+  "status": "PASS",
+  "command": {
+    "argv": [
+      "node",
+      "scripts/probe-cold-start.mjs"
+    ],
+    "script": "scripts/probe-cold-start.mjs",
+    "node": "v24.11.0",
+    "platform": "win32",
+    "outputFile": "verification/results/decision-model/cold-start-probe.json",
+    "measuredAt": "function level: buildOnDeviceCapabilityIndex -> buildColdStartDigest, plus the R23 pattern loader",
+    "notMeasured": "the prompt-embedded section (needs a live Agent turn); this probe does not claim it"
+  },
+  "fixtures": {
+    "store": "empty temp dir (removed at the end)",
+    "committedPatterns": "D:\\DEV\\tool-mode\\dsh-tool-mode\\packages\\dsh-tool-mode\\config\\task-shape-patterns.json",
+    "routePrompt": "How many languages are in each of these texts?",
+    "catalogInput": "STANDARD_CONTRACTS tool names declared by the package"
+  },
+  "checks": {
+    "proposedMappingRefused": true,
+    "proposedRefusalNamesReview": true,
+    "defaultPathRefused": true,
+    "reviewedMappingLoaded": true,
+    "reviewedMappingRoutes": true,
+    "catalogLinePresent": true,
+    "noHintOnProposed": true,
+    "exactlyOneDirective": true,
+    "catalogLineInDigest": true,
+    "noUsageYet": true,
+    "noUseImperative": true,
+    "noUsageCounters": true,
+    "noStarterArtifacts": true,
+    "noInventedRule": true,
+    "withinCharBudget": true,
+    "withinLineBudget": true
+  },
+  "observed": {
+    "digests": {
+      "proposed": "On-device model tools (registered now): judgment — decision_choose, decision_test, decision_score; extraction — structured_extract; embedding — text_embed, text_rerank, multimodal_embed, semantic_similarity, semantic_rank, semantic_classify, semantic_deduplicate, media_find_moments; vision — describe_image; speech — stt_transcribe; language — lang_detect; text — text_title; planning — tools_plan. They run locally; they pay off most where you are genuinely worse or slower (high-volume detection, speech/OCR, embeddings, extraction of large inputs), and a judgment call costs you one round trip you can verify or override. To reuse one, wrap it in an artifact that runs it per item and states a verification clause; a single-record wrapper earns no adoption (E47).\nEvidence: no usage yet.",
+      "reviewedRoute": "On-device model tools (registered now): judgment — decision_choose, decision_test, decision_score; extraction — structured_extract; embedding — text_embed, text_rerank, multimodal_embed, semantic_similarity, semantic_rank, semantic_classify, semantic_deduplicate, media_find_moments; vision — describe_image; speech — stt_transcribe; language — lang_detect; text — text_title; planning — tools_plan. They run locally; they pay off most where you are genuinely worse or slower (high-volume detection, speech/OCR, embeddings, extraction of large inputs), and a judgment call costs you one round trip you can verify or override. To reuse one, wrap it in an artifact that runs it per item and states a verification clause; a single-record wrapper earns no adoption (E47).\nTask shape: language — try lang_detect first.\nEvidence: no usage yet."
+    },
+    "loader": {
+      "committedFile": {
+        "path": "D:\\DEV\\tool-mode\\dsh-tool-mode\\packages\\dsh-tool-mode\\config\\task-shape-patterns.json",
+        "version": 0,
+        "status": "proposed",
+        "reviewedAt": null,
+        "ruleCount": 8
+      },
+      "committedOutcome": {
+        "status": "blocked",
+        "code": "PATTERNS_NOT_REVIEWED",
+        "message": "the task-shape patterns are not reviewed (status proposed, version 0, reviewedAt null); R23 tier 1 abstains rather than routing on a proposal"
+      },
+      "defaultPathOutcome": {
+        "status": "blocked",
+        "code": "PATTERNS_NOT_REVIEWED",
+        "message": "the task-shape patterns are not reviewed (status proposed, version 0, reviewedAt null); R23 tier 1 abstains rather than routing on a proposal"
+      },
+      "reviewedOutcome": {
+        "status": "loaded",
+        "code": null
+      }
+    },
+    "routing": {
+      "prompt": "How many languages are in each of these texts?",
+      "routeFamily": "language",
+      "routeTool": "lang_detect",
+      "rationale": "tier 1 pattern language-counts matched"
+    },
+    "catalog": {
+      "inputToolCount": 17,
+      "inputTools": [
+        "stt_transcribe",
+        "lang_detect",
+        "text_embed",
+        "text_rerank",
+        "text_title",
+        "describe_image",
+        "multimodal_embed",
+        "semantic_similarity",
+        "semantic_rank",
+        "semantic_classify",
+        "semantic_deduplicate",
+        "media_find_moments",
+        "decision_choose",
+        "decision_test",
+        "decision_score",
+        "structured_extract",
+        "tools_plan"
+      ],
+      "line": "On-device model tools (registered now): judgment — decision_choose, decision_test, decision_score; extraction — structured_extract; embedding — text_embed, text_rerank, multimodal_embed, semantic_similarity, semantic_rank, semantic_classify, semantic_deduplicate, media_find_moments; vision — describe_image; speech — stt_transcribe; language — lang_detect; text — text_title; planning — tools_plan. They run locally; they pay off most where you are genuinely worse or slower (high-volume detection, speech/OCR, embeddings, extraction of large inputs), and a judgment call costs you one round trip you can verify or override. To reuse one, wrap it in an artifact that runs it per item and states a verification clause; a single-record wrapper earns no adoption (E47)."
+    },
+    "store": {
+      "path": "E:\\tmp\\cold-start-probe-cdwKL3",
+      "empty": true,
+      "note": "temp dir; no agent-authoring.json is created, so the caller has zero authored artifacts"
+    },
+    "digestMetrics": {
+      "chars": 837,
+      "lines": 3,
+      "maxChars": 1000,
+      "maxLines": 6
+    }
+  },
+  "blockedReasons": [],
+  "failures": [],
+  "recordedAt": "2026-11-23T13:33:29.916Z"
+}

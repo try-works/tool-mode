@@ -51,7 +51,12 @@ import { createArtifactUsageStore, failureClassOf } from './artifact-usage.ts'
 import { createRepetitionTracker, type RepetitionCandidate, type RepetitionTracker } from './adoption-candidates.ts'
 import { buildDirectiveDigest, buildLibraryDigest } from './library-digest.ts'
 import type { VerifiabilityCandidate } from './library-digest.ts'
+import { buildColdStartDigest } from './cold-start-digest.ts'
+import { loadTaskShapePatterns, type TaskShapeFamily, type TaskShapePatterns } from './task-shape-patterns.ts'
+import { routeTaskShape, toolForTaskFamily } from './task-router.ts'
 import { buildOnDeviceCapabilityIndex, type OnDeviceCatalogModel } from './on-device-surface.ts'
+import { bandFromDecision, declaresShadow, shadowDecisionResult, shadowGraduationFor } from './shadow-routing.ts'
+import { recordCallerReportedOutcome, shadowLedgerPath } from './shadow-ledger.ts'
 import { compactInputSignature } from './input-shape.ts'
 import { registerRuntimeTools } from './runtime-surface.ts'
 import { createModelToolsControl } from './discovery-surface.ts'
@@ -148,7 +153,7 @@ import { createMcpHost, type PublishedTool } from './mcp/host-binding.ts'
 import { normalizeCachePolicy } from './mcp/protocol.ts'
 import { applyMcpExportPolicy } from './mcp/export-policy.ts'
 import type { ClientGrantConfig } from './mcp/client-grant.ts'
-import { createUserMessage, ToolCallId } from '@deepseek-ai/dsh-llm'
+import { createSystemMessage, createUserMessage, ToolCallId } from '@deepseek-ai/dsh-llm'
 import { STANDARD_CONTRACTS, assertAgainstSchema, assertValidContract, assertValidOutput, compileSchema, projectSchemaToDsh, toDshParameters, type ToolContract, type ToolMeta } from '@try-works/tool-mode-contracts'
 import { renderSkillBody } from './skills.ts'
 import { parseDisabledSkills } from './skill-contract.ts'
@@ -344,6 +349,24 @@ export interface Config {
     autoKeep?: 'off' | 'session' | 'workspace'
     /** Lifetime of an unkept draft in milliseconds (default 86400000). */
     draftTtlMs?: number
+    /**
+     * R23 tier-1 routing. `off` (default) leaves the digest unchanged; `replace` renders
+     * one deterministic `Task shape:` directive when a REVIEWED pattern file routes the
+     * task prompt, and keeps the existing digest when it abstains.
+     */
+    router?: {
+      mode?: 'off' | 'replace'
+      /** A reviewed task-shape-patterns.json; defaults to the committed (PROPOSED) file. */
+      patternFile?: string
+    }
+    /**
+     * R27: the shadow-mode kill switch (default false). Shadow is wired at the ROUTER level
+     * only; the host pre-step currently has no decision-judge execution seam, so enabling
+     * this does not by itself run a judge in production.
+     */
+    shadow?: boolean
+    /** The reviewed shadow-graduation.json path (defaults beside the authoring store). */
+    shadowGraduationFile?: string
   }
   /**
    * Authored-artifact scoping. Disabled by default: every artifact is global and
@@ -934,7 +957,29 @@ export const Config: z<Config> = z.object({
     autoKeep: z.union([z.const('off'), z.const('session'), z.const('workspace')]).required(false),
     autoDraft: z.boolean().required(false),
     draftTtlMs: z.number().min(0).default(86_400_000),
-  }).default({ saveOffer: true, digest: true, digestMode: 'directive', prewarmAfterEnable: false, maxRepeats: 3, draftTtlMs: 86_400_000 }),
+    /**
+     * R23 tier-1 routing. 'off' (default) leaves the digest untouched; 'replace' swaps the
+     * fixed "Use X" line for one deterministic `Task shape:` directive, falling back to
+     * the existing digest whenever the reviewed pattern file is absent or abstains.
+     */
+    router: z.object({
+      mode: z.union([z.const('off'), z.const('replace')]).default('off'),
+      patternFile: z.string().default(''),
+    }).default({ mode: 'off', patternFile: '' }),
+    /** R27 router-level shadow kill switch (default off). */
+    shadow: z.boolean().default(false),
+    shadowGraduationFile: z.string().default(''),
+  }).default({
+    saveOffer: true,
+    digest: true,
+    digestMode: 'directive',
+    prewarmAfterEnable: false,
+    maxRepeats: 3,
+    draftTtlMs: 86_400_000,
+    router: { mode: 'off', patternFile: '' },
+    shadow: false,
+    shadowGraduationFile: '',
+  }),
   /**
    * Authored-artifact scoping. ENABLED by default: new artifacts are
    * session-scoped, existing global rows remain resolvable, and
@@ -4201,7 +4246,7 @@ export async function apply(ctx: Context, config: Config = {}): Promise<void> {
     }
     if (config.adoption?.digest === true && promptService !== undefined) {
       const order = promptService.getSectionOrder('MCP_SERVERS') + 101
-      type DigestPromptMessage = ReturnType<typeof createUserMessage>
+      type DigestPromptMessage = ReturnType<typeof createUserMessage> | ReturnType<typeof createSystemMessage>
       type DigestPreStepDecision =
         | { readonly kind: 'reject' }
         | { readonly kind: 'enter'; readonly messages: readonly DigestPromptMessage[] }
@@ -4261,7 +4306,12 @@ export async function apply(ctx: Context, config: Config = {}): Promise<void> {
           seen.add(row.callableName)
           const evidence = artifactUsage.evidence(row.name, row.digest)
           const quality = artifactUsage.quality(row.name, row.digest)
-          const usage = artifactUsage.rows().find(candidate => candidate.name === row.name && candidate.digest === row.digest)
+          /**
+           * R24: read the verification counters PER CALLER SCOPE. A mark recorded in another
+           * workspace/session scope must not change this caller's preference order.
+           */
+          const verification = artifactUsage.verification(row.name, row.digest, callerScope.context.scopeKey)
+          const usage = artifactUsage.rows().find(candidate => candidate.name === row.name && candidate.digest === row.digest && candidate.scopeKey === callerScope.context.scopeKey)
           const callSignature = compactInputSignature(row.inputSchema)
           rows.push({
             name: row.name,
@@ -4280,6 +4330,11 @@ export async function apply(ctx: Context, config: Config = {}): Promise<void> {
             ...row.perItem === true ? { perItem: true } : {},
             ...row.scope === 'session' && callerSessionId !== undefined ? { sessionId: callerSessionId } : {},
             ...callSignature === undefined ? {} : { callSignature: callSignature.signature, batch: callSignature.batch },
+            ...verification.verifiedCorrect === 0 && verification.overridden === 0 ? {} : {
+              verifiedCorrect: verification.verifiedCorrect,
+              overridden: verification.overridden,
+              ...verification.lastVerifiedAt === undefined ? {} : { lastVerifiedAt: verification.lastVerifiedAt },
+            },
           })
         }
         for (const workflow of authoringStore.listWorkflows(resolutionScope)) {
@@ -4295,11 +4350,73 @@ export async function apply(ctx: Context, config: Config = {}): Promise<void> {
           ...callerSessionId === undefined ? {} : { sessionId: callerSessionId },
         }
       }
-      const digestTextForAgent = (agent: unknown): string => {
+      const routerMode = config.adoption?.router?.mode ?? 'off'
+      let reviewedTaskShapePatterns: TaskShapePatterns | undefined
+      /**
+       * R23 tier 1 for THIS task prompt. The committed mapping is PROPOSED, so the loader
+       * refuses it and this returns undefined (the existing digest is untouched); an
+       * operator-reviewed file at `adoption.router.patternFile` enables the replace mode.
+       */
+      const taskShapeFor = (prompt: string): { family: TaskShapeFamily; tool: string } | undefined => {
+        if (routerMode !== 'replace' || prompt.length === 0) return undefined
+        if (reviewedTaskShapePatterns === undefined) {
+          const configured = config.adoption?.router?.patternFile ?? ''
+          const loaded = loadTaskShapePatterns(configured.length > 0 ? configured : undefined)
+          if (loaded.status !== 'loaded') return undefined
+          reviewedTaskShapePatterns = loaded.patterns
+        }
+        const route = routeTaskShape(prompt, { patterns: reviewedTaskShapePatterns })
+        if (route.family === null) return undefined
+        return { family: route.family, tool: toolForTaskFamily(route.family) }
+      }
+      /**
+       * R26 structural day-one digest for a caller with NO eligible artifacts: the R16
+       * catalog line, the deterministic routing hint, and the "no usage yet" wording. The
+       * rule is only synthesized when an artifact shape is supplied, so an empty store
+       * renders no invented invariant.
+       */
+      const structuralDigestFor = (route?: { family: TaskShapeFamily; tool: string }): string => {
+        const names = registeredToolNames()
+        return buildColdStartDigest({
+          catalogLine: buildOnDeviceCapabilityIndex({
+            registeredTools: [...names],
+            catalogModels: callableCatalogModels(names),
+          }),
+          ...(route === undefined ? {} : { route }),
+        })
+      }
+      /** The admitted task text, extracted from the pre-step message content. */
+      const taskTextFromMessages = (messages: readonly DigestPromptMessage[]): string => {
+        for (let index = messages.length - 1; index >= 0; index -= 1) {
+          const content = (messages[index] as { content?: unknown }).content
+          if (typeof content === 'string') return content
+          if (!Array.isArray(content)) continue
+          const texts: string[] = []
+          for (const part of content) {
+            if (typeof part !== 'object' || part === null) continue
+            const record = part as { type?: unknown; text?: unknown }
+            if (record.type === 'text' && typeof record.text === 'string') texts.push(record.text)
+          }
+          if (texts.length > 0) return texts.join('\n')
+        }
+        return ''
+      }
+      const digestTextForAgent = (agent: unknown, taskPrompt?: string): string => {
         const digest = digestForAgent(agent)
+        const session = digest.sessionId === undefined ? {} : { sessionId: digest.sessionId }
+        const taskShape = taskPrompt === undefined ? undefined : taskShapeFor(taskPrompt)
+        if (taskShape !== undefined) return buildDirectiveDigest(digest.rows, { ...session, taskShape })
+        if (digest.rows.length === 0) {
+          // R26 structural day one belongs in the TASK-TURN message (the digest that is read
+          // as an instruction). The standing section keeps its existing empty behaviour, so
+          // an assembly-only caller sees no structural claim before a task exists.
+          return taskPrompt === undefined
+            ? config.adoption?.digestMode === 'neutral' ? buildLibraryDigest(digest.rows) : buildDirectiveDigest(digest.rows, session)
+            : buildDirectiveDigest(digest.rows, { ...session, structural: structuralDigestFor(taskShape) })
+        }
         return config.adoption?.digestMode === 'neutral'
           ? buildLibraryDigest(digest.rows)
-          : buildDirectiveDigest(digest.rows, digest.sessionId === undefined ? {} : { sessionId: digest.sessionId })
+          : buildDirectiveDigest(digest.rows, session)
       }
       ctx.effect(() => promptService.section({
         name: 'tool-mode:library',
@@ -4312,6 +4429,9 @@ export async function apply(ctx: Context, config: Config = {}): Promise<void> {
         text: context => {
           if (config.adoption?.digest === false) return ''
           try {
+            // Replace mode keeps the DIGEST DELEGATE in the task message: the standing
+            // section stays a neutral list so the prompt never carries two directives.
+            if (routerMode === 'replace') return buildLibraryDigest(digestForAgent(context.agent).rows)
             return digestTextForAgent(context.agent)
           } catch (error) {
             // A prompt section is an optional aid. A store or scope failure must never
@@ -4378,14 +4498,14 @@ export async function apply(ctx: Context, config: Config = {}): Promise<void> {
         const decision = await next()
         if (decision.kind === 'reject' || payload.turn !== 1 || payload.step !== 1) return decision
         try {
-          const text = digestTextForAgent(payload.agent)
+          const text = digestTextForAgent(payload.agent, taskTextFromMessages(decision.messages))
           if (text.length === 0) return decision
           return {
             kind: 'enter',
-            messages: [...decision.messages, createUserMessage({
-              content: [{ type: 'text', text }],
-              source: { kind: 'user' },
-            })],
+            // The digest is ambient context. A user-role message here is rendered
+            // as if the operator had typed it, so the appended turn must be a
+            // system message; the operator's own task message stays untouched.
+            messages: [...decision.messages, createSystemMessage(text)],
           }
         } catch (error) {
           ctx.logger.warn('tool-mode task digest skipped: '
@@ -4844,6 +4964,23 @@ export async function apply(ctx: Context, config: Config = {}): Promise<void> {
       authoredToolNames,
       authoringRevision,
       evidenceFor: (name, digest) => artifactUsage.evidence(name, digest),
+      recordVerification: input => artifactUsage.recordVerification(input),
+      /**
+       * R27: the caller-reported shadow channel. The ledger path is deterministic per
+       * workspace + root session under <stateFile dir>/shadow; rule-verified claims are
+       * refused by the writer (no machine check exists in this build).
+       */
+      recordShadowOutcome: input => {
+        const directory = join(dirname(config.stateFile ?? ''), 'shadow')
+        const path = shadowLedgerPath(directory, input.workspaceKey, input.rootSessionId)
+        return recordCallerReportedOutcome({
+          path,
+          band: input.band,
+          prediction: input.prediction,
+          verifiedOutcome: input.verifiedOutcome,
+          ...(input.outcomeKind === undefined ? {} : { outcomeKind: input.outcomeKind }),
+        })
+      },
       // F3: the authoring surface reports a failure WITHOUT the error object, so the
       // bounded fallback is recorded; the two index catches pass the derived class.
       recordArtifactFailure: input => artifactUsage.record({
@@ -5603,6 +5740,23 @@ export async function apply(ctx: Context, config: Config = {}): Promise<void> {
       return skill === undefined ? undefined : { name: skill.name, description: skill.description }
     }
 
+    /**
+     * The manifest-declared contract version for one published tool.
+     *
+     * The SDK contribution deliberately carries no version, so the host reads it
+     * from the SAME installed manifest it used to discover the tool. A missing
+     * version stays null (never invented).
+     */
+    const manifestToolVersion = (extensionId: string, toolName: string): string | undefined => {
+      try {
+        const record = selectedInstalled(extensionId)
+        if (record === undefined) return undefined
+        return discoverExtension(record.installPath).manifest.tools.find(tool => tool.name === toolName)?.contractVersion
+      } catch {
+        return undefined
+      }
+    }
+
     const registrar = createContributionRegistrar({
       activated: activatedExtensions,
       registry: {
@@ -5818,6 +5972,20 @@ export async function apply(ctx: Context, config: Config = {}): Promise<void> {
               if (outputValidator !== undefined) {
                 assertAgainstSchema(`${tool.name} output`, outputValidator, value)
               }
+              /**
+               * R27 SERVED-PATH WITHHOLDING. On an enabled, ungraduated band the local
+               * decision prediction is RETURNED SHADOWED: answer null, abstained, no
+               * reliability. No ledger row is written here — there is no verified outcome
+               * at call time. Graduation is conservative: no shadow ledger rows are read on
+               * this path yet, so an unreviewed or row-less band always stays shadowed.
+               */
+              if (config.adoption?.shadow === true
+                && declaresShadow(declared.outputSchema)
+                && (tool.name === 'decision_test' || tool.name === 'decision_choose_local' || tool.name === 'decision_score')) {
+                const band = bandFromDecision(value)
+                const graduated = shadowGraduationFor(config.adoption?.shadowGraduationFile, [], band)
+                value = shadowDecisionResult(value, { enabled: true, graduated }).value
+              }
               admitSerialized('result', value, grant.limits.maxResultBytes)
               return value as unknown as never
             },
@@ -5904,10 +6072,14 @@ export async function apply(ctx: Context, config: Config = {}): Promise<void> {
           // the tool, so the planning admission check never consults a stale owner.
           extensionToolOwners.set(tool.name, tool.ownerExtension)
           ownedExtensionToolNames.add(tool.name)
-          // The lifecycle contribution carries the contract id; it carries no version, so
-          // the version stays null rather than being invented.
+          // The manifest declares BOTH the contract id and its version; describe must report
+          // the version so a caller can distinguish a breaking payload from the old one.
+          // Only a manifest that omits the version yields null (never invented).
           if (tool.contractId !== undefined) {
-            toolContracts.set(tool.name, { contract: tool.contractId, contractVersion: null })
+            toolContracts.set(tool.name, {
+              contract: tool.contractId,
+              contractVersion: manifestToolVersion(tool.ownerExtension, tool.name) ?? null,
+            })
           }
           exposeExtensionToolToMcp(tool.name, {
             description: toolDescription,

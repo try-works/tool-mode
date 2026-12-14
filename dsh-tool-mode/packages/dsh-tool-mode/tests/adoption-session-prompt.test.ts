@@ -137,9 +137,13 @@ describe('session artifacts in the per-turn prompt', () => {
       signal: new AbortController().signal,
     } as never, async () => ({ kind: 'enter', messages: [task] })) as {
       kind: string
-      messages: { content: { type: string; text?: string }[] }[]
+      messages: { role?: string; content: { type: string; text?: string }[] }[]
     }
     assert.equal(decision.kind, 'enter')
+    // The digest is context, not something the operator said: appending it as a user
+    // turn makes the UI show a fabricated user message on every new session.
+    assert.equal(decision.messages.length, 2)
+    assert.equal(decision.messages[1]?.role, 'system')
     const text = decision.messages
       .flatMap(message => message.content)
       .filter(block => block.type === 'text')

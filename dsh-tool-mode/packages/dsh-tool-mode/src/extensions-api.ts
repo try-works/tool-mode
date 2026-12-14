@@ -67,6 +67,14 @@ export interface ExtensionState {
   readonly package: string | null
   /** Installed version, absent when the store does not hold it. */
   readonly version: string | null
+  /**
+   * The version the source of record offers when it is NEWER than the selected
+   * installed version; null otherwise. This is what makes an update visible for an
+   * already-installed extension instead of silently reporting the old copy as current.
+   */
+  readonly availableVersion: string | null
+  /** True ONLY when availableVersion is strictly newer than version. */
+  readonly updateAvailable: boolean
   /** Whether the store holds an installed copy. */
   readonly installed: boolean
   /** Whether the host restored it on this load. */

@@ -1,0 +1,76 @@
+# M3b — R25 blind comparison: RED evidence (task-137)
+# Recorded: 2026-11-22 (before any implementation of scripts/lib/speech-vision-compare.mjs)
+
+COMMAND
+  cd D:\DEV\tool-mode\dsh-tool-mode
+  npx tsx --test packages/dsh-tool-mode/tests/speech-vision-compare.test.ts
+
+EXIT
+  1
+
+OBSERVED (tail of the run, verbatim)
+  at moduleResolve (node:internal/modules/esm/resolve:864:10)
+  at defaultResolve (node:internal/modules/esm/resolve:990:11)
+  at nextResolve (node:internal/modules/esm/hooks:748:28)
+  at resolveBase (file:///D:/DEV/tool-mode/dsh-tool-mode/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:10494)
+  at async resolveDirectory (file:///D:/DEV/tool-mode/dsh-tool-mode/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:11575) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///D:/DEV/tool-mode/dsh-tool-mode/scripts/lib/speech-vision-compare.mjs'
+  }
+  ✖ packages\dsh-tool-mode\tests\speech-vision-compare.test.ts (748.2543ms)
+  ℹ tests 1
+  ℹ pass 0
+  ℹ fail 1
+  ℹ cancelled 0
+  ℹ skipped 0
+  ℹ duration_ms 783.3266
+  ✖ failing tests:
+  test at packages\dsh-tool-mode\tests\speech-vision-compare.test.ts:1:1
+  'test failed'
+
+WHY THIS IS THE INTENDED RED (not a setup error)
+  The suite is new and the module it pins is new: the ONLY failure is the module resolver
+  refusing a file that does not exist yet (ERR_MODULE_NOT_FOUND). No assertion ran, so no
+  expectation is already passing. This is the correct first red for a NEW module under the
+  plan's TDD protocol; the red log is recorded before implementation, and the green run after
+  implementation is recorded separately in the task message.
+
+================================================================================
+AFTER IMPLEMENTATION (the RED section above is the pre-implementation record)
+================================================================================
+
+GREEN — same command, after scripts/lib/speech-vision-compare.mjs existed
+  npx tsx --test packages/dsh-tool-mode/tests/speech-vision-compare.test.ts
+  exit 0
+  ℹ tests 8
+  ℹ pass 8
+  ℹ fail 0
+  ✔ passes a transcript fixture whose observed text clears the threshold
+  ✔ fails a fixture whose observed text is below the threshold
+  ✔ blocks when a fixture has no expected file (never a pass)
+  ✔ blocks when blind is not true
+  ✔ blocks when the baseline is missing
+  ✔ blocks when the threshold is missing or invalid (no invented default)
+  ✔ fails an OCR line mismatch
+  ✔ counts token overlap symmetrically (identical = 1, disjoint = 0)
+
+MUTATION — disable the blind-provenance guard, expect a targeted red
+  change:   if (document.blind !== true)   ->   if (document.blind === 'never-matches')
+  observed: exit 1, ℹ tests 8 / ℹ pass 7 / ℹ fail 1
+            ✖ blocks when blind is not true
+            (every other case stayed green: the suite pins the guard, not the code shape)
+  restored: the original guard, re-run -> exit 0, 8/8 pass
+
+STATIC CHECKS
+  node --check scripts/lib/speech-vision-compare.mjs   -> exit 0
+  node --check scripts/compare-speech-vision.mjs       -> exit 0
+  anti_slop_lint scripts/lib/speech-vision-compare.mjs -> clean (0 findings)
+  anti_slop_lint scripts/compare-speech-vision.mjs     -> clean (0 findings)
+  anti_slop_lint tests/speech-vision-compare.test.ts   -> clean (0 findings)
+
+CLI EXIT-CODE EVIDENCE (synthetic fixtures in %TEMP%, removed afterwards;
+no real expected file was read or written at any point)
+  --min-overlap 0.5, identical text      -> exit 0, PASS, token F1 1 vs 0.5
+  --min-overlap 0.5, disjoint text       -> exit 1, FAIL, token F1 0.2857 vs 0.5
+  --min-overlap omitted                  -> exit 2, BLOCKED
+                                            "--min-overlap is required and must be a finite number in [0,1]; this comparison has no default"

@@ -4,3 +4,6 @@ verify-relocated*.log
 # transient PTC confinement evidence temp
 dsh-tool-mode/.dsh-confinement-tmp/
 .dsh-confinement-tmp/
+
+# npm pack artifacts produced while verifying releases (tracked release tarballs live under verification/release)
+dsh-tool-mode/packages/*/*.tgz

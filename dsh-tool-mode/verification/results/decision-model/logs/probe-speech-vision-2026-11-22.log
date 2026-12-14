@@ -1,0 +1,13 @@
+probe-speech-vision: BLOCKED (8 call(s) attempted)
+  blocked: extension @try-works/extension-desert-ant-voz did not activate: [EXTENSION_IN_USE] @try-works/extension-desert-ant-voz is already active under live process 2392
+  blocked: extension @try-works/harness-vision did not activate: @try-works/harness-vision has no installed record in E:\tmp\ext-matrix-host-store-J922sg; install it before changing its activation state
+  blocked: extension @try-works/extension-mirage did not activate: [EXTENSION_IN_USE] @try-works/extension-mirage is already active under live process 2392
+  ERROR   audio-english-16k:stt_transcribe :: extension did not activate: [EXTENSION_IN_USE] @try-works/extension-desert-ant-voz is already active under live process 2392
+  ERROR   audio-imf-spoken-word:stt_transcribe :: extension did not activate: [EXTENSION_IN_USE] @try-works/extension-desert-ant-voz is already active under live process 2392
+  ERROR   image-describe-probe:describe_image :: extension did not activate: @try-works/harness-vision has no installed record in E:\tmp\ext-matrix-host-store-J922sg; install it before changing its activation state
+  ERROR   image-describe-probe:mirage_describe :: extension did not activate: [EXTENSION_IN_USE] @try-works/extension-mirage is already active under live process 2392
+  ERROR   image-describe-probe:mirage_ocr :: extension did not activate: [EXTENSION_IN_USE] @try-works/extension-mirage is already active under live process 2392
+  ERROR   image-context-command:describe_image :: extension did not activate: @try-works/harness-vision has no installed record in E:\tmp\ext-matrix-host-store-J922sg; install it before changing its activation state
+  ERROR   image-context-command:mirage_describe :: extension did not activate: [EXTENSION_IN_USE] @try-works/extension-mirage is already active under live process 2392
+  ERROR   image-context-command:mirage_ocr :: extension did not activate: [EXTENSION_IN_USE] @try-works/extension-mirage is already active under live process 2392
+wrote verification/results/decision-model/speech-vision-baseline.json

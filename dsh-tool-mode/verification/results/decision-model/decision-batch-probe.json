@@ -1,0 +1,321 @@
+{
+  "status": "BLOCKED",
+  "command": {
+    "argv": [
+      "node",
+      "scripts/probe-decision-batch.mjs",
+      "--profile",
+      "default",
+      "--store",
+      "C:\\Users\\erikb\\.dsh\\profiles\\web\\extensions"
+    ],
+    "script": "scripts/probe-decision-batch.mjs",
+    "hostModule": "scripts/lib/ext-matrix-host.mjs",
+    "extensionStore": "C:\\Users\\erikb\\.dsh\\profiles\\web\\extensions",
+    "profile": "default",
+    "batchSize": 60,
+    "budgetMs": 120000,
+    "node": "v24.11.0",
+    "platform": "win32",
+    "outputFile": "verification/results/decision-model/decision-batch-probe.json",
+    "checkOnly": false,
+    "codeModeRequested": false
+  },
+  "fixtures": {
+    "kind": "test",
+    "batchSize": 60,
+    "items": [
+      {
+        "id": "q01",
+        "prompt": "Does the word \"alpha\" contain the letter \"a\"?"
+      },
+      {
+        "id": "q02",
+        "prompt": "Is \"alpha\" written entirely in lowercase?"
+      },
+      {
+        "id": "q03",
+        "prompt": "Does the word \"alpha\" have more than three letters?"
+      },
+      {
+        "id": "q04",
+        "prompt": "Does \"alpha\" appear in the phrase \"say alpha now\"?"
+      },
+      {
+        "id": "q05",
+        "prompt": "Is the first letter of \"alpha\" a consonant?"
+      },
+      {
+        "id": "q06",
+        "prompt": "Does the word \"bravo\" contain the letter \"a\"?"
+      },
+      {
+        "id": "q07",
+        "prompt": "Is \"bravo\" written entirely in lowercase?"
+      },
+      {
+        "id": "q08",
+        "prompt": "Does the word \"bravo\" have more than three letters?"
+      },
+      {
+        "id": "q09",
+        "prompt": "Does \"bravo\" appear in the phrase \"say bravo now\"?"
+      },
+      {
+        "id": "q10",
+        "prompt": "Is the first letter of \"bravo\" a consonant?"
+      },
+      {
+        "id": "q11",
+        "prompt": "Does the word \"charlie\" contain the letter \"a\"?"
+      },
+      {
+        "id": "q12",
+        "prompt": "Is \"charlie\" written entirely in lowercase?"
+      },
+      {
+        "id": "q13",
+        "prompt": "Does the word \"charlie\" have more than three letters?"
+      },
+      {
+        "id": "q14",
+        "prompt": "Does \"charlie\" appear in the phrase \"say charlie now\"?"
+      },
+      {
+        "id": "q15",
+        "prompt": "Is the first letter of \"charlie\" a consonant?"
+      },
+      {
+        "id": "q16",
+        "prompt": "Does the word \"delta\" contain the letter \"a\"?"
+      },
+      {
+        "id": "q17",
+        "prompt": "Is \"delta\" written entirely in lowercase?"
+      },
+      {
+        "id": "q18",
+        "prompt": "Does the word \"delta\" have more than three letters?"
+      },
+      {
+        "id": "q19",
+        "prompt": "Does \"delta\" appear in the phrase \"say delta now\"?"
+      },
+      {
+        "id": "q20",
+        "prompt": "Is the first letter of \"delta\" a consonant?"
+      },
+      {
+        "id": "q21",
+        "prompt": "Does the word \"echo\" contain the letter \"a\"?"
+      },
+      {
+        "id": "q22",
+        "prompt": "Is \"echo\" written entirely in lowercase?"
+      },
+      {
+        "id": "q23",
+        "prompt": "Does the word \"echo\" have more than three letters?"
+      },
+      {
+        "id": "q24",
+        "prompt": "Does \"echo\" appear in the phrase \"say echo now\"?"
+      },
+      {
+        "id": "q25",
+        "prompt": "Is the first letter of \"echo\" a consonant?"
+      },
+      {
+        "id": "q26",
+        "prompt": "Does the word \"foxtrot\" contain the letter \"a\"?"
+      },
+      {
+        "id": "q27",
+        "prompt": "Is \"foxtrot\" written entirely in lowercase?"
+      },
+      {
+        "id": "q28",
+        "prompt": "Does the word \"foxtrot\" have more than three letters?"
+      },
+      {
+        "id": "q29",
+        "prompt": "Does \"foxtrot\" appear in the phrase \"say foxtrot now\"?"
+      },
+      {
+        "id": "q30",
+        "prompt": "Is the first letter of \"foxtrot\" a consonant?"
+      },
+      {
+        "id": "q31",
+        "prompt": "Does the word \"golf\" contain the letter \"a\"?"
+      },
+      {
+        "id": "q32",
+        "prompt": "Is \"golf\" written entirely in lowercase?"
+      },
+      {
+        "id": "q33",
+        "prompt": "Does the word \"golf\" have more than three letters?"
+      },
+      {
+        "id": "q34",
+        "prompt": "Does \"golf\" appear in the phrase \"say golf now\"?"
+      },
+      {
+        "id": "q35",
+        "prompt": "Is the first letter of \"golf\" a consonant?"
+      },
+      {
+        "id": "q36",
+        "prompt": "Does the word \"hotel\" contain the letter \"a\"?"
+      },
+      {
+        "id": "q37",
+        "prompt": "Is \"hotel\" written entirely in lowercase?"
+      },
+      {
+        "id": "q38",
+        "prompt": "Does the word \"hotel\" have more than three letters?"
+      },
+      {
+        "id": "q39",
+        "prompt": "Does \"hotel\" appear in the phrase \"say hotel now\"?"
+      },
+      {
+        "id": "q40",
+        "prompt": "Is the first letter of \"hotel\" a consonant?"
+      },
+      {
+        "id": "q41",
+        "prompt": "Does the word \"india\" contain the letter \"a\"?"
+      },
+      {
+        "id": "q42",
+        "prompt": "Is \"india\" written entirely in lowercase?"
+      },
+      {
+        "id": "q43",
+        "prompt": "Does the word \"india\" have more than three letters?"
+      },
+      {
+        "id": "q44",
+        "prompt": "Does \"india\" appear in the phrase \"say india now\"?"
+      },
+      {
+        "id": "q45",
+        "prompt": "Is the first letter of \"india\" a consonant?"
+      },
+      {
+        "id": "q46",
+        "prompt": "Does the word \"juliet\" contain the letter \"a\"?"
+      },
+      {
+        "id": "q47",
+        "prompt": "Is \"juliet\" written entirely in lowercase?"
+      },
+      {
+        "id": "q48",
+        "prompt": "Does the word \"juliet\" have more than three letters?"
+      },
+      {
+        "id": "q49",
+        "prompt": "Does \"juliet\" appear in the phrase \"say juliet now\"?"
+      },
+      {
+        "id": "q50",
+        "prompt": "Is the first letter of \"juliet\" a consonant?"
+      },
+      {
+        "id": "q51",
+        "prompt": "Does the word \"kilo\" contain the letter \"a\"?"
+      },
+      {
+        "id": "q52",
+        "prompt": "Is \"kilo\" written entirely in lowercase?"
+      },
+      {
+        "id": "q53",
+        "prompt": "Does the word \"kilo\" have more than three letters?"
+      },
+      {
+        "id": "q54",
+        "prompt": "Does \"kilo\" appear in the phrase \"say kilo now\"?"
+      },
+      {
+        "id": "q55",
+        "prompt": "Is the first letter of \"kilo\" a consonant?"
+      },
+      {
+        "id": "q56",
+        "prompt": "Does the word \"lima\" contain the letter \"a\"?"
+      },
+      {
+        "id": "q57",
+        "prompt": "Is \"lima\" written entirely in lowercase?"
+      },
+      {
+        "id": "q58",
+        "prompt": "Does the word \"lima\" have more than three letters?"
+      },
+      {
+        "id": "q59",
+        "prompt": "Does \"lima\" appear in the phrase \"say lima now\"?"
+      },
+      {
+        "id": "q60",
+        "prompt": "Is the first letter of \"lima\" a consonant?"
+      }
+    ],
+    "failureArmItem": {
+      "id": "invalid-empty-prompt",
+      "prompt": ""
+    },
+    "note": "judgment prompts only: no expected answer is recorded, so no accuracy is claimed or computable from this file"
+  },
+  "observed": {
+    "activation": [
+      {
+        "extension": "@try-works/extension-laya",
+        "ok": true,
+        "detail": "active"
+      }
+    ],
+    "tools": {
+      "registered": true
+    },
+    "measurement": {
+      "elapsedMs": 310,
+      "budgetMs": 120000,
+      "requestedItems": 60,
+      "thresholdMissing": true,
+      "error": "the \"text-backbone\" asset group was not prepared, so the decision family cannot run (MOD-02). The host prepares the six pinned artifacts and verifies every SHA-256 before load"
+    },
+    "failureArm": {},
+    "receipts": {
+      "observed": false,
+      "why": "this harness invokes ctx.tools.execute directly, so it does not traverse the model-call path that writes the receipt ledger read by model_tools {action:\"receipts\"}; it also does not run Code Mode",
+      "whereItWouldBeRead": "model_tools {action:\"receipts\"} on a live host, after a tool_mode_run program that binds decision_batch",
+      "fieldsThatWouldProveOneTopLevelCall": [
+        "one composition receipt with kind/implementationId = hosted-composition for the run",
+        "its runId equals the runId of the nested per-item rows",
+        "nested rows carry parentReceiptId = the composition receipt id, and a callId per item"
+      ],
+      "oneCallIsOneReceiptRow": false,
+      "note": "the plan states \"one call, N rows\" means one TOP-LEVEL call, not one receipt row: nested per-row receipts are expected (R12 semantics)"
+    },
+    "codeMode": {
+      "requested": false,
+      "attempted": false,
+      "status": "NOT_RUN"
+    },
+    "attemptedCalls": 1,
+    "blockedReasons": [
+      "the snapshot host cannot run the decision family because its prepared assets are unavailable: the \"text-backbone\" asset group was not prepared, so the decision family cannot run (MOD-02). The host prepares the six pinned artifacts and verifies every SHA-256 before load"
+    ],
+    "failures": [],
+    "budgetMs": 120000,
+    "measuresWrapperPath": false,
+    "codeModeNote": "run with --code-mode to attempt the wrapper path the plan names; the direct measurement is what this run proves"
+  },
+  "recordedAt": "2026-11-23T13:17:51.193Z"
+}

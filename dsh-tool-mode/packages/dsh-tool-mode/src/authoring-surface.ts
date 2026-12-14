@@ -63,6 +63,24 @@ export interface AuthoringSurfaceDeps {
   readonly authoredToolNames: Set<string>
   readonly authoringRevision: () => string
   readonly evidenceFor: (name: string, digest?: string) => { readonly uses: number; readonly sessions: number; readonly failures: number }
+  /** R24: record a CALLER-REPORTED verification; the action refuses without identity/scope. */
+  readonly recordVerification: (input: {
+    readonly name: string
+    readonly digest: string
+    readonly outcome: 'correct' | 'overridden'
+    readonly verifiedBy: string
+    readonly scopeKey: string
+  }) => void
+  /** R27: the ONLY shadow outcome channel — a caller-reported row; no machine check exists. */
+  readonly recordShadowOutcome: (input: {
+    readonly band: string
+    readonly prediction: string
+    readonly verifiedOutcome: boolean
+    readonly verifiedBy: string
+    readonly workspaceKey: string
+    readonly rootSessionId: string
+    readonly outcomeKind?: 'caller-reported' | undefined
+  }) => { readonly recorded: true; readonly band: string }
   readonly recordArtifactFailure: (input: {
     readonly receiptId: string
     readonly name: string
@@ -358,6 +376,8 @@ export function registerAuthoringTools(deps: AuthoringSurfaceDeps): void {
   const authoredToolNames = deps.authoredToolNames
   const authoringRevision = deps.authoringRevision
   const evidenceFor = deps.evidenceFor
+  const recordVerification = deps.recordVerification
+  const recordShadowOutcome = deps.recordShadowOutcome
   const recordArtifactFailure = deps.recordArtifactFailure
   /** Accept either the stored name or workflow_<name>; stored name wins. */
   const getWorkflowByEitherName = (key: string, context: BuiltScopeContext['context']) => {
@@ -391,7 +411,7 @@ ctx.tools.register(defineTool({
     action: {
       type: 'string',
       required: true,
-      enum: ['save', 'clone', 'list', 'get', 'delete', 'run', 'promote', 'demote'],
+      enum: ['save', 'clone', 'list', 'get', 'delete', 'run', 'promote', 'demote', 'record-verification', 'record-shadow-outcome'],
       description: 'save: create or update (bumps the version). clone: copy to a new name. list/get/delete/run: by name or id. delete is scope-exact and reports deletedScopes/remainingScopes; a wrong-kind name POINTS at its own tool. promote/demote: move the artifact between scopes.',
     },
     name: { type: 'string', description: 'Workflow name (lowercase kebab/snake, 2-64 chars) or its id.' },
@@ -410,6 +430,17 @@ ctx.tools.register(defineTool({
     from: { type: 'string', description: 'demote only: the scope to remove (default the caller scope).' },
     force: { type: 'boolean', description: 'promote only: bypass evidence for a workspace promotion; never valid for global.' },
     keepSource: { type: 'boolean', description: 'promote only: keep the source row (default true).' },
+    /** R24 record-verification: caller-reported outcome; labelled caller-verified, never machine truth. */
+    outcome: { type: 'string', enum: ['correct', 'overridden'], description: 'record-verification only: the caller-reported outcome. Stored as CALLER-VERIFIED (never machine truth).' },
+    /** R24 record-verification: caller identity; absent uses the caller session id (required either way). */
+    verifiedBy: { type: 'string', description: 'record-verification/record-shadow-outcome: caller identity; absent falls back to the caller session id.' },
+    /** R27 record-shadow-outcome: the fixed family:scope band. */
+    band: { type: 'string', description: 'record-shadow-outcome only: the fixed R23 family:scope band (e.g. judgment:in-scope).' },
+    /** R27 record-shadow-outcome: the shadow prediction being scored. */
+    prediction: { type: 'string', description: 'record-shadow-outcome only: the shadow prediction text.' },
+    /** R27 record-shadow-outcome: the caller-reported truth. */
+    verifiedOutcome: { type: 'boolean', description: 'record-shadow-outcome only: the caller-reported verified outcome.' },
+    outcomeKind: { type: 'string', enum: ['caller-reported'], description: 'record-shadow-outcome only: only caller-reported is accepted; rule-verified has no machine-check channel.' },
     all: { type: 'boolean', description: 'list only: include shadowed rows as well as the winners.' },
     limit: { type: 'number', description: 'list only: page size (default 20, max 100).' },
     cursor: { type: 'string', description: 'list only: nextCursor from a previous page.' },
@@ -646,7 +677,54 @@ ctx.tools.register(defineTool({
       })
       return { promoted: true, workflow: promoted.workflow, evidence: decision.evidence } as never
     }
-    throw new Error('unknown action "' + String(action) + '"; expected save, clone, list, get, delete, run, promote or demote')
+    if (action === 'record-verification') {
+      const outcome = request['outcome']
+      if (outcome !== 'correct' && outcome !== 'overridden') {
+        throw new Error('record-verification needs outcome "correct" or "overridden"')
+      }
+      const entry = getWorkflowByEitherName(nameOrId, scope.context)
+      if (entry === undefined) throw new Error('unknown workflow "' + nameOrId + '"')
+      const verifiedBy = typeof request['verifiedBy'] === 'string' && request['verifiedBy'].trim().length > 0
+        ? request['verifiedBy'].trim()
+        : sessionId
+      if (verifiedBy === undefined || verifiedBy.length === 0) {
+        throw new Error('record-verification requires an identified caller (verifiedBy or a session)')
+      }
+      recordVerification({ name: entry.name, digest: entry.digest, outcome, verifiedBy, scopeKey: scope.context.scopeKey })
+      return {
+        recorded: true, callerReported: true, artifactKind: 'workflow', name: entry.name,
+        outcome, verifiedBy, verificationScope: scope.context.scopeKey,
+      } as never
+    }
+    if (action === 'record-shadow-outcome') {
+      const band = typeof request['band'] === 'string' ? request['band'] : ''
+      const prediction = typeof request['prediction'] === 'string' ? request['prediction'] : ''
+      const verifiedOutcome = request['verifiedOutcome']
+      if (typeof verifiedOutcome !== 'boolean') {
+        throw new Error('record-shadow-outcome needs verifiedOutcome true or false')
+      }
+      const outcomeKind = request['outcomeKind']
+      if (outcomeKind !== undefined && outcomeKind !== 'caller-reported') {
+        throw new Error('only caller-reported shadow outcomes are accepted; rule-verified has no machine-check channel in this build')
+      }
+      const verifiedBy = typeof request['verifiedBy'] === 'string' && request['verifiedBy'].trim().length > 0
+        ? request['verifiedBy'].trim()
+        : sessionId
+      if (verifiedBy === undefined || verifiedBy.length === 0) {
+        throw new Error('record-shadow-outcome requires an identified caller (verifiedBy or a session)')
+      }
+      if (scope.rootSessionId === undefined) {
+        throw new Error('record-shadow-outcome requires a caller session scope')
+      }
+      const recorded = recordShadowOutcome({
+        band, prediction, verifiedOutcome, verifiedBy,
+        workspaceKey: scope.workspaceKey,
+        rootSessionId: scope.rootSessionId,
+        ...(outcomeKind === undefined ? {} : { outcomeKind: 'caller-reported' as const }),
+      })
+      return { recorded: true, callerReported: true, band: recorded.band, scopeKey: scope.rootSessionId } as never
+    }
+    throw new Error('unknown action "' + String(action) + '"; expected save, clone, list, get, delete, run, promote, demote, record-verification or record-shadow-outcome')
   },
 }))
 
@@ -663,7 +741,7 @@ ctx.tools.register(defineTool({
     action: {
       type: 'string',
       required: true,
-      enum: ['define', 'clone', 'from-run', 'list', 'get', 'delete', 'promote', 'demote'],
+      enum: ['define', 'clone', 'from-run', 'list', 'get', 'delete', 'promote', 'demote', 'record-verification', 'record-shadow-outcome'],
       description: 'define: create/update and register. clone: copy to a new name. from-run: scaffold a tool from a captured successful run. list/get/delete: by name or id. delete is scope-exact and reports deletedScopes/remainingScopes; a wrong-kind name POINTS at its own tool. promote/demote: move between scopes.',
     },
     name: { type: 'string', description: 'The authored tool name: agent_ followed by lowercase letters, digits or underscores.' },
@@ -703,6 +781,17 @@ ctx.tools.register(defineTool({
     from: { type: 'string', description: 'demote only: the scope to remove (default the caller scope).' },
     force: { type: 'boolean', description: 'promote only: bypass evidence for a workspace promotion; never valid for global.' },
     keepSource: { type: 'boolean', description: 'promote only: keep the source row (default true).' },
+    /** R24 record-verification: caller-reported outcome; labelled caller-verified, never machine truth. */
+    outcome: { type: 'string', enum: ['correct', 'overridden'], description: 'record-verification only: the caller-reported outcome. Stored as CALLER-VERIFIED (never machine truth).' },
+    /** R24 record-verification: caller identity; absent uses the caller session id (required either way). */
+    verifiedBy: { type: 'string', description: 'record-verification/record-shadow-outcome: caller identity; absent falls back to the caller session id.' },
+    /** R27 record-shadow-outcome: the fixed family:scope band. */
+    band: { type: 'string', description: 'record-shadow-outcome only: the fixed R23 family:scope band (e.g. judgment:in-scope).' },
+    /** R27 record-shadow-outcome: the shadow prediction being scored. */
+    prediction: { type: 'string', description: 'record-shadow-outcome only: the shadow prediction text.' },
+    /** R27 record-shadow-outcome: the caller-reported truth. */
+    verifiedOutcome: { type: 'boolean', description: 'record-shadow-outcome only: the caller-reported verified outcome.' },
+    outcomeKind: { type: 'string', enum: ['caller-reported'], description: 'record-shadow-outcome only: only caller-reported is accepted; rule-verified has no machine-check channel.' },
     all: { type: 'boolean', description: 'list only: include shadowed rows as well as the winners.' },
     limit: { type: 'number', description: 'list only: page size (default 20, max 100).' },
     cursor: { type: 'string', description: 'list only: nextCursor from a previous page.' },
@@ -1009,7 +1098,54 @@ ctx.tools.register(defineTool({
       })
       return { promoted: true, tool: visibleToolRow(promoted.tool), evidence: decision.evidence } as never
     }
-    throw new Error('unknown action "' + String(action) + '"; expected define, clone, from-run, list, get, delete, promote or demote')
+    if (action === 'record-verification') {
+      const outcome = request['outcome']
+      if (outcome !== 'correct' && outcome !== 'overridden') {
+        throw new Error('record-verification needs outcome "correct" or "overridden"')
+      }
+      const entry = authoringStore.getTool(nameOrId, scope.context)
+      if (entry === undefined) throw new Error('unknown tool "' + nameOrId + '"')
+      const verifiedBy = typeof request['verifiedBy'] === 'string' && request['verifiedBy'].trim().length > 0
+        ? request['verifiedBy'].trim()
+        : sessionId
+      if (verifiedBy === undefined || verifiedBy.length === 0) {
+        throw new Error('record-verification requires an identified caller (verifiedBy or a session)')
+      }
+      recordVerification({ name: entry.name, digest: entry.digest, outcome, verifiedBy, scopeKey: scope.context.scopeKey })
+      return {
+        recorded: true, callerReported: true, artifactKind: 'tool', name: entry.name,
+        outcome, verifiedBy, verificationScope: scope.context.scopeKey,
+      } as never
+    }
+    if (action === 'record-shadow-outcome') {
+      const band = typeof request['band'] === 'string' ? request['band'] : ''
+      const prediction = typeof request['prediction'] === 'string' ? request['prediction'] : ''
+      const verifiedOutcome = request['verifiedOutcome']
+      if (typeof verifiedOutcome !== 'boolean') {
+        throw new Error('record-shadow-outcome needs verifiedOutcome true or false')
+      }
+      const outcomeKind = request['outcomeKind']
+      if (outcomeKind !== undefined && outcomeKind !== 'caller-reported') {
+        throw new Error('only caller-reported shadow outcomes are accepted; rule-verified has no machine-check channel in this build')
+      }
+      const verifiedBy = typeof request['verifiedBy'] === 'string' && request['verifiedBy'].trim().length > 0
+        ? request['verifiedBy'].trim()
+        : sessionId
+      if (verifiedBy === undefined || verifiedBy.length === 0) {
+        throw new Error('record-shadow-outcome requires an identified caller (verifiedBy or a session)')
+      }
+      if (scope.rootSessionId === undefined) {
+        throw new Error('record-shadow-outcome requires a caller session scope')
+      }
+      const recorded = recordShadowOutcome({
+        band, prediction, verifiedOutcome, verifiedBy,
+        workspaceKey: scope.workspaceKey,
+        rootSessionId: scope.rootSessionId,
+        ...(outcomeKind === undefined ? {} : { outcomeKind: 'caller-reported' as const }),
+      })
+      return { recorded: true, callerReported: true, band: recorded.band, scopeKey: scope.rootSessionId } as never
+    }
+    throw new Error('unknown action "' + String(action) + '"; expected define, clone, from-run, list, get, delete, promote, demote, record-verification or record-shadow-outcome')
   },
 }))
 }

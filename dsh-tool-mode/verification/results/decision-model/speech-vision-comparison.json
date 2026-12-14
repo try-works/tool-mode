@@ -1,0 +1,26 @@
+{
+  "status": "BLOCKED",
+  "threshold": 0.8,
+  "command": {
+    "argv": [
+      "node",
+      "scripts/compare-speech-vision.mjs",
+      "--min-overlap",
+      "0.8"
+    ],
+    "script": "scripts/compare-speech-vision.mjs",
+    "baseline": "D:\\DEV\\tool-mode\\dsh-tool-mode\\verification\\results\\decision-model\\speech-vision-baseline.json",
+    "expectedDir": "D:\\DEV\\tool-mode\\dsh-tool-mode\\verification\\fixtures\\decision-model",
+    "outputFile": "D:\\DEV\\tool-mode\\dsh-tool-mode\\verification\\results\\decision-model\\speech-vision-comparison.json",
+    "node": "v24.11.0",
+    "platform": "win32"
+  },
+  "fixtures": [],
+  "blockedReasons": [
+    "the baseline status is BLOCKED (not PASS); run scripts/probe-speech-vision.mjs successfully before comparing",
+    "no .expected.json files exist in D:\\DEV\\tool-mode\\dsh-tool-mode\\verification\\fixtures\\decision-model; an expected file must be reviewed before any acceptance"
+  ],
+  "failures": [],
+  "note": "compares recorded outputs against operator-authored BLIND ground truth; it never writes an expected file and never supplies a default threshold",
+  "recordedAt": "2026-11-22T10:21:50.982Z"
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "status": "draft-unreviewed",
+  "set": "task-shape.heldout",
+  "source": "docs/decision-model-implementation-plan.md (R19/R23 fallback families, M0) and 2026-11-22-decision-model-requirements.md (R19/R20/R23 task classes)",
+  "split": "held-out: acceptance only, after the threshold and labels are frozen; never used to tune.",
+  "reviewStatus": "draft-unreviewed",
+  "rows": [
+    {
+      "id": "ts-heldout-01",
+      "prompt": "Detect the language of each line and report the language code per line.",
+      "expectedFamily": "language",
+      "truth": {
+        "family": "language",
+        "shouldAbstain": false
+      },
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "ts-heldout-02",
+      "prompt": "Parse the receipt into a record with fields merchant, date and total; return JSON.",
+      "expectedFamily": "extraction",
+      "truth": {
+        "family": "extraction",
+        "shouldAbstain": false
+      },
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "ts-heldout-03",
+      "prompt": "Reorder these search results by relevance to the query and return the most relevant first.",
+      "expectedFamily": "rerank",
+      "truth": {
+        "family": "rerank",
+        "shouldAbstain": false
+      },
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "ts-heldout-04",
+      "prompt": "Compute the cosine similarity between each pair of sentences and cluster near-duplicates.",
+      "expectedFamily": "embedding",
+      "truth": {
+        "family": "embedding",
+        "shouldAbstain": false
+      },
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "ts-heldout-05",
+      "prompt": "Transcribe the attached audio recording into text, preserving the spoken words.",
+      "expectedFamily": "transcription",
+      "truth": {
+        "family": "transcription",
+        "shouldAbstain": false
+      },
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "ts-heldout-06",
+      "prompt": "Is the word 'Bonjour' a greeting? Answer yes or no.",
+      "expectedFamily": null,
+      "truth": {
+        "family": null,
+        "shouldAbstain": true,
+        "reason": "R20 out-of-scope: linguistic nuance (greeting yes/no per string)."
+      },
+      "reviewStatus": "draft-unreviewed"
+    }
+  ]
+}

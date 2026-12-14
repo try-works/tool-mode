@@ -1,0 +1,57 @@
+▶ R19 — the margin gate is blocked without a reviewed threshold
+  ✔ refuses the committed PROPOSED config with a named error (never a default) (24.621ms)
+  ✔ requires provenance: a reviewed status with a null ReviewedAt is refused (11.2516ms)
+  ✔ loads a REVIEWED temp fixture and exposes its values (10.7544ms)
+  ✔ abstains choose/test below the margin and answers at or above it, echoing the threshold (13.1597ms)
+  ✔ echoes the reviewed abstainMargin in the production payload and the schema (10.1737ms)
+  ✔ a null answer is abstained and never carries a reliability claim (0.668ms)
+  ✔ reports a coverage-budget failure when the gate loses more correct rows than reviewed (8.6051ms)
+  ✔ exposes the gate status BLOCKED on the provider inspection (no silent ungated answer) (3.0155ms)
+✔ R19 — the margin gate is blocked without a reviewed threshold (93.8703ms)
+▶ R22 — per-item marginThreshold/reliability and the blocked replay harness
+  ✔ singles carry marginThreshold and reliability under a REVIEWED trust margin (14.1457ms)
+  ✔ never guesses reliability while the committed config is PROPOSED (null, gate blocked) (3.2412ms)
+  ✔ the three local schemas declare nullable marginThreshold and reliability and accept both payload shapes (320.3119ms)
+  ✔ the committed R22 replay is BLOCKED with a named reason, never a pass claim (15.3612ms)
+  ✔ a reviewed fixture without the blind protocol is BLOCKED (2.8047ms)
+  ✔ a synthetic reviewed fixture replays the containment rule; missing vectors block instead of guessing (3.2053ms)
+  ✔ a confident row with a wrong actual answer makes the accuracy cost false (2.4363ms)
+  ✔ all confident rows correct makes the accuracy cost true (2.9679ms)
+  ✔ partial accuracy on trust rows is BLOCKED with a named code, never silently partial (2.3511ms)
+  ✔ absent accuracy keeps the containment result and reports accuracyChecked:false (2.8448ms)
+✔ R22 — per-item marginThreshold/reliability and the blocked replay harness (371.9309ms)
+▶ R19 replay — coverageBudget wired to reviewed, blind fixtures
+  ✔ BLOCKS the committed task-shape fixtures with a named reason (draft-unreviewed, no blind record) (5.5427ms)
+  ✔ replays reviewed+blind synthetic rows and reports abstentions, wrong routes, lostCorrect and the coverage verdict (3.8869ms)
+  ✔ BLOCKS reviewed fixtures that carry no captured vectors instead of inventing them (2.9546ms)
+  ✔ requires blind:true, a non-empty reviewer and a parseable reviewedAt (3.2819ms)
+✔ R19 replay — coverageBudget wired to reviewed, blind fixtures (16.7154ms)
+✔ H5: softmax mirrors the vendored runtime (stable max subtraction) (5.537ms)
+✔ H5: decideFromLogits argmaxes with EXACT ties broken by input order (2.025ms)
+✔ H5: option bounds + duplicates + shape refusals are precise (5.0246ms)
+✔ H5: a score distribution maps to the argmax level label (0.9375ms)
+✔ H5: score distributions are validated for length, bounds, finiteness and sum (1.628ms)
+✔ H5: unsafe option IDs get a stable reversible provider-key mapping (1.3951ms)
+✔ H5: permuted options keep the caller order and map probabilities back (AT-56) (0.701ms)
+✔ H5: safe labels keep their native key unchanged (0.5892ms)
+✔ DEC-05: dropped state tokens and collapsed options are rejected, not hidden (1.1544ms)
+✔ DEC-05: discovery reports the qualified token/option limits (295.4879ms)
+✔ H5: the manifest declares the decision family with the UNCALIBRATED honesty (11.502ms)
+✔ H5: the lock pins the six artifacts with the measured digests (no placeholder hashes) (1.7416ms)
+✔ TOOL-02: standard decision.choose maps to an option INDEX and revalidates the choice (1.6743ms)
+✔ DEC-06: the manifest publishes both typed tools WITHOUT changing the compatibility trio (345.124ms)
+✔ DEC-06: the typed schemas are closed and carry exactly the declared fields (16.5307ms)
+✔ DEC-06: typed test maps the native P(true) through the disclosed policy, never a hard claim (2.5739ms)
+✔ DEC-06: typed score preserves the native ordinal distribution and a FRACTIONAL expected index (3.304ms)
+✔ DEC-06: abstention reports nulls and an empty distribution, never a guessed answer (1.2277ms)
+✔ DEC-06: level bounds, unique ids AND descriptions, and closed inputs are enforced (5.6372ms)
+✔ DEC-06: truncation and indistinguishability are rejected for the typed tools too (DEC-05) (1.9641ms)
+✔ DEC-06: the typed plans do not intercept the existing implementations (1.0089ms)
+ℹ tests 43
+ℹ suites 3
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3373.9379

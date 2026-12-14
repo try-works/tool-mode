@@ -1,0 +1,13 @@
+{
+  "kind": "test",
+  "items": [
+    {
+      "id": "b1",
+      "prompt": "Is a 16 kHz mono PCM WAV an acceptable audio input for speech transcription?"
+    },
+    {
+      "id": "b2",
+      "prompt": "Is a canary deployment a way to limit the blast radius of a release?"
+    }
+  ]
+}

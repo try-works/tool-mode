@@ -1,0 +1,20 @@
+{
+  "requirementId": "R18",
+  "requirement": "R18 no uncalibrated confidence",
+  "status": "PASS (unit, local surface) / NOT_RUN (standard-JEV arm)",
+  "implemented": [
+    "local decision_test/choose/score contracts 2.0.0 baseline, now 2.1.0 (additive optional shadow): no confidence/calibrated/answer_confidence",
+    "probabilityKind=model_probability, margin, scope, abstained retained",
+    "standard decision.choose and JEV remain 1.0.0 by M0 inventory (live surface is extension-local)"
+  ],
+  "tests": [
+    "packages/extension-laya/tests/decision-v2-contract.test.ts",
+    "packages/extension-laya/tests/packaging.test.ts"
+  ],
+  "evidence": [
+    "verification/results/decision-model/red/m1b-r18-v2.log",
+    "verification/results/decision-model/green/m1b-r18-v2.log"
+  ],
+  "notes": "The 100-item ECE arm is NOT_RUN until the labelled set is built; the field is removed on the live(local) surface.",
+  "recordedAt": "2026-11-22"
+}

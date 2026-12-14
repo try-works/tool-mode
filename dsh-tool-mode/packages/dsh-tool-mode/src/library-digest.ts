@@ -14,6 +14,8 @@ import {
   rankAdoptionCandidates,
   type AdoptionDigestCandidate,
 } from './adoption-digest-ranking.ts'
+/* oxlint-disable anti-slop/no-shape-in-symbol-names -- SAFETY: "task shape" is the plan's R23 domain term (R23's task-shape-patterns.json), not a structural descriptor. */
+import type { TaskShapeFamily } from './task-shape-patterns.ts'
 
 /** Default cap for the directive digest, as the plan requires. */
 export const DIRECTIVE_DIGEST_MAX_CHARS = 1000
@@ -126,6 +128,18 @@ export interface DirectiveDigestOptions extends LibraryDigestOptions {
   readonly sessionId?: string
   /** How many other artifacts to name in the compact list. Defaults to 3. */
   readonly maxSupporting?: number
+  /**
+   * R23 replace mode: the router's decided family and tool hint. When present the digest
+   * emits exactly ONE `Task shape:` directive and no `Use` line; when absent (off or an
+   * abstained router) the existing R14 directive is unchanged.
+   */
+  readonly taskShape?: { readonly family: TaskShapeFamily; readonly tool: string }
+  /**
+   * R26: the structural cold-start text used when the caller has NO eligible artifacts.
+   * Callers compute it (catalog + routing hint + synthesized rule); this module returns it
+   * instead of an empty string, so the host never renders an empty directive.
+   */
+  readonly structural?: string
 }
 
 /** End a fragment with a period exactly once. */
@@ -155,6 +169,14 @@ function aggregateCaveat(candidate: VerifiabilityCandidate): string {
  * time" instruction named the worst route. When no nested tool is declared, no route is
  * invented.
  */
+/**
+ * R24: the cheapest verification route as a public helper (the digest also renders it,
+ * regardless of which artifact ranks first). @param candidate - the candidate. @returns the route sentence.
+ */
+export function cheapestVerificationRoute(candidate: VerifiabilityCandidate): string {
+  return verificationRoute(candidate)
+}
+
 function verificationRoute(candidate: VerifiabilityCandidate): string {
   // R11: a declared perItem mode is the one-call route; it beats the nested-tool loop.
   if (candidate.perItem === true) {
@@ -199,9 +221,18 @@ function evidenceLine(candidate: AdoptionDigestCandidate): string {
   const sessions = candidate.sessions !== undefined && candidate.sessions > 0
     ? ' across ' + String(candidate.sessions) + (candidate.sessions === 1 ? ' session' : ' sessions')
     : ''
+  /**
+   * R24: recorded verifications are CALLER-REPORTED, never machine truth. The label is part
+   * of the evidence line so a reader cannot mistake it for an independent check.
+   */
+  const verifiedSamples = (candidate.verifiedCorrect ?? 0) + (candidate.overridden ?? 0)
+  const callerVerified = verifiedSamples === 0
+    ? ''
+    : ' Caller-verified: ' + String(candidate.verifiedCorrect ?? 0) + ' of ' + String(verifiedSamples)
+      + ' correct (caller-reported).'
   // R13: crash-free is NOT correctness. Name the measurement, never "evidence".
   return 'Completed without a recorded error: ' + String(candidate.uses) + ' uses, ' + String(candidate.failures) + ' ' + plural
-    + sessions + percent + '.'
+    + sessions + percent + '.' + callerVerified
 }
 
 /**
@@ -222,12 +253,22 @@ export function buildDirectiveDigest(
   const maxChars = Math.max(80, options.maxChars ?? DIRECTIVE_DIGEST_MAX_CHARS)
   const maxLines = Math.max(1, options.maxLines ?? DIRECTIVE_DIGEST_MAX_LINES)
   const maxSupporting = Math.max(0, options.maxSupporting ?? DEFAULT_MAX_SUPPORTING)
+  /**
+   * R23 replace mode: the router already decided, so the task-shape hint REPLACES the
+   * fixed "Use X" line. Exactly one imperative line is emitted and no artifact is named.
+   */
+  if (options.taskShape !== undefined) {
+    return truncate(
+      'Task shape: ' + oneLine(options.taskShape.family) + ' — try ' + oneLine(options.taskShape.tool) + ' first.',
+      maxChars,
+    )
+  }
 
   const visible = rows.filter(row => row.scope !== 'session'
     || (options.sessionId !== undefined && row.sessionId === options.sessionId))
   const ranked = rankAdoptionCandidates(visible)
   const top = ranked[0]
-  if (top === undefined) return ''
+  if (top === undefined) return options.structural ?? ''
 
   const callableName = oneLine(top.callableName)
   const purpose = truncate(oneLine(top.description), FRAGMENT_MAX_CHARS)
@@ -259,8 +300,8 @@ export function buildDirectiveDigest(
    */
   const aggregate = aggregateCaveat(top)
   const lines: string[] = [purpose.length === 0
-    ? 'Use ' + callableName + callSignature + stored + unverified + '.' + batchHint + verify + aggregate
-    : 'Use ' + callableName + callSignature + stored + unverified + ' — ' + sentence(purpose) + batchHint + verify + aggregate]
+    ? 'Use ' + callableName + callSignature + stored + unverified + '.' + batchHint + aggregate
+    : 'Use ' + callableName + callSignature + stored + unverified + ' — ' + sentence(purpose) + batchHint + aggregate]
   const knownFailure = top.knownFailure === undefined ? undefined : truncate(oneLine(top.knownFailure), FRAGMENT_MAX_CHARS)
   // The five-use rule gates the caveat and its counts together: a one-use failure is real
   // evidence, but it is not enough to advertise a "known failure" mode yet.
@@ -268,6 +309,11 @@ export function buildDirectiveDigest(
     lines.push('Known failure: ' + sentence(knownFailure))
   }
   if (top.uses >= 5 && top.unverified !== true && verification === undefined) lines.push(evidenceLine(top))
+  /**
+   * R24: name the cheapest verification route for the TOP artifact regardless of which
+   * artifact ranks first; the route is the same R11 route the aggregate caveat uses.
+   */
+  lines.push('Cheapest verification: ' + verificationRoute(top))
   /**
    * Supporting rows are not just names. A field that reaches only the imperative
    * candidate is invisible whenever an artifact ranks second — E28 put both markers on
@@ -295,6 +341,9 @@ export function buildDirectiveDigest(
     // would render '…agree.].' — one closing mark is enough.
     lines.push(line.endsWith(']') ? line : line + '.')
   }
+  // R3: the explicit pointer must END the digest. Render the verification instruction on
+  // its own final line so the R24 cheapest-route line cannot displace the pointer.
+  if (verify.length > 0) lines.push(verify.trimStart())
 
   const bounded = lines.slice(0, maxLines)
   let text = bounded.join('\n')

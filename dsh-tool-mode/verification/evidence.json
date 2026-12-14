@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-22T00:09:35.180Z",
+  "generatedAt": "2026-11-23T23:41:05.753Z",
   "git": {
-    "commit": "4a97d7a9381189265c1348b3fcfe51df31f22e55",
+    "commit": "9a339490273974b9d3f2bcca2a87c94d1ccf5c2e",
     "branch": "main",
     "dirty": true
   },
@@ -56,8 +56,8 @@
     },
     {
       "path": "packages/extension-laya/models.lock.json",
-      "sha256": "d7949f3c69966dda720a65ef433ff75b5ec6c60e4c0c5c480178af083096142f",
-      "bytes": 5117
+      "sha256": "cd6b1e0b74baba16d558eb6df651a91241b179d68e8c7e4c9eefe612de93e8cc",
+      "bytes": 4956
     },
     {
       "path": "docs/tool-mode/fixtures/mcp-2026-07-28/MANIFEST.json",
@@ -73,7 +73,7 @@
   "packages": [
     {
       "name": "@try-works/dsh-tool-mode",
-      "version": "0.5.119",
+      "version": "0.7.6",
       "path": "packages/dsh-tool-mode"
     },
     {
@@ -108,7 +108,7 @@
     },
     {
       "name": "@try-works/tool-mode-recipes",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "path": "packages/tool-mode-recipes"
     },
     {
@@ -2851,7 +2851,10 @@
       "summary": "Probabilities and abstention.",
       "owningModule": "packages/extension-laya/src/",
       "testLayer": "unit",
-      "testIds": [],
+      "testIds": [
+        "packages/extension-laya/tests/decision-margin-abstention.test.ts",
+        "packages/extension-laya/tests/decision-v2-contract.test.ts"
+      ],
       "requiredPlatform": "any",
       "requirementStatus": "DONE",
       "testStatus": "PASS",

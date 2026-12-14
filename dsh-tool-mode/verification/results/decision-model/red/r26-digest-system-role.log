@@ -1,0 +1,33 @@
+▶ session artifacts in the per-turn prompt
+  ✔ names the caller auto-draft at assembly time, with its call shape (2605.837ms)
+  ✖ appends the digest to the first task step, not only the standing section (919.5718ms)
+  ✔ does not leak one session auto-draft into another session assembly (964.5873ms)
+  ✔ presents the caller draft and a workspace workflow together (1053.8756ms)
+✖ session artifacts in the per-turn prompt (5558.385ms)
+ℹ tests 4
+ℹ suites 1
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15759.3169
+
+✖ failing tests:
+
+test at packages\dsh-tool-mode\tests\adoption-session-prompt.test.ts:122:3
+✖ appends the digest to the first task step, not only the standing section (919.5718ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'user' !== 'system'
+  
+      at TestContext.<anonymous> (D:\DEV\tool-mode\dsh-tool-mode\packages\dsh-tool-mode\tests\adoption-session-prompt.test.ts:146:12)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'user',
+    expected: 'system',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

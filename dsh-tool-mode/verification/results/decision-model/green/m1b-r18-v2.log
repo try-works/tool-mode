@@ -1,0 +1,10 @@
+✔ the three local 2.0.0 schemas require margin/scope/probabilityKind and no confidence (965.7141ms)
+✔ the local payload builders emit the v2 envelope (no confidence, margin/probabilityKind/scope) (556.2946ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5420.8564

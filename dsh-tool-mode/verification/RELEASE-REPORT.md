@@ -1,6 +1,6 @@
 # Tool Mode release report
 
-Generated 2026-11-22T00:09:35.180Z from commit `4a97d7a9381189265c1348b3fcfe51df31f22e55` (working tree DIRTY, so this describes a state that exists in no commit).
+Generated 2026-11-23T23:41:05.753Z from commit `9a339490273974b9d3f2bcca2a87c94d1ccf5c2e` (working tree DIRTY, so this describes a state that exists in no commit).
 
 ## How to reproduce
 
@@ -12,14 +12,14 @@ requirements needing either are recorded as BLOCKED or NOT_RUN rather than PASS.
 
 | Package | Version |
 |---|---|
-| `@try-works/dsh-tool-mode` | 0.5.119 |
+| `@try-works/dsh-tool-mode` | 0.7.6 |
 | `@try-works/tool-mode-contracts` | 0.1.1 |
 | `@try-works/tool-mode-extension-sdk` | 0.1.5 |
 | `@try-works/extension-desert-ant-tongue` | 0.1.3 |
 | `@try-works/extension-desert-ant-voz` | 0.1.5 |
 | `@try-works/extension-embeddinggemma` | 0.1.2 |
 | `@try-works/extension-needle` | 0.1.3 |
-| `@try-works/tool-mode-recipes` | 0.1.0 |
+| `@try-works/tool-mode-recipes` | 0.1.1 |
 | `@try-works/tool-mode-harness-text` | 0.1.0 |
 
 ## Requirement status

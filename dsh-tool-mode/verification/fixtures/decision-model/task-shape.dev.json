@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "status": "draft-unreviewed",
+  "set": "task-shape.dev",
+  "source": "docs/decision-model-implementation-plan.md (R19/R23 fallback families, M0) and 2026-11-22-decision-model-requirements.md (R19/R20/R23 task classes)",
+  "split": "development: used only to fit/choose the tier-1/tier-2 threshold and to review coverage; never acceptance.",
+  "reviewStatus": "draft-unreviewed",
+  "rows": [
+    {
+      "id": "ts-dev-01",
+      "prompt": "For each of the three customer reviews below, count how many are written in each language and return counts per language.",
+      "expectedFamily": "language",
+      "truth": {
+        "family": "language",
+        "shouldAbstain": false
+      },
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "ts-dev-02",
+      "prompt": "Extract the customer name, city and email from the support message into JSON.",
+      "expectedFamily": "extraction",
+      "truth": {
+        "family": "extraction",
+        "shouldAbstain": false
+      },
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "ts-dev-03",
+      "prompt": "Rank the ten candidate passages by relevance to the question and return the top five.",
+      "expectedFamily": "rerank",
+      "truth": {
+        "family": "rerank",
+        "shouldAbstain": false
+      },
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "ts-dev-04",
+      "prompt": "Describe what is visible in the attached screenshot, including any text.",
+      "expectedFamily": "vision",
+      "truth": {
+        "family": "vision",
+        "shouldAbstain": false
+      },
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "ts-dev-05",
+      "prompt": "Is this statement acceptable: 'The invoice total is correct'? Answer yes or no.",
+      "expectedFamily": "judgment",
+      "truth": {
+        "family": "judgment",
+        "shouldAbstain": false
+      },
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "ts-dev-06",
+      "prompt": "Plan the tool calls needed to build a per-language count from these texts; propose the calls.",
+      "expectedFamily": "planning",
+      "truth": {
+        "family": "planning",
+        "shouldAbstain": false
+      },
+      "reviewStatus": "draft-unreviewed"
+    }
+  ]
+}

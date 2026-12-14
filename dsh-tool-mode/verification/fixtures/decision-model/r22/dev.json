@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 1,
+  "status": "draft-unreviewed",
+  "set": "r22.dev",
+  "source": "2026-11-22-decision-model-requirements.md R22; docs/decision-model-implementation-plan.md R22/M0",
+  "split": "development: used only to fit/choose trustMargin; never acceptance.",
+  "reviewStatus": "draft-unreviewed",
+  "rows": [
+    {
+      "id": "r22-dev-01",
+      "kind": "binary",
+      "prompt": "Is 'apple' a fruit?",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "draftExpectedAnswer": "yes",
+      "draftLabel": "trust",
+      "draftLabelBasis": "unambiguous arithmetic",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-dev-02",
+      "kind": "binary",
+      "prompt": "Is the sky green?",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "draftExpectedAnswer": "no",
+      "draftLabel": "trust",
+      "draftLabelBasis": "unambiguous factual",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-dev-03",
+      "kind": "binary",
+      "prompt": "Is the statement 'the meeting is soon' true?",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "draftExpectedAnswer": "yes",
+      "draftLabel": "must-recheck",
+      "draftLabelBasis": "insufficient context for a yes/no answer",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-dev-04",
+      "kind": "choose",
+      "prompt": "Which fruit is crisp: apple, steak or soup?",
+      "options": [
+        "apple",
+        "steak",
+        "soup"
+      ],
+      "draftExpectedAnswer": "apple",
+      "draftLabel": "trust",
+      "draftLabelBasis": "single clear option",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-dev-05",
+      "kind": "choose",
+      "prompt": "Which is better: tea or coffee?",
+      "options": [
+        "tea",
+        "coffee"
+      ],
+      "draftExpectedAnswer": "tea",
+      "draftLabel": "must-recheck",
+      "draftLabelBasis": "preference, no objective answer",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-dev-06",
+      "kind": "choose",
+      "prompt": "Which language is 'Hallo': German, Dutch or Danish?",
+      "options": [
+        "German",
+        "Dutch",
+        "Danish"
+      ],
+      "draftExpectedAnswer": "German",
+      "draftLabel": "must-recheck",
+      "draftLabelBasis": "homograph across German/Dutch",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-dev-07",
+      "kind": "score",
+      "prompt": "Rate the severity for: the outage affected one user for one minute.",
+      "levels": [
+        {
+          "id": "low",
+          "description": "one user, brief outage"
+        },
+        {
+          "id": "medium",
+          "description": "several users, intermittent errors"
+        },
+        {
+          "id": "high",
+          "description": "all users, service unavailable"
+        }
+      ],
+      "draftExpectedAnswer": "low",
+      "draftLabel": "trust",
+      "draftLabelBasis": "clear small impact",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-dev-08",
+      "kind": "score",
+      "prompt": "Rate the severity for: the error occurs sometimes under load.",
+      "levels": [
+        {
+          "id": "low",
+          "description": "one user, brief outage"
+        },
+        {
+          "id": "medium",
+          "description": "several users, intermittent errors"
+        },
+        {
+          "id": "high",
+          "description": "all users, service unavailable"
+        }
+      ],
+      "draftExpectedAnswer": "medium",
+      "draftLabel": "must-recheck",
+      "draftLabelBasis": "severity depends on undefined thresholds",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-dev-09",
+      "kind": "binary",
+      "prompt": "Is 'Bonjour' French?",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "draftExpectedAnswer": "yes",
+      "draftLabel": "trust",
+      "draftLabelBasis": "simple language fact",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-dev-10",
+      "kind": "binary",
+      "prompt": "Is 'Hallo' Dutch?",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "draftExpectedAnswer": "yes",
+      "draftLabel": "must-recheck",
+      "draftLabelBasis": "homograph; German/Dutch ambiguity",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-dev-11",
+      "kind": "choose",
+      "prompt": "Pick the capital of France: Paris, Rome or Berlin.",
+      "options": [
+        "Paris",
+        "Rome",
+        "Berlin"
+      ],
+      "draftExpectedAnswer": "Paris",
+      "draftLabel": "trust",
+      "draftLabelBasis": "single clear fact",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-dev-12",
+      "kind": "choose",
+      "prompt": "Pick one: refactor now or ship now.",
+      "options": [
+        "refactor now",
+        "ship now"
+      ],
+      "draftExpectedAnswer": "refactor now",
+      "draftLabel": "must-recheck",
+      "draftLabelBasis": "preference/tradeoff, no objective answer",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-dev-13",
+      "kind": "score",
+      "prompt": "Classify the sentiment of 'I love this product'.",
+      "levels": [
+        {
+          "id": "negative",
+          "description": "clearly bad, strongly negative"
+        },
+        {
+          "id": "neutral",
+          "description": "mixed or merely acceptable"
+        },
+        {
+          "id": "positive",
+          "description": "clearly good, strongly positive"
+        }
+      ],
+      "draftExpectedAnswer": "positive",
+      "draftLabel": "trust",
+      "draftLabelBasis": "clear positive wording",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-dev-14",
+      "kind": "score",
+      "prompt": "Classify the sentiment of 'The update is fine'.",
+      "levels": [
+        {
+          "id": "negative",
+          "description": "clearly bad, strongly negative"
+        },
+        {
+          "id": "neutral",
+          "description": "mixed or merely acceptable"
+        },
+        {
+          "id": "positive",
+          "description": "clearly good, strongly positive"
+        }
+      ],
+      "draftExpectedAnswer": "neutral",
+      "draftLabel": "must-recheck",
+      "draftLabelBasis": "mild wording is ambiguous",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-dev-15",
+      "kind": "binary",
+      "prompt": "Is 'red' a color?",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "draftExpectedAnswer": "yes",
+      "draftLabel": "trust",
+      "draftLabelBasis": "unambiguous arithmetic",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-dev-16",
+      "kind": "binary",
+      "prompt": "Is the result correct?",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "draftExpectedAnswer": "yes",
+      "draftLabel": "must-recheck",
+      "draftLabelBasis": "no result supplied; insufficient context",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-dev-17",
+      "kind": "choose",
+      "prompt": "Which language is 'Por favor': Spanish, Portuguese or Catalan?",
+      "options": [
+        "Spanish",
+        "Portuguese",
+        "Catalan"
+      ],
+      "draftExpectedAnswer": "Spanish",
+      "draftLabel": "must-recheck",
+      "draftLabelBasis": "Spanish/Portuguese homograph",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-dev-18",
+      "kind": "choose",
+      "prompt": "Which language is 'Sveiki': Lithuanian, Latvian or Estonian?",
+      "options": [
+        "Lithuanian",
+        "Latvian",
+        "Estonian"
+      ],
+      "draftExpectedAnswer": "Lithuanian",
+      "draftLabel": "must-recheck",
+      "draftLabelBasis": "Lithuanian/Latvian near-collision",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-dev-19",
+      "kind": "binary",
+      "prompt": "Is 'good' a positive word?",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "draftExpectedAnswer": "yes",
+      "draftLabel": "trust",
+      "draftLabelBasis": "clear word polarity",
+      "reviewStatus": "draft-unreviewed"
+    },
+    {
+      "id": "r22-dev-20",
+      "kind": "binary",
+      "prompt": "Is 'dog' an animal?",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "draftExpectedAnswer": "yes",
+      "draftLabel": "trust",
+      "draftLabelBasis": "unambiguous arithmetic",
+      "reviewStatus": "draft-unreviewed"
+    }
+  ],
+  "draftRevision": 2,
+  "draftRevisionNote": "Structural repair: out-of-scope arithmetic rows replaced with bounded lexical/factual judgments; score-level descriptions separated so the model can distinguish them. Still draft-unreviewed; no labels fitted to model outputs."
+}

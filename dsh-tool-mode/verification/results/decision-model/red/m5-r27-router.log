@@ -1,0 +1,24 @@
+# M5d red episode — R27 shadow router hooks (task-133)
+
+Command (from `D:/DEV/tool-mode/dsh-tool-mode`):
+```
+npx tsx --test packages/dsh-tool-mode/tests/task-router-tier2.test.ts
+```
+
+Result: tests 11, pass 4, fail 7. The four passes are the controls (the three pre-existing
+R23 tier-2 cases plus "a graduated band may serve" — graduation itself is core behaviour and
+already served tier 2 through the existing gate path). The router has no shadow context, so
+every shadow case fails at the first assertion:
+- disabled shadow still calls the judge / does not report `shadow.recorded === false`;
+- ungraduated prediction is not kept out of the served route and no ledger row is produced;
+- no-verified / caller-reported / governor-throw / unknown-band / corrupt-ledger cases all
+  fail the same way (missing `shadow` evidence).
+```
+✖ ungraduated: the judge runs but the prediction is never served; a verified outcome writes one shadow row
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal
+✖ writes NO row without a verified outcome
+✖ labels a caller-reported outcome and never uses it as the graduation denominator
+✖ an unreviewed graduation stays in shadow (BLOCKED, never served)
+✖ a judge throw abstains with no row and never fails the task
+✖ unknown band or corrupt ledger turns shadow off without calling the judge
+```

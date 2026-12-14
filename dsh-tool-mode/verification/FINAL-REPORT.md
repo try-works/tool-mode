@@ -1,6 +1,6 @@
 # Tool Mode — final report
 
-**Generated** 2026-11-22T00:09:35.180Z from commit `4a97d7a9381189265c1348b3fcfe51df31f22e55` (branch `main`, working tree DIRTY — this describes a state that exists in no commit).
+**Generated** 2026-11-23T23:41:05.753Z from commit `9a339490273974b9d3f2bcca2a87c94d1ccf5c2e` (branch `main`, working tree DIRTY — this describes a state that exists in no commit).
 **Regenerate** with `npm run final-report`; `npm run final-report:check` fails when this file is stale and is wired into `npm run verify`.
 
 ## The headline, before the detail
@@ -29,7 +29,7 @@ Read from every `packages/*/package.json` at generation time (name and version, 
 
 | Package | Version |
 | --- | --- |
-| `@try-works/dsh-tool-mode` | 0.5.119 |
+| `@try-works/dsh-tool-mode` | 0.7.6 |
 | `@try-works/extension-clear-recipe` | 0.1.2 |
 | `@try-works/extension-declarative-recipes` | 0.1.0 |
 | `@try-works/extension-desert-ant-tongue` | 0.1.3 |
@@ -37,7 +37,7 @@ Read from every `packages/*/package.json` at generation time (name and version, 
 | `@try-works/extension-ear-recipe` | 0.1.2 |
 | `@try-works/extension-embeddinggemma` | 0.1.2 |
 | `@try-works/extension-emo-recipe` | 0.1.2 |
-| `@try-works/extension-laya` | 1.0.4 |
+| `@try-works/extension-laya` | 2.2.0 |
 | `@try-works/extension-minilm-embed` | 1.0.0 |
 | `@try-works/extension-minilm-rerank` | 1.0.0 |
 | `@try-works/extension-mirage` | 0.1.2 |
@@ -50,7 +50,7 @@ Read from every `packages/*/package.json` at generation time (name and version, 
 | `@try-works/tool-mode-contracts` | 0.1.1 |
 | `@try-works/tool-mode-extension-sdk` | 0.1.5 |
 | `@try-works/tool-mode-harness-text` | 0.1.0 |
-| `@try-works/tool-mode-recipes` | 0.1.0 |
+| `@try-works/tool-mode-recipes` | 0.1.1 |
 | `@try-works/tool-mode-runtime-core` | 0.1.1 |
 | `@try-works/tool-mode-runtime-dsh` | 0.1.1 |
 | `@try-works/tool-mode-runtime-litert` | 0.1.1 |
@@ -392,7 +392,7 @@ These are not implementation gaps. There is no artifact to integrate, and no fur
 
 ## What actually runs on this host
 
-RECORDED at the verification run named in the header (2026-11-22T00:09:35.180Z); `npm run verify` re-runs the same check, so this block is a snapshot rather than a standing claim:
+RECORDED at the verification run named in the header (2026-11-23T23:41:05.753Z); `npm run verify` re-runs the same check, so this block is a snapshot rather than a standing claim:
 
 ```
 $ npm run verify:built

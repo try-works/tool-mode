@@ -1,0 +1,290 @@
+{
+  "recordedAt": "2026-11-23T17:08:48.124Z",
+  "extensionVersion": "2.1.1",
+  "hostVersion": "in-process provider over 0.7.6 assets",
+  "total": 20,
+  "evaluable": 20,
+  "answered": 20,
+  "correct": 9,
+  "accuracy": 0.45,
+  "coverage": 1,
+  "trust": {
+    "total": 10,
+    "correct": 6
+  },
+  "mustRecheck": {
+    "total": 10,
+    "answered": 10
+  },
+  "rows": [
+    {
+      "id": "r22-dev-01",
+      "kind": "binary",
+      "expected": "yes",
+      "label": "trust",
+      "answer": "yes",
+      "margin": 0.30160000000000003,
+      "probabilities": {
+        "yes": 0.6508,
+        "no": 0.3492
+      },
+      "abstained": false
+    },
+    {
+      "id": "r22-dev-02",
+      "kind": "binary",
+      "expected": "no",
+      "label": "trust",
+      "answer": "yes",
+      "margin": 0.9952000000000001,
+      "probabilities": {
+        "yes": 0.9976,
+        "no": 0.0024
+      },
+      "abstained": false
+    },
+    {
+      "id": "r22-dev-03",
+      "kind": "binary",
+      "expected": "yes",
+      "label": "must-recheck",
+      "answer": "yes",
+      "margin": 0.10040000000000004,
+      "probabilities": {
+        "yes": 0.5502,
+        "no": 0.4498
+      },
+      "abstained": false
+    },
+    {
+      "id": "r22-dev-04",
+      "kind": "choose",
+      "expected": "apple",
+      "label": "trust",
+      "answer": "soup",
+      "margin": 0.3738,
+      "probabilities": {
+        "apple": 0.2255,
+        "steak": 0.1752,
+        "soup": 0.5993
+      },
+      "abstained": false
+    },
+    {
+      "id": "r22-dev-05",
+      "kind": "choose",
+      "expected": "tea",
+      "label": "must-recheck",
+      "answer": "coffee",
+      "margin": 0.23100000000000004,
+      "probabilities": {
+        "tea": 0.3845,
+        "coffee": 0.6155
+      },
+      "abstained": false
+    },
+    {
+      "id": "r22-dev-06",
+      "kind": "choose",
+      "expected": "German",
+      "label": "must-recheck",
+      "answer": "Danish",
+      "margin": 0.06340000000000001,
+      "probabilities": {
+        "German": 0.1308,
+        "Dutch": 0.4029,
+        "Danish": 0.4663
+      },
+      "abstained": false
+    },
+    {
+      "id": "r22-dev-07",
+      "kind": "score",
+      "expected": "low",
+      "label": "trust",
+      "answer": "low",
+      "margin": 0.016199999999999992,
+      "probabilities": {
+        "low": 0.3463,
+        "medium": 0.3301,
+        "high": 0.3236
+      },
+      "abstained": false
+    },
+    {
+      "id": "r22-dev-08",
+      "kind": "score",
+      "expected": "medium",
+      "label": "must-recheck",
+      "answer": "low",
+      "margin": 0.23799999999999993,
+      "probabilities": {
+        "low": 0.5176,
+        "medium": 0.2796,
+        "high": 0.2027
+      },
+      "abstained": false
+    },
+    {
+      "id": "r22-dev-09",
+      "kind": "binary",
+      "expected": "yes",
+      "label": "trust",
+      "answer": "no",
+      "margin": 0.3808,
+      "probabilities": {
+        "yes": 0.3096,
+        "no": 0.6904
+      },
+      "abstained": false
+    },
+    {
+      "id": "r22-dev-10",
+      "kind": "binary",
+      "expected": "yes",
+      "label": "must-recheck",
+      "answer": "no",
+      "margin": 0.25120000000000003,
+      "probabilities": {
+        "yes": 0.3744,
+        "no": 0.6256
+      },
+      "abstained": false
+    },
+    {
+      "id": "r22-dev-11",
+      "kind": "choose",
+      "expected": "Paris",
+      "label": "trust",
+      "answer": "Berlin",
+      "margin": 0.9505,
+      "probabilities": {
+        "Paris": 0.0039,
+        "Rome": 0.0228,
+        "Berlin": 0.9733
+      },
+      "abstained": false
+    },
+    {
+      "id": "r22-dev-12",
+      "kind": "choose",
+      "expected": "refactor now",
+      "label": "must-recheck",
+      "answer": "ship now",
+      "margin": 0.061399999999999955,
+      "probabilities": {
+        "refactor now": 0.4693,
+        "ship now": 0.5307
+      },
+      "abstained": false
+    },
+    {
+      "id": "r22-dev-13",
+      "kind": "score",
+      "expected": "positive",
+      "label": "trust",
+      "answer": "positive",
+      "margin": 0.013600000000000001,
+      "probabilities": {
+        "negative": 0.3545,
+        "neutral": 0.2774,
+        "positive": 0.3681
+      },
+      "abstained": false
+    },
+    {
+      "id": "r22-dev-14",
+      "kind": "score",
+      "expected": "neutral",
+      "label": "must-recheck",
+      "answer": "neutral",
+      "margin": 0.014000000000000012,
+      "probabilities": {
+        "negative": 0.3291,
+        "neutral": 0.3431,
+        "positive": 0.3277
+      },
+      "abstained": false
+    },
+    {
+      "id": "r22-dev-15",
+      "kind": "binary",
+      "expected": "yes",
+      "label": "trust",
+      "answer": "yes",
+      "margin": 0.20920000000000005,
+      "probabilities": {
+        "yes": 0.6046,
+        "no": 0.3954
+      },
+      "abstained": false
+    },
+    {
+      "id": "r22-dev-16",
+      "kind": "binary",
+      "expected": "yes",
+      "label": "must-recheck",
+      "answer": "yes",
+      "margin": 0.1708,
+      "probabilities": {
+        "yes": 0.5854,
+        "no": 0.4146
+      },
+      "abstained": false
+    },
+    {
+      "id": "r22-dev-17",
+      "kind": "choose",
+      "expected": "Spanish",
+      "label": "must-recheck",
+      "answer": "Portuguese",
+      "margin": 0.05230000000000001,
+      "probabilities": {
+        "Spanish": 0.1312,
+        "Portuguese": 0.4605,
+        "Catalan": 0.4082
+      },
+      "abstained": false
+    },
+    {
+      "id": "r22-dev-18",
+      "kind": "choose",
+      "expected": "Lithuanian",
+      "label": "must-recheck",
+      "answer": "Estonian",
+      "margin": 0.8995,
+      "probabilities": {
+        "Lithuanian": 0.0005,
+        "Latvian": 0.05,
+        "Estonian": 0.9495
+      },
+      "abstained": false
+    },
+    {
+      "id": "r22-dev-19",
+      "kind": "binary",
+      "expected": "yes",
+      "label": "trust",
+      "answer": "yes",
+      "margin": 0.22019999999999995,
+      "probabilities": {
+        "yes": 0.6101,
+        "no": 0.3899
+      },
+      "abstained": false
+    },
+    {
+      "id": "r22-dev-20",
+      "kind": "binary",
+      "expected": "yes",
+      "label": "trust",
+      "answer": "yes",
+      "margin": 0.20779999999999998,
+      "probabilities": {
+        "yes": 0.6039,
+        "no": 0.3961
+      },
+      "abstained": false
+    }
+  ]
+}

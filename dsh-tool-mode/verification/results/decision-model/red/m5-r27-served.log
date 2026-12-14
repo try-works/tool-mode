@@ -1,0 +1,18 @@
+# M5f red episode — R27 host shadow decision wrapper (task-136)
+
+Command (from `D:/DEV/tool-mode/dsh-tool-mode`):
+```
+npx tsx --test packages/dsh-tool-mode/tests/shadow-routing.test.ts
+```
+
+Result: tests 1, pass 0, fail 1 — the suite cannot import the new module:
+```
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '...\src\shadow-routing.ts'
+  imported from ...\tests\shadow-routing.test.ts
+```
+
+There is no host wrapper yet, so the behavioural red is total: an enabled+ungraduated decision
+payload is still served unchanged (no shadow marker, answer present), and there is no
+conservative graduation helper. The new tests cover disabled unchanged, graduated unchanged,
+withheld decision/choose/score, out-of-scope band, unknown payload unchanged, and
+reviewed-no-rows/unreviewed conservative graduation.

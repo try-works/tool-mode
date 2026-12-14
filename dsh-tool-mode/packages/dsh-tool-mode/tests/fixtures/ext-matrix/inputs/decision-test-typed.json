@@ -1,0 +1,4 @@
+{
+  "state": "The service runs on two nodes behind a load balancer and the health check removes a failing node within 10 seconds.",
+  "proposition": "The service can tolerate a single node failure without downtime."
+}

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-22T00:09:35.180Z",
+  "generatedAt": "2026-11-23T23:41:05.753Z",
   "specification": [
     {
       "id": "TM-DSH-001",
@@ -2746,7 +2746,10 @@
       "summary": "Probabilities and abstention.",
       "owningModule": "packages/extension-laya/src/",
       "testLayer": "unit",
-      "testIds": [],
+      "testIds": [
+        "packages/extension-laya/tests/decision-margin-abstention.test.ts",
+        "packages/extension-laya/tests/decision-v2-contract.test.ts"
+      ],
       "requiredPlatform": "any",
       "requirementStatus": "DONE",
       "testStatus": "PASS",

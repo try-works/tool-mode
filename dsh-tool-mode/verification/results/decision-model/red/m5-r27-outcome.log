@@ -1,0 +1,14 @@
+# M5h red episode — caller-reported shadow outcome (task-139)
+
+Command (from `D:/DEV/tool-mode/dsh-tool-mode`):
+```
+npx tsx --test packages/dsh-tool-mode/tests/shadow-ledger.test.ts packages/dsh-tool-mode/tests/shadow-outcome-action.test.ts
+```
+
+Result: tests 5, pass 0, fail 5.
+- `shadow-ledger.test.ts` cannot import the new writer: `SyntaxError: The requested module '../src/shadow-ledger.ts' does not provide an export named 'ShadowLedgerWriteError'` (no caller-reported writer exists).
+- `shadow-outcome-action.test.ts`: all four cases fail because the action enum does not include `record-shadow-outcome`:
+```
+"action" must be one of ["define","clone","from-run","list","get","delete","promote","demote","record-verification"]
+```
+The red is behavioural at the action surface (no channel writes a caller-reported row) plus a missing pure writer.

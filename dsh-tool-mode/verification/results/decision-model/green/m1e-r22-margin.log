@@ -1,0 +1,36 @@
+▶ R19 — the margin gate is blocked without a reviewed threshold
+  ✔ refuses the committed PROPOSED config with a named error (never a default) (22.2957ms)
+  ✔ requires provenance: a reviewed status with a null ReviewedAt is refused (14.4303ms)
+  ✔ loads a REVIEWED temp fixture and exposes its values (7.8907ms)
+  ✔ abstains choose/test below the margin and answers at or above it, echoing the threshold (13.159ms)
+  ✔ echoes the reviewed abstainMargin in the production payload and the schema (5.3503ms)
+  ✔ a null answer is abstained and never carries a reliability claim (0.464ms)
+  ✔ reports a coverage-budget failure when the gate loses more correct rows than reviewed (4.264ms)
+  ✔ exposes the gate status BLOCKED on the provider inspection (no silent ungated answer) (2.4733ms)
+✔ R19 — the margin gate is blocked without a reviewed threshold (75.9313ms)
+▶ R22 — per-item marginThreshold/reliability and the blocked replay harness
+  ✔ singles carry marginThreshold and reliability under a REVIEWED trust margin (12.4734ms)
+  ✔ never guesses reliability while the committed config is PROPOSED (null, gate blocked) (4.1222ms)
+  ✔ the three local schemas declare nullable marginThreshold and reliability and accept both payload shapes (202.509ms)
+  ✔ the committed R22 replay is BLOCKED with a named reason, never a pass claim (5.6937ms)
+  ✔ a reviewed fixture without the blind protocol is BLOCKED (2.2446ms)
+  ✔ a synthetic reviewed fixture replays the containment rule; missing vectors block instead of guessing (3.2319ms)
+  ✔ a confident row with a wrong actual answer makes the accuracy cost false (2.9671ms)
+  ✔ all confident rows correct makes the accuracy cost true (2.2281ms)
+  ✔ partial accuracy on trust rows is BLOCKED with a named code, never silently partial (2.7183ms)
+  ✔ absent accuracy keeps the containment result and reports accuracyChecked:false (4.2066ms)
+✔ R22 — per-item marginThreshold/reliability and the blocked replay harness (244.4483ms)
+▶ R19 replay — coverageBudget wired to reviewed, blind fixtures
+  ✔ BLOCKS the committed task-shape fixtures with a named reason (draft-unreviewed, no blind record) (7.472ms)
+  ✔ replays reviewed+blind synthetic rows and reports abstentions, wrong routes, lostCorrect and the coverage verdict (3.4967ms)
+  ✔ BLOCKS reviewed fixtures that carry no captured vectors instead of inventing them (4.3126ms)
+  ✔ requires blind:true, a non-empty reviewer and a parseable reviewedAt (2.3373ms)
+✔ R19 replay — coverageBudget wired to reviewed, blind fixtures (18.5806ms)
+ℹ tests 22
+ℹ suites 3
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2858.2864

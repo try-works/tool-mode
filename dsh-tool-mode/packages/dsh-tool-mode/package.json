@@ -1,6 +1,6 @@
 {
   "name": "@try-works/dsh-tool-mode",
-  "version": "0.5.119",
+  "version": "0.7.6",
   "description": "Install Desert Ant Labs on-device models as DSH tools and skills, with per-platform capability gating",
   "keywords": [
     "dsh",
@@ -52,6 +52,7 @@
     "remote/*.mjs",
     "catalog/desert-ant-models.json",
     "catalog/playbooks.json",
+    "config",
     "cordis.patch.yml",
     "builtins.lock.json",
     "verification/ptc-confinement-evidence.json",
@@ -113,7 +114,7 @@
     "@try-works/tool-mode-extension-sdk": "^0.1.0",
     "ajv": "^8.20.0",
     "adm-zip": "^0.5.18",
-    "@try-works/tool-mode-recipes": "^0.1.0"
+    "@try-works/tool-mode-recipes": "^0.1.1"
   },
   "bin": {
     "dsh-tool-mode": "bin/dsh-tool-mode.mjs",

@@ -1,0 +1,33 @@
+{
+  "requirementId": "R27",
+  "requirement": "R27 shadow warm-up + graduation",
+  "status": "PARTIAL: served-path withholding + caller-reported ledger writer PASS (unit/integration); rule-verified outcome channel and live probe NOT_RUN",
+  "implemented": [
+    "shadow ledger fixed taxonomy, bounded 2000, scope key, corrupt=disabled",
+    "shadow graduation: reviewed threshold only, rule-verified denominator, >=100 + threshold, per-band",
+    "router shadow hooks",
+    "local contracts 2.1.0 optional shadow; host wrapper withholds answer for enabled/ungraduated bands with declared-schema guard",
+    "mounted-host integration test (canned provider)",
+    "record-shadow-outcome action writes CALLER-REPORTED rows per scope; refuses rule-verified claims; corrupt ledger refused"
+  ],
+  "tests": [
+    "tests/shadow-ledger.test.ts",
+    "tests/task-router-tier2.test.ts",
+    "tests/shadow-routing.test.ts",
+    "tests/shadow-decision-integration.test.ts",
+    "tests/shadow-outcome-action.test.ts"
+  ],
+  "evidence": [
+    "red/m5-r27-shadow.log",
+    "red/m5-r27-router.log",
+    "red/m5-r27-contract.log",
+    "red/m5-r27-served.log",
+    "red/m5-r27-outcome.log",
+    "green/m5-r24-r27-focused.log"
+  ],
+  "remaining": [
+    "rule-verified outcome machine-check/correlation channel (caller-reported cannot graduate)",
+    "live fresh-install shadow probe measuring per-band accuracy and asserting no served answer changed"
+  ],
+  "recordedAt": "2026-11-22"
+}

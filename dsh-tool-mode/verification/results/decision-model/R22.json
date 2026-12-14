@@ -1,0 +1,32 @@
+{
+  "requirementId": "R22",
+  "requirement": "R22 per-item margin/reliability",
+  "status": "BLOCKED (acceptance): fixtures draft-unreviewed and the bundled base checkpoint is near chance on the draft replay"
+  "implemented": [
+    "marginThreshold/reliability/abstainMargin in payloads+schemas; reliability only from reviewed trustMargin",
+    "null answer forces abstained and clears reliability",
+    "evaluateR22Replay requires reviewedAt + blind:true + reviewer; BLOCKED on draft fixtures",
+    "confident-row accuracy cost: expectedAnswer/actualAnswer/correct, all-or-none over trust rows, R22_PARTIAL_ACCURACY, confidentCorrect/Total/CostOk, accuracyChecked:false when absent",
+    "binary native question now uses semantic yes/no criteria ({yes:'the statement is true', no:'the statement is false'}), measured 45% on dev vs 35% baseline and 25% with opaque A/B; public keys stay yes/no",
+    "checkpoint swapped to convaiinnovations/laya-typed-decisions@3903ff9 (ONNX parity <=2.7e-07); direct dev replay improved to 65% overall / 7-of-10 trust rows"
+  ],
+  "tests": [
+    "packages/extension-laya/tests/decision-margin-abstention.test.ts"
+  ],
+  "evidence": [
+    "red/m1e-r22-margin.log",
+    "red/m1f-r22-accuracy.log",
+    "green/m1e-r22-margin.log",
+    "red/r22-binary-label-criteria.log + green/r22-binary-label-criteria.log (opaque binary criteria)",
+    "r22-draft-replay-v2.json (20/20 vectors; 35% draft accuracy; prompt-format sensitivity recorded)",
+    "r22-211-provider-replay.json (2.1.1 opaque labels: 25%; semantic yes/no 2.1.2: 45%; trust rows 6/10 correct)",
+    "r22-typed-decisions-replay.json (2.2.0 typed-decisions: 65% overall, 7/10 trust rows)",
+    "docs/tool-mode/LAYA-UPSTREAM-QUALITY.md"
+  ],
+  "remaining": [
+    "operator review of r22 fixtures (draft-unreviewed) + captured vectors",
+    "restart to load extension 2.2.0 and the typed-decisions assets, then recapture live",
+    "operator review of fixtures/thresholds remains (65% is still not a reliable trust gate)"
+  ],
+  "recordedAt": "2026-11-22"
+}

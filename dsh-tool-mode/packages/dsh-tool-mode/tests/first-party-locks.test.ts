@@ -213,9 +213,9 @@ describe('every first-party extension lock resolves to a preparation plan', () =
   it('plans the Laya lock with its conversion revision as the deployment revision', () => {
     const audit = auditLocks().find(candidate => candidate.packageDir === 'extension-laya')
     assert.ok(audit !== undefined)
-    assert.equal(audit.lock.revision, '7b928d828b7b0e022f929d9bd2e44165aa270148')
+    assert.equal(audit.lock.revision, '3903ff997712bd73ccb2dc879262dac8f0d443bb')
     assert.equal(audit.plan.assets.length, 6)
-    assert.equal(audit.plan.totalBytes, 1_324_777_402)
+    assert.equal(audit.plan.totalBytes, 1_692_095_940)
     assert.equal(audit.plan.requiresExecutableApproval, false)
   })
 })

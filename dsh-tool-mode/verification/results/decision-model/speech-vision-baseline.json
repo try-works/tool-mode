@@ -1,0 +1,157 @@
+{
+  "status": "BLOCKED",
+  "command": {
+    "argv": [
+      "node",
+      "scripts/probe-speech-vision.mjs"
+    ],
+    "script": "scripts/probe-speech-vision.mjs",
+    "hostModule": "scripts/lib/ext-matrix-host.mjs",
+    "extensionStore": "C:\\Users\\erikb\\.dsh\\profiles\\web\\extensions",
+    "profile": "web",
+    "node": "v24.11.0",
+    "platform": "win32",
+    "outputFile": "verification/results/decision-model/speech-vision-baseline.json"
+  },
+  "fixtures": [
+    {
+      "id": "audio-english-16k",
+      "kind": "audio",
+      "path": "D:\\DEV\\dsh-temp\\english-16k.wav",
+      "exists": true,
+      "readable": true,
+      "bytes": 108010,
+      "sha256": "0c8a47c84d9b00af6bacb8802046d6275c7d1eb34e767b1b13066cd302db0204"
+    },
+    {
+      "id": "audio-imf-spoken-word",
+      "kind": "audio",
+      "path": "D:\\DEV\\dsh-model-as-tool\\.tmp-real-corpus\\imf-spoken-word.wav",
+      "exists": true,
+      "readable": true,
+      "bytes": 2336934,
+      "sha256": "cc687516a4b57c8c52f01d42177d6db9bf72692d7ba6d8fe1dfdbf6f11e472d7"
+    },
+    {
+      "id": "image-describe-probe",
+      "kind": "image",
+      "path": "D:\\DEV\\describe-probe.jpg",
+      "exists": true,
+      "readable": true,
+      "bytes": 4393,
+      "sha256": "aa68944daaadb409aaf183bcdafbb9f1d5c0504e16f08ba4461f9338a2d4efe7"
+    },
+    {
+      "id": "image-context-command",
+      "kind": "image",
+      "path": "D:\\DEV\\dsh-context-analysis\\docs\\context-command.png",
+      "exists": true,
+      "readable": true,
+      "bytes": 30543,
+      "sha256": "f9e68596653170aaf83f26fc7e0621baf3e12bafd02955f67a82cb6f14d81a20"
+    }
+  ],
+  "observed": {
+    "calls": [
+      {
+        "id": "audio-english-16k:stt_transcribe",
+        "fixture": "audio-english-16k",
+        "extension": "@try-works/extension-desert-ant-voz",
+        "toolName": "stt_transcribe",
+        "ok": false,
+        "error": "extension did not activate: [EXTENSION_IN_USE] @try-works/extension-desert-ant-voz is already active under live process 18652"
+      },
+      {
+        "id": "audio-imf-spoken-word:stt_transcribe",
+        "fixture": "audio-imf-spoken-word",
+        "extension": "@try-works/extension-desert-ant-voz",
+        "toolName": "stt_transcribe",
+        "ok": false,
+        "error": "extension did not activate: [EXTENSION_IN_USE] @try-works/extension-desert-ant-voz is already active under live process 18652"
+      },
+      {
+        "id": "image-describe-probe:describe_image",
+        "fixture": "image-describe-probe",
+        "extension": "@try-works/harness-vision",
+        "toolName": "describe_image",
+        "ok": false,
+        "error": "extension did not activate: @try-works/harness-vision has no installed record in E:\\tmp\\ext-matrix-host-store-JHNCwc; install it before changing its activation state"
+      },
+      {
+        "id": "image-describe-probe:mirage_describe",
+        "fixture": "image-describe-probe",
+        "extension": "@try-works/extension-mirage",
+        "toolName": "mirage_describe",
+        "ok": false,
+        "error": "extension did not activate: [EXTENSION_IN_USE] @try-works/extension-mirage is already active under live process 18652"
+      },
+      {
+        "id": "image-describe-probe:mirage_ocr",
+        "fixture": "image-describe-probe",
+        "extension": "@try-works/extension-mirage",
+        "toolName": "mirage_ocr",
+        "ok": false,
+        "error": "extension did not activate: [EXTENSION_IN_USE] @try-works/extension-mirage is already active under live process 18652"
+      },
+      {
+        "id": "image-context-command:describe_image",
+        "fixture": "image-context-command",
+        "extension": "@try-works/harness-vision",
+        "toolName": "describe_image",
+        "ok": false,
+        "error": "extension did not activate: @try-works/harness-vision has no installed record in E:\\tmp\\ext-matrix-host-store-JHNCwc; install it before changing its activation state"
+      },
+      {
+        "id": "image-context-command:mirage_describe",
+        "fixture": "image-context-command",
+        "extension": "@try-works/extension-mirage",
+        "toolName": "mirage_describe",
+        "ok": false,
+        "error": "extension did not activate: [EXTENSION_IN_USE] @try-works/extension-mirage is already active under live process 18652"
+      },
+      {
+        "id": "image-context-command:mirage_ocr",
+        "fixture": "image-context-command",
+        "extension": "@try-works/extension-mirage",
+        "toolName": "mirage_ocr",
+        "ok": false,
+        "error": "extension did not activate: [EXTENSION_IN_USE] @try-works/extension-mirage is already active under live process 18652"
+      }
+    ],
+    "tools": {
+      "missing": []
+    },
+    "activation": [
+      {
+        "extension": "@try-works/extension-desert-ant-voz",
+        "ok": false,
+        "detail": "[EXTENSION_IN_USE] @try-works/extension-desert-ant-voz is already active under live process 18652"
+      },
+      {
+        "extension": "@try-works/harness-vision",
+        "ok": false,
+        "detail": "@try-works/harness-vision has no installed record in E:\\tmp\\ext-matrix-host-store-JHNCwc; install it before changing its activation state"
+      },
+      {
+        "extension": "@try-works/extension-mirage",
+        "ok": false,
+        "detail": "[EXTENSION_IN_USE] @try-works/extension-mirage is already active under live process 18652"
+      }
+    ],
+    "services": {
+      "modelTools": true,
+      "agentTurnContext": false,
+      "registeredTools": [],
+      "planningTool": false
+    },
+    "attemptedCalls": 8,
+    "blockedReasons": [
+      "extension @try-works/extension-desert-ant-voz did not activate: [EXTENSION_IN_USE] @try-works/extension-desert-ant-voz is already active under live process 18652",
+      "extension @try-works/harness-vision did not activate: @try-works/harness-vision has no installed record in E:\\tmp\\ext-matrix-host-store-JHNCwc; install it before changing its activation state",
+      "extension @try-works/extension-mirage did not activate: [EXTENSION_IN_USE] @try-works/extension-mirage is already active under live process 18652"
+    ],
+    "correctnessJudged": false,
+    "correctnessNote": "No expected value is recorded by this script and none may be inferred from it. Ground truth is the operator-authored blind files described in verification/fixtures/decision-model/README-speech-vision.md; a PASS here means every planned call returned a non-empty result, not that any result is correct."
+  },
+  "recordedAt": "2026-11-23T15:25:01.696Z"
+}

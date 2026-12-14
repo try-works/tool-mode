@@ -1,0 +1,43 @@
+# R20 M1c — RED (scope gate: out-of-scope judgments withheld)
+# date: 2026-11-22
+# command:
+npx tsx --test packages/extension-laya/tests/decision-scope.test.ts
+
+# test ids:
+# - the three local schemas admit out-of-scope and their descriptions state the boundary
+# - the payload builder withholds an out-of-scope answer (null answer, abstained:true)
+# - scopeOf refuses greetings/thanks, arithmetic, dates, multi-hop and generation requests
+# - a greeting judgment produces the out-of-scope withheld payload
+# - the three local tool descriptions carry the JEV "System One, not a reasoner" boundary
+
+# exit code: 1
+# result: tests 5, pass 0, fail 5
+
+# failures (verbatim, condensed to each assertion):
+✖ the three local schemas admit out-of-scope and their descriptions state the boundary
+  AssertionError [ERR_ASSERTION]: decision-test.output.json scope values
+  + actual - expected
+    [ 'in-scope', - 'out-of-scope' ]
+✖ the payload builder withholds an out-of-scope answer (null answer, abstained:true)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: false !== true
+  (the builder kept abstained:false for scope:'out-of-scope')
+✖ scopeOf refuses greetings/thanks, arithmetic, dates, multi-hop and generation requests
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module
+  'D:\DEV\tool-mode\dsh-tool-mode\packages\extension-laya\src\scope.ts'
+✖ a greeting judgment produces the out-of-scope withheld payload
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module ...src\scope.ts
+✖ the three local tool descriptions carry the JEV "System One, not a reasoner" boundary
+  AssertionError [ERR_ASSERTION]: decision_choose_local must state System One
+
+# interpretation: the schemas only admit 'in-scope', the payload builder does not withhold an
+# out-of-scope answer, src/scope.ts does not exist, and the local descriptions carry no boundary.
+# These are the intended missing behaviours for R20.
+
+# MUTATION CHECK (after green) — 2026-11-22
+# command: npx tsx --test packages/extension-laya/tests/decision-scope.test.ts
+# change: disabled the out-of-scope withholding in src/pure.ts (const outOfScope = false)
+# result: tests 5, pass 3, fail 2 (exit 1)
+# failure (verbatim):
+✖ the payload builder withholds an out-of-scope answer (null answer, abstained:true)
+✖ a greeting judgment produces the out-of-scope withheld payload
+# restored the gate; focused suite green again (tests 5, pass 5).

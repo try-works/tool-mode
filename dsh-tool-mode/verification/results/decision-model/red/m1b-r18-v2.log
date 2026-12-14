@@ -1,0 +1,37 @@
+# R18 M1b — RED (local decision contracts v2, no confidence field)
+# date: 2026-11-22
+# worktree: D:\DEV\tool-mode\dsh-tool-mode (baseline: 0.5.119 plan; extension-laya 1.0.4)
+# command:
+npx tsx --test packages/extension-laya/tests/decision-v2-contract.test.ts
+
+# test ids:
+# - the three local 2.0.0 schemas require margin/scope/probabilityKind and no confidence
+# - the local payload builders emit the v2 envelope (no confidence, margin/probabilityKind/scope)
+
+# exit code: 1
+# result: tests 2, pass 0, fail 2
+
+# failure (verbatim):
+✖ the three local 2.0.0 schemas require margin/scope/probabilityKind and no confidence (6.0879ms)
+  AssertionError [ERR_ASSERTION]: decision-test.output.json must require probabilityKind
+      at TestContext.<anonymous> (D:\DEV\tool-mode\dsh-tool-mode\packages\extension-laya\tests\decision-v2-contract.test.ts:96:14)
+
+✖ the local payload builders emit the v2 envelope (no confidence, margin/probabilityKind/scope) (51.1809ms)
+  AssertionError [ERR_ASSERTION]: pure.ts must export buildLocalDecisionPayload
+  + actual - expected
+  + 'undefined'
+  - 'function'
+      at TestContext.<anonymous> (D:\DEV\tool-mode\dsh-tool-mode\packages\extension-laya\tests\decision-v2-contract.test.ts:131:10)
+
+# interpretation: the shipped local schemas are still 1.0.0 (no probabilityKind/margin/scope) and
+# the pure module has no v2 payload builder. Both are the intended missing behaviour for R18.
+
+# MUTATION CHECK (after green) — 2026-11-22
+# command: npx tsx --test packages/extension-laya/tests/decision-v2-contract.test.ts
+# change: re-added "confidence" to schema/decision-test.output.json (required + properties)
+# result: tests 2, pass 0, fail 2 (exit 1)
+# failure (verbatim):
+✖ the three local 2.0.0 schemas require margin/scope/probabilityKind and no confidence
+  AssertionError [ERR_ASSERTION]: decision-test.output.json must not declare confidence
+✖ the local payload builders emit the v2 envelope (no confidence, margin/probabilityKind/scope)
+# restored the schema; focused suite green again (tests 2, pass 2).

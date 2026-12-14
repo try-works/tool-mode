@@ -3,13 +3,14 @@
 import { after, describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
+import { homedir } from 'node:os'
 import { join } from 'node:path'
 
 import { activateExtension, type ExtensionContextV1, type InvocationContextV1, type ToolModeExtensionV1 } from '@try-works/tool-mode-extension-sdk'
 import extension from '../src/index.ts'
 
 const MODEL_DIR = process.env.LAYA_MODEL_DIR
-  ?? 'E:\\dsh-asset-cache\\groups\\@try-works__extension-laya\\laya\\text-backbone'
+  ?? join(homedir(), '.dsh', 'model-as-tool', 'assets', 'groups', '@try-works__extension-laya', 'laya', 'text-backbone')
 const SKIP = existsSync(join(MODEL_DIR, 'encoder.onnx')) && existsSync(join(MODEL_DIR, 'head.onnx'))
   ? undefined
   : `the Laya checkpoint is not at ${MODEL_DIR}; set LAYA_MODEL_DIR`
@@ -76,7 +77,14 @@ describe('AT-53/55 — REAL Laya choice semantics', { skip: SKIP }, () => {
         input: { prompt: 'Which of these is a fruit?', options },
         context: invocation(),
       }) as Record<string, unknown>
-      assert.equal(output.calibrated, false)
+      // R18: the local v2 contract has NO confidence/calibrated/answer_confidence field.
+      for (const forbidden of ['confidence', 'calibrated', 'answer_confidence']) {
+        assert.equal(Object.hasOwn(output, forbidden), false, 'local v2 must not carry ' + forbidden)
+      }
+      assert.equal(output.probabilityKind, 'model_probability')
+      assert.equal(output.scope, 'in-scope')
+      assert.equal(typeof output.margin, 'number')
+      assert.ok((output.margin as number) >= 0 && (output.margin as number) <= 1)
       assert.ok(options.includes(String(output.chosen)) || output.chosen === null)
       const probabilities = output.probabilities as Record<string, number>
       assert.deepEqual(Object.keys(probabilities).sort(), [...options].sort())

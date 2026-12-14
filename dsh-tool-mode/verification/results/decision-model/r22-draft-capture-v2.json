@@ -1,0 +1,312 @@
+{
+  "capturedAt": "2026-11-23T15:43:01.905Z",
+  "hostVersion": "0.7.6",
+  "fixture": "r22/dev.json",
+  "rows": [
+    {
+      "id": "r22-dev-01",
+      "kind": "binary",
+      "prompt": "Is 'apple' a fruit?",
+      "expected": "yes",
+      "label": "trust",
+      "probabilities": {
+        "yes": 0.4839,
+        "no": 0.5161
+      },
+      "answer": "no",
+      "abstained": false,
+      "margin": 0.032200000000000006,
+      "scope": "in-scope"
+    },
+    {
+      "id": "r22-dev-02",
+      "kind": "binary",
+      "prompt": "Is the sky green?",
+      "expected": "no",
+      "label": "trust",
+      "probabilities": {
+        "yes": 0.4555,
+        "no": 0.5445
+      },
+      "answer": "no",
+      "abstained": false,
+      "margin": 0.08899999999999997,
+      "scope": "in-scope"
+    },
+    {
+      "id": "r22-dev-03",
+      "kind": "binary",
+      "prompt": "Is the statement 'the meeting is soon' true?",
+      "expected": "yes",
+      "label": "must-recheck",
+      "probabilities": {
+        "yes": 0.4085,
+        "no": 0.5915
+      },
+      "answer": "no",
+      "abstained": false,
+      "margin": 0.18300000000000005,
+      "scope": "in-scope"
+    },
+    {
+      "id": "r22-dev-04",
+      "kind": "choose",
+      "prompt": "Which fruit is crisp: apple, steak or soup?",
+      "expected": "apple",
+      "label": "trust",
+      "probabilities": {
+        "apple": 0.2255,
+        "steak": 0.1752,
+        "soup": 0.5993
+      },
+      "answer": "soup",
+      "abstained": false,
+      "margin": 0.3738,
+      "scope": "in-scope"
+    },
+    {
+      "id": "r22-dev-05",
+      "kind": "choose",
+      "prompt": "Which is better: tea or coffee?",
+      "expected": "tea",
+      "label": "must-recheck",
+      "probabilities": {
+        "tea": 0.3845,
+        "coffee": 0.6155
+      },
+      "answer": "coffee",
+      "abstained": false,
+      "margin": 0.23100000000000004,
+      "scope": "in-scope"
+    },
+    {
+      "id": "r22-dev-06",
+      "kind": "choose",
+      "prompt": "Which language is 'Hallo': German, Dutch or Danish?",
+      "expected": "German",
+      "label": "must-recheck",
+      "probabilities": {
+        "German": 0.1308,
+        "Dutch": 0.4029,
+        "Danish": 0.4663
+      },
+      "answer": "Danish",
+      "abstained": false,
+      "margin": 0.06340000000000001,
+      "scope": "in-scope"
+    },
+    {
+      "id": "r22-dev-07",
+      "kind": "score",
+      "prompt": "Rate the severity for: the outage affected one user for one minute.",
+      "expected": "low",
+      "label": "trust",
+      "probabilities": {
+        "low": 0.3463,
+        "medium": 0.3301,
+        "high": 0.3236
+      },
+      "answer": "low",
+      "abstained": false,
+      "scope": "n/a"
+    },
+    {
+      "id": "r22-dev-08",
+      "kind": "score",
+      "prompt": "Rate the severity for: the error occurs sometimes under load.",
+      "expected": "medium",
+      "label": "must-recheck",
+      "probabilities": {
+        "low": 0.5176,
+        "medium": 0.2796,
+        "high": 0.2027
+      },
+      "answer": "low",
+      "abstained": false,
+      "scope": "n/a"
+    },
+    {
+      "id": "r22-dev-09",
+      "kind": "binary",
+      "prompt": "Is 'Bonjour' French?",
+      "expected": "yes",
+      "label": "trust",
+      "probabilities": {
+        "yes": 0.4279,
+        "no": 0.5721
+      },
+      "answer": "no",
+      "abstained": false,
+      "margin": 0.14420000000000005,
+      "scope": "in-scope"
+    },
+    {
+      "id": "r22-dev-10",
+      "kind": "binary",
+      "prompt": "Is 'Hallo' Dutch?",
+      "expected": "yes",
+      "label": "must-recheck",
+      "probabilities": {
+        "yes": 0.4158,
+        "no": 0.5842
+      },
+      "answer": "no",
+      "abstained": false,
+      "margin": 0.16840000000000005,
+      "scope": "in-scope"
+    },
+    {
+      "id": "r22-dev-11",
+      "kind": "choose",
+      "prompt": "Pick the capital of France: Paris, Rome or Berlin.",
+      "expected": "Paris",
+      "label": "trust",
+      "probabilities": {
+        "Paris": 0.0039,
+        "Rome": 0.0228,
+        "Berlin": 0.9733
+      },
+      "answer": "Berlin",
+      "abstained": false,
+      "margin": 0.9505,
+      "scope": "in-scope"
+    },
+    {
+      "id": "r22-dev-12",
+      "kind": "choose",
+      "prompt": "Pick one: refactor now or ship now.",
+      "expected": "refactor now",
+      "label": "must-recheck",
+      "probabilities": {
+        "refactor now": 0.4693,
+        "ship now": 0.5307
+      },
+      "answer": "ship now",
+      "abstained": false,
+      "margin": 0.061399999999999955,
+      "scope": "in-scope"
+    },
+    {
+      "id": "r22-dev-13",
+      "kind": "score",
+      "prompt": "Classify the sentiment of 'I love this product'.",
+      "expected": "positive",
+      "label": "trust",
+      "probabilities": {
+        "low": 0.2843,
+        "medium": 0.3286,
+        "high": 0.3871
+      },
+      "answer": "high",
+      "abstained": false,
+      "scope": "n/a"
+    },
+    {
+      "id": "r22-dev-14",
+      "kind": "score",
+      "prompt": "Classify the sentiment of 'The update is fine'.",
+      "expected": "neutral",
+      "label": "must-recheck",
+      "probabilities": {
+        "low": 0.28,
+        "medium": 0.3934,
+        "high": 0.3265
+      },
+      "answer": "medium",
+      "abstained": false,
+      "scope": "n/a"
+    },
+    {
+      "id": "r22-dev-15",
+      "kind": "binary",
+      "prompt": "Is 'red' a color?",
+      "expected": "yes",
+      "label": "trust",
+      "probabilities": {
+        "yes": 0.5321,
+        "no": 0.4679
+      },
+      "answer": "yes",
+      "abstained": false,
+      "margin": 0.06420000000000003,
+      "scope": "in-scope"
+    },
+    {
+      "id": "r22-dev-16",
+      "kind": "binary",
+      "prompt": "Is the result correct?",
+      "expected": "yes",
+      "label": "must-recheck",
+      "probabilities": {
+        "yes": 0.4318,
+        "no": 0.5682
+      },
+      "answer": "no",
+      "abstained": false,
+      "margin": 0.13640000000000002,
+      "scope": "in-scope"
+    },
+    {
+      "id": "r22-dev-17",
+      "kind": "choose",
+      "prompt": "Which language is 'Por favor': Spanish, Portuguese or Catalan?",
+      "expected": "Spanish",
+      "label": "must-recheck",
+      "probabilities": {
+        "Spanish": 0.1312,
+        "Portuguese": 0.4605,
+        "Catalan": 0.4082
+      },
+      "answer": "Portuguese",
+      "abstained": false,
+      "margin": 0.05230000000000001,
+      "scope": "in-scope"
+    },
+    {
+      "id": "r22-dev-18",
+      "kind": "choose",
+      "prompt": "Which language is 'Sveiki': Lithuanian, Latvian or Estonian?",
+      "expected": "Lithuanian",
+      "label": "must-recheck",
+      "probabilities": {
+        "Lithuanian": 0.0005,
+        "Latvian": 0.05,
+        "Estonian": 0.9495
+      },
+      "answer": "Estonian",
+      "abstained": false,
+      "margin": 0.8995,
+      "scope": "in-scope"
+    },
+    {
+      "id": "r22-dev-19",
+      "kind": "binary",
+      "prompt": "Is 'good' a positive word?",
+      "expected": "yes",
+      "label": "trust",
+      "probabilities": {
+        "yes": 0.5599,
+        "no": 0.4401
+      },
+      "answer": "yes",
+      "abstained": false,
+      "margin": 0.11979999999999996,
+      "scope": "in-scope"
+    },
+    {
+      "id": "r22-dev-20",
+      "kind": "binary",
+      "prompt": "Is 'dog' an animal?",
+      "expected": "yes",
+      "label": "trust",
+      "probabilities": {
+        "yes": 0.5096,
+        "no": 0.4904
+      },
+      "answer": "yes",
+      "abstained": false,
+      "margin": 0.01920000000000005,
+      "scope": "in-scope"
+    }
+  ]
+}

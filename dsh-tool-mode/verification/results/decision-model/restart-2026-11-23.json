@@ -1,0 +1,30 @@
+{
+  "recordedAt": "2026-11-23",
+  "restart": {
+    "observedAt": "2026-11-23T06:44Z",
+    "oldPid": 2392,
+    "newPids": [
+      17984,
+      33924
+    ],
+    "listenerPid": 33924,
+    "hostPackageOnDisk": "0.7.3",
+    "profileDependency": "0.7.3"
+  },
+  "extension": {
+    "id": "@try-works/extension-laya",
+    "installedVersions": [
+      "1.0.1",
+      "1.0.2",
+      "1.0.3"
+    ],
+    "publishedWanted": "2.1.0",
+    "status": "NOT_INSTALLED",
+    "reason": "the restart loaded the existing store; 2.1.0 was never installed. The agent cannot install it: the offline CLI has no installer attached, the running host owns the store, and the local GUI requires credentials (401)."
+  },
+  "liveProbes": {
+    "status": "BLOCKED",
+    "reason": "decision tools in the restarted host are still extension-laya 1.0.3 (contracts 1.0.0); R18-R27 live acceptance needs extension 2.1.0"
+  },
+  "actionRequired": "Operator installs @try-works/extension-laya 2.1.0 through Settings → Extensions (host management surface). Then the agent can verify 2.1.0 and run the live probes."
+}

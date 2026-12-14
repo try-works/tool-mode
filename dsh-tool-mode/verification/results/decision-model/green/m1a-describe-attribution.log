@@ -1,0 +1,12 @@
+▶ M1a — tool_mode_describe attributes the declared contract
+  ✔ reports the extension-local contract for an extension tool, not the built-in standard one (2870.5196ms)
+  ✔ keeps the built-in contract facts for a host-registered tool (1517.2345ms)
+✔ M1a — tool_mode_describe attributes the declared contract (4396.1729ms)
+ℹ tests 2
+ℹ suites 1
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12714.2272

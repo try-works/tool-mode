@@ -1,0 +1,42 @@
+# R21 M2 — RED (decision_batch: one call, N ordered atomic rows)
+# date: 2026-11-22
+# command:
+npx tsx --test packages/extension-laya/tests/decision-batch.test.ts
+
+# test ids:
+# - the batch schemas and manifest rows exist with contract 1.0.0
+# - 60 test items produce 60 ordered rows in ONE result, ids echoed and margins present
+# - one low-margin/out-of-scope row abstains without changing its neighbours
+# - any bad item fails the whole call with a named error and no partial rows
+# - the input schema refuses >100 items and the mapper refuses before any model call
+# - the caller cannot supply a threshold, and rows carry the R21/R22 fields
+
+# exit code: 1
+# result: tests 6, pass 0, fail 6
+
+# failures (verbatim, condensed):
+✖ the batch schemas and manifest rows exist with contract 1.0.0
+  Error: ENOENT: no such file or directory, open
+  '...\packages\extension-laya\schema\decision-batch.input.json'
+✖ 60 test items produce 60 ordered rows in ONE result, ids echoed and margins present
+  AssertionError [ERR_ASSERTION]: index.ts must export runDecisionBatch
+  + 'undefined' - 'function'
+✖ one low-margin/out-of-scope row abstains without changing its neighbours
+  AssertionError [ERR_ASSERTION]: index.ts must export runDecisionBatch
+✖ any bad item fails the whole call with a named error and no partial rows
+  AssertionError [ERR_ASSERTION]: index.ts must export runDecisionBatch
+✖ the input schema refuses >100 items and the mapper refuses before any model call
+  Error: ENOENT: no such file or directory, open ...decision-batch.input.json
+✖ the caller cannot supply a threshold, and rows carry the R21/R22 fields
+  AssertionError [ERR_ASSERTION]: index.ts must export runDecisionBatch
+
+# interpretation: no batch schemas/manifest rows exist and index.ts has no batch mapper.
+# These are the intended missing behaviours for R21.
+
+# MUTATION CHECK (after green) — 2026-11-22
+# command: npx tsx --test packages/extension-laya/tests/decision-batch.test.ts
+# change: raised the batch limit in src/index.ts from 100 to 1000 (schema cap left at 100)
+# result: tests 6, pass 5, fail 1 (exit 1)
+# failure (verbatim):
+✖ the input schema refuses >100 items and the mapper refuses before any model call
+# restored the 100-item limit; focused suite green again (tests 6, pass 6).

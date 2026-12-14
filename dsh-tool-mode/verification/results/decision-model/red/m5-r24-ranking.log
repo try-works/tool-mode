@@ -1,0 +1,30 @@
+# R24 M5a — RED (pure verified-preference ranking core)
+# date: 2026-11-22
+# command:
+npx tsx --test packages/dsh-tool-mode/tests/preference-ranking.test.ts
+
+# test ids:
+# - ranks by verified accuracy, never by raw use count
+# - caller-reported outcomes are labelled and never change the verified ordering or denominator
+# - verified rows below the minimum sample floor fall back to structural order with no score
+# - deterministic tie-break: perItem > aggregate, then name
+# - zero verified samples use the structural fallback and never invent a score
+# - the output is bounded deterministically
+# - invalid options throw; the sample floor has no invented default
+# - invalid candidate evidence throws instead of being scored
+
+# exit code: 1
+# result: tests 1, pass 0, fail 1 (file-level)
+# failure (verbatim):
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module
+'...\packages\dsh-tool-mode\src\preference-ranking.ts'
+# interpretation: the pure ranking core does not exist yet; this is the intended missing
+# behaviour for R24. No wiring into index.ts/digest/artifact-usage is in scope.
+
+# MUTATION CHECK (after green) — 2026-11-22
+# command: npx tsx --test packages/dsh-tool-mode/tests/preference-ranking.test.ts
+# change: let caller-reported samples/correct enter the rate denominator and eligibility
+# result: tests 8, pass 7, fail 1 (exit 1)
+# failure (verbatim):
+✖ caller-reported outcomes are labelled and never change the verified ordering or denominator
+# restored the verified-only rate; focused suite green again (tests 8, pass 8).

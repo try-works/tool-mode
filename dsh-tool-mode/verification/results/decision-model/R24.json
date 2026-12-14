@@ -1,0 +1,33 @@
+{
+  "requirementId": "R24",
+  "requirement": "R24 rank by verified preference",
+  "status": "PASS (seeded acceptance probe; no live-host path)",
+  "implemented": [
+    "artifact-usage v2: verifiedCorrect/overridden/lastVerifiedAt/verifiedBy/verificationScope, per-(name,digest,scopeKey), v1 upgrade, recordVerification with identity/scope",
+    "record-verification action on tool_mode_tools/workflows labelled caller-reported",
+    "adoption-digest-ranking: verified rate first (shared compareVerifiedOutcomes with preference-ranking, so the two cannot drift), recency tie, then R14 evidence; all eligible rows listed",
+    "digest labels 'Caller-verified: X of Y correct (caller-reported)' and 'Cheapest verification: <route>'"
+  ],
+  "tests": [
+    "tests/artifact-verification-record.test.ts",
+    "tests/preference-ranking.test.ts",
+    "tests/digest-cheapest-route.test.ts",
+    "tests/artifact-usage.test.ts"
+  ],
+  "evidence": [
+    "red/m5-r24-wiring.log",
+    "green/m5-r24-r27-focused.log",
+    "preference-ranking-probe.json (PASS: 10-use/90% verified ranks above 100-use/0-verified; both rows listed; cheapest route present)"
+  ],
+  "probe": {
+    "script": "scripts/probe-preference-ranking.mjs",
+    "kind": "seeded in-process against the real ArtifactUsageStore + rankAdoptionCandidates",
+    "result": "PASS",
+    "notMeasured": "live-host record-verification path and a real artifact digest assembly"
+  },
+  "notes": [
+    "The first eight preference-ranking.test.ts cases cover the pure core (src/preference-ranking.ts), which no production file imports yet; the three digest-wiring cases cover adoption-digest-ranking.ts. Do not read all 16 as production wiring.",
+    "The plan's seeded acceptance is now RUN as an in-process probe: it records the uses/verifications through ArtifactUsageStore and ranks through the production rankAdoptionCandidates. It does not exercise the live host's record-verification action."
+  ],
+  "recordedAt": "2026-11-22"
+}

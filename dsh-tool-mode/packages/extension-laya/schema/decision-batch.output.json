@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "description": "R21 decision_batch output: rows in input order; atomic (a failing item yields a named error and no rows).",
+  "required": [
+    "rows",
+    "probabilityKind",
+    "threshold"
+  ],
+  "properties": {
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "scope",
+          "abstained",
+          "margin",
+          "reliability",
+          "probabilityKind",
+          "marginThreshold",
+          "abstainMargin"
+        ],
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "decision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "yes",
+              "no",
+              null
+            ]
+          },
+          "chosen": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "score": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "in-scope",
+              "out-of-scope"
+            ]
+          },
+          "shadow": {
+            "type": "boolean",
+            "description": "R27: optional shadow-mode marker. Absent means a normal answer; it is never required and the builder only emits it when explicitly true."
+          },
+          "abstained": {
+            "type": "boolean"
+          },
+          "margin": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "reliability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "confident",
+              "tentative",
+              null
+            ]
+          },
+          "probabilityKind": {
+            "const": "model_probability"
+          },
+          "marginThreshold": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "abstainMargin": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "probabilityKind": {
+      "const": "model_probability"
+    },
+    "threshold": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "The reviewed abstainMargin used, or null when the gate is BLOCKED; never a caller value."
+    }
+  }
+}

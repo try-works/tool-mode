@@ -1,0 +1,116 @@
+{
+  "version": 0,
+  "reviewedAt": null,
+  "status": "proposed",
+  "rules": [
+    {
+      "id": "planning-tool-calls",
+      "family": "planning",
+      "cues": [
+        "\\bplan\\b[^.\\n]{0,20}\\btool calls\\b",
+        "\\bpropose\\b[^.\\n]{0,20}\\btool calls\\b"
+      ],
+      "negatives": [
+        "\\bdescribe the image\\b",
+        "\\btranscrib"
+      ]
+    },
+    {
+      "id": "extraction-json",
+      "family": "extraction",
+      "cues": [
+        "\\bextract\\b[^.\\n]{0,60}\\b(into|as)\\b[^.\\n]{0,20}\\bjson\\b",
+        "\\bfields?\\b[^.\\n]{0,40}\\bschema\\b",
+        "\\bparse\\b[^.\\n]{0,40}\\binto\\b[^.\\n]{0,20}\\b(record|object)\\b"
+      ],
+      "negatives": [
+        "\\bsummariz",
+        "\\brank\\b"
+      ]
+    },
+    {
+      "id": "transcription-audio",
+      "family": "transcription",
+      "cues": [
+        "\\btranscrib(e|ing|ption)?\\b",
+        "\\bspeech[- ]to[- ]text\\b",
+        "\\baudio\\b[^.\\n]{0,30}\\b(to|into)\\b[^.\\n]{0,10}\\btext\\b"
+      ],
+      "negatives": [
+        "\\bdescribe the image\\b",
+        "\\bextract\\b"
+      ]
+    },
+    {
+      "id": "vision-image",
+      "family": "vision",
+      "cues": [
+        "\\bdescribe (the )?image\\b",
+        "\\bwhat is in (this|the) image\\b",
+        "\\bscreenshot\\b",
+        "\\bOCR\\b"
+      ],
+      "negatives": [
+        "\\btranscrib",
+        "\\brank\\b"
+      ]
+    },
+    {
+      "id": "embedding-similarity",
+      "family": "embedding",
+      "cues": [
+        "\\bembed(ding)?\\b",
+        "\\bcosine similarity\\b",
+        "\\bcluster(ing)?\\b",
+        "\\bnear-?duplicate\\b",
+        "\\bsemantic search\\b"
+      ],
+      "negatives": [
+        "\\bOCR\\b",
+        "\\btranscrib"
+      ]
+    },
+    {
+      "id": "rerank-relevance",
+      "family": "rerank",
+      "cues": [
+        "\\brank\\b[^.\\n]{0,40}\\bby\\b[^.\\n]{0,20}\\brelevance\\b",
+        "\\btop-?k\\b",
+        "\\bmost relevant\\b",
+        "\\breorder\\b[^.\\n]{0,30}\\brelevance\\b"
+      ],
+      "negatives": [
+        "\\bextract\\b",
+        "\\btranscrib"
+      ]
+    },
+    {
+      "id": "language-counts",
+      "family": "language",
+      "cues": [
+        "\\bcount(s|ing)?\\b[^.\\n]{0,40}\\bper\\b[^.\\n]{0,20}\\blanguage",
+        "\\blanguage\\b[^.\\n]{0,20}\\bof each\\b",
+        "\\bhow many\\b[^.\\n]{0,20}\\blanguages?\\b",
+        "\\bdetect\\b[^.\\n]{0,20}\\blanguage\\b"
+      ],
+      "negatives": [
+        "\\btranslate\\b",
+        "\\bgreeting\\b"
+      ]
+    },
+    {
+      "id": "judgment-binary",
+      "family": "judgment",
+      "cues": [
+        "\\bis (this|it)\\b[^.\\n]{0,40}\\b(yes|no)\\b",
+        "\\bclassify each\\b",
+        "\\bdecide whether\\b"
+      ],
+      "negatives": [
+        "\\bgreeting\\b",
+        "\\bthanks?\\b",
+        "\\btranslate\\b"
+      ]
+    }
+  ]
+}

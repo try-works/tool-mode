@@ -62,7 +62,7 @@ const EXPECTED_EXTENSIONS = [
 const EXPECTED_COUNTS = {
   '@try-works/extension-desert-ant-tongue': 1,
   '@try-works/extension-desert-ant-voz': 1,
-  '@try-works/extension-laya': 3,
+  '@try-works/extension-laya': 7,
   '@try-works/extension-needle': 2,
   '@try-works/extension-minilm-embed': 1,
   '@try-works/extension-minilm-rerank': 1,
@@ -159,17 +159,61 @@ const GOOD = {
   },
   decision_test: {
     decision: 'yes',
-    confidence: 0.8,
-    calibrated: false,
     probabilities: { yes: 0.8, no: 0.2 },
+    probabilityKind: 'model_probability',
+    margin: 0.6,
+    marginThreshold: null,
+    reliability: null,
+    abstainMargin: null,
+    scope: 'in-scope',
     abstained: false,
   },
   decision_score: {
     score: 'high',
-    confidence: 0.66,
-    calibrated: false,
     probabilities: { 'very low': 0.02, low: 0.05, medium: 0.12, high: 0.66, 'very high': 0.15 },
+    probabilityKind: 'model_probability',
+    margin: 0.51,
+    marginThreshold: null,
+    reliability: null,
+    abstainMargin: null,
+    scope: 'in-scope',
     abstained: false,
+  },
+  decision_choose_local: {
+    chosen: 'Canary deployment',
+    probabilities: { 'Rolling deployment': 0.08, 'Canary deployment': 0.7, 'Blue-green deployment': 0.17, 'Recreate (stop, then start)': 0.05 },
+    probabilityKind: 'model_probability',
+    margin: 0.53,
+    abstainMargin: null,
+    marginThreshold: null,
+    reliability: null,
+    scope: 'in-scope',
+    abstained: false,
+  },
+  decision_test_typed: {
+    status: 'answered',
+    answer: true,
+    probabilityTrue: 0.74,
+    probabilityKind: 'model_probability',
+  },
+  decision_score_typed: {
+    status: 'scored',
+    expectedIndex: 2.35,
+    probabilities: [
+      { levelId: 'low', probability: 0.05 },
+      { levelId: 'medium', probability: 0.2 },
+      { levelId: 'high', probability: 0.45 },
+      { levelId: 'critical', probability: 0.3 },
+    ],
+    probabilityKind: 'model_probability',
+  },
+  decision_batch: {
+    rows: [
+      { id: 'b1', decision: 'yes', scope: 'in-scope', abstained: false, margin: 0.6, reliability: null, probabilityKind: 'model_probability', marginThreshold: null, abstainMargin: null },
+      { id: 'b2', decision: 'no', scope: 'in-scope', abstained: false, margin: 0.42, reliability: null, probabilityKind: 'model_probability', marginThreshold: null, abstainMargin: null },
+    ],
+    probabilityKind: 'model_probability',
+    threshold: null,
   },
   tools_plan: {
     proposals: [
@@ -502,6 +546,30 @@ const BAD: { id: string, label: string, mutate: (good: JsonValue) => JsonValue, 
     mutate: () => 'I cannot see the image.',
     expect: 'description-not-placeholder',
   },
+  {
+    id: 'decision_choose_local',
+    label: 'the chosen label is not one of the offered options',
+    mutate: good => { good.chosen = 'Nonexistent option'; return good },
+    expect: 'chosen-is-offered-option',
+  },
+  {
+    id: 'decision_test_typed',
+    label: 'probabilityTrue is outside 0..1',
+    mutate: good => { good.probabilityTrue = 1.4; return good },
+    expect: 'probability-true-range',
+  },
+  {
+    id: 'decision_score_typed',
+    label: 'a scored result without a numeric expectedIndex',
+    mutate: good => { good.expectedIndex = null; return good },
+    expect: 'expected-index-range',
+  },
+  {
+    id: 'decision_batch',
+    label: 'a dropped row for the second item',
+    mutate: good => { good.rows = good.rows.slice(0, 1); return good },
+    expect: 'rows-per-item',
+  },
 ]
 
 after(() => {
@@ -510,9 +578,9 @@ after(() => {
 })
 
 describe('fixture inventory (task-111)', () => {
-  it('covers exactly the eight extensions and their 17 tools/contracts', () => {
+  it('covers exactly the eight extensions and their 21 tools/contracts', () => {
     const entries = outputs.MATRIX_TOOLS
-    assert.equal(entries.length, 17, `the matrix must have 17 invocations, saw ${entries.length}`)
+    assert.equal(entries.length, 21, `the matrix must have 21 invocations, saw ${entries.length}`)
     const extensions = [...new Set(entries.map(entry => entry.extension))].sort()
     assert.deepEqual(extensions, [...EXPECTED_EXTENSIONS].sort())
     for (const extension of EXPECTED_EXTENSIONS) {
@@ -838,6 +906,14 @@ describe('the validator copy stays pinned to the packages that declare the contr
         assert.deepEqual(schema.properties.image.properties.mediaType.enum, recipe.inputs.image.mediaTypes)
       }
     }
+  })
+
+  it('does not ship the test-only evaluation module (task-125)', () => {
+    const pkg: any = JSON.parse(readFileSync(join(packageDir('@try-works/extension-laya'), 'package.json'), 'utf8'))
+    assert.ok(
+      Array.isArray(pkg.files) && pkg.files.includes('!lib/evaluation.*'),
+      'the extension-laya package must exclude lib/evaluation.* from the packed files',
+    )
   })
 
   it('keeps every declared input schema compilable by the dependency-free subset', () => {

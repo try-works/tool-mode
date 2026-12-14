@@ -1,0 +1,50 @@
+✔ DEC-06: the manifest publishes both typed tools WITHOUT changing the compatibility trio (298.3563ms)
+✔ DEC-06: the typed schemas are closed and carry exactly the declared fields (12.6284ms)
+✖ DEC-06: typed test maps the native P(true) through the disclosed policy, never a hard claim (7.1034ms)
+✔ DEC-06: typed score preserves the native ordinal distribution and a FRACTIONAL expected index (2.842ms)
+✔ DEC-06: abstention reports nulls and an empty distribution, never a guessed answer (1.0059ms)
+✔ DEC-06: level bounds, unique ids AND descriptions, and closed inputs are enforced (4.4808ms)
+✔ DEC-06: truncation and indistinguishability are rejected for the typed tools too (DEC-05) (1.4852ms)
+✔ DEC-06: the typed plans do not intercept the existing implementations (0.7229ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2477.3474
+
+✖ failing tests:
+
+test at packages\extension-laya\tests\typed-decision.test.ts:129:1
+✖ DEC-06: typed test maps the native P(true) through the disclosed policy, never a hard claim (7.1034ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      criteria: {
+  +     false: null,
+  +     true: null
+  -     A: 'the statement is true',
+  -     B: 'the statement is false'
+      },
+      expectedProbabilities: 2,
+      kind: 'test',
+      prompt: 'State:\n' +
+        'The sky is cloudy and the forecast claims rain is likely.\n' +
+  
+      at TestContext.<anonymous> (D:\DEV\tool-mode\dsh-tool-mode\packages\extension-laya\tests\typed-decision.test.ts:143:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { kind: 'test', questionType: 'choice', criteria: { true: null, false: null }, prompt: 'State:\nThe sky is cloudy and the forecast claims rain is likely.\n\nProposition:\nIt will rain.', expectedProbabilities: 2 },
+    expected: { kind: 'test', questionType: 'choice', criteria: { A: 'the statement is true', B: 'the statement is false' }, prompt: 'State:\nThe sky is cloudy and the forecast claims rain is likely.\n\nProposition:\nIt will rain.', expectedProbabilities: 2 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

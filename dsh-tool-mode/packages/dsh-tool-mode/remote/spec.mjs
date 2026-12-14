@@ -86,6 +86,8 @@ const EXTENSION_STATE = {
     id: STRING,
     package: NULLABLE_STRING,
     version: NULLABLE_STRING,
+    availableVersion: { kind: 'optional', of: NULLABLE_STRING },
+    updateAvailable: { kind: 'optional', of: BOOLEAN },
     installed: BOOLEAN,
     active: BOOLEAN,
     disabled: BOOLEAN,

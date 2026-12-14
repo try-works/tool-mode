@@ -1,0 +1,14 @@
+✔ the batch schemas and manifest rows exist with contract 1.1.0 (6.6357ms)
+✔ 60 test items produce 60 ordered rows in ONE result, ids echoed and margins present (179.2786ms)
+✔ one low-margin/out-of-scope row abstains without changing its neighbours (6.5901ms)
+✔ any bad item fails the whole call with a named error and no partial rows (3.4802ms)
+✔ the input schema refuses >100 items and the mapper refuses before any model call (126.4413ms)
+✔ the caller cannot supply a threshold, and rows carry the R21/R22 fields (93.3492ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1414.6424

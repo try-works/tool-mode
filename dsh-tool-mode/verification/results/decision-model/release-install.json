@@ -1,0 +1,67 @@
+{
+  "recordedAt": "2026-11-23",
+  "npmUser": "try-working",
+  "rootCause": "Published host 0.7.x declared bundledDependencies (contracts/sdk/recipes) but shipped NO bundled node_modules; the profile install extracted the tarball, so @try-works/tool-mode-recipes resolved to the stale published 0.1.0 (missing interpretRecipeResponse). The plugin failed to boot ('Not running') and its settings entry points vanished.",
+  "fix": {
+    "recipes": "published @try-works/tool-mode-recipes@0.1.1 with the current lib",
+    "host": "0.7.4 packs node_modules/@try-works/{tool-mode-contracts,tool-mode-extension-sdk,tool-mode-recipes} (559 files, 1.14 MB)"
+  },
+  "published": {
+    "@try-works/tool-mode-recipes@0.1.1": {
+      "note": "new release"
+    },
+    "@try-works/dsh-tool-mode@0.7.5": {
+      "integrity": "sha512-96vhiVSlKSxGu2LIHIS1bManacQmwcbj/K2KYVZ4b1XBF1tnG5eKSkUMxvR5maqYWvdin82ns4zu/15q0zhSMw==",
+      "note": "adds availableVersion/updateAvailable to the extension state and a UI Update action that deactivates, installs, prepares and re-activates"
+    },
+    "@try-works/extension-laya@2.1.1": {
+      "integrity": "sha512-vrcrAvesnhWhDBM/3s57uf/qnxuCuL4BSar/AQsEjnh5L1F9vaVNVfb6xRUJsfNwU7k6FOmJDhZQxpTeXTxQVA==",
+      "note": "SUPERSEDED: opaque A/B binary criteria measured 25% on the dev draft (worse than 35% baseline)"
+    },
+    "@try-works/extension-laya@2.2.0": {
+      "integrity": "sha512-VEIqwd5m0wtC2TzFohX/z+M9hJo8ZgNIthRIuz+MbyTWuybrxQGWgGze5ElVorZuTq+jNFAkrfygMuEFsksR8w==",
+      "note": "typed-decisions checkpoint ONNX export; dev replay 65% / trust 7-of-10; supersedes 2.1.2",
+      "publishedTarballVerified": "models.lock identity = convaiinnovations/laya-typed-decisions, pin 3903ff9, encoder 66FFE2…/3068067; lib EXPECTED_SHA256 matches"
+    },
+    "@try-works/extension-laya@2.1.2": {
+      "integrity": "sha512-pu0PaUbAd4885VUZpmoDmREYrnOf5MaMsLxa8GWnMqTN2C+LdO1SONcUm3F75LtaaOe2gcQ3vKhI5cXjaXozsQ==",
+      "note": "semantic yes/no criteria measured 45% on the dev draft; supersedes 2.1.1"
+    },
+    "@try-works/dsh-tool-mode@0.7.6": {
+      "integrity": "sha512-IrdgwLz1OD8wWLCJ7pcKk97YzJF6qbq8Csi1wI6n344cuPq0MkdAJozs+3Xuj/Pmvyh9RzNUq0A2HPV7vlWxOA==",
+      "installed": true,
+      "note": "R26 first-turn digest is appended as a system message, not a fake user turn"
+    }
+  },
+  "hostInstall": {
+    "version": "0.7.6",
+    "path": "C:\\Users\\erikb\\.dsh\\profiles\\web\\node_modules\\@try-works\\dsh-tool-mode",
+    "profileDependency": "0.7.6",
+    "backup": "dsh-tool-mode.bak-0.7.5",
+    "integrityVerified": true,
+    "bundledRecipesExportVerified": true,
+    "moduleLoadVerified": "41 exports (NODE_PATH=host node_modules)"
+  },
+  "extensionInstall": "2.2.0 INSTALLED from the source directory (developer gate) but INACTIVE; 2.1.0 is still the active binding until the host restarts. The prepared text-backbone group now holds the typed-decisions ONNX artifacts and owners.json was updated. Published 2.1.1/2.1.2/2.2.0; 2.1.1 and 2.1.2 are superseded. Contracts remain 2.1.0/1.1.0.", 
+  "verifiedAfterRestart": {
+    "at": "2026-11-23T19:18Z",
+    "hostVersion": "0.7.5",
+    "pluginRunning": true,
+    "toolModeList": "50 tools, catalogRevision 17; decision_choose_local, decision_choose, decision_test, decision_score, decision_test_typed, decision_score_typed, decision_batch registered",
+    "extensionState": "@try-works/extension-laya installed 2.1.0, desired/observed active; store records 1.0.1/1.0.2/1.0.3/2.1.0; assets prepared",
+    "decisionContract": "@try-works/extension-laya/decision_test@2.1.0",
+    "settingsEntryPoints": "restored; the loaded client bundle renders installed versions and updates (extension and unified-model rows)"
+  },
+  "verifiedAfterRestart076": {
+    "at": "2026-11-23T22:24Z",
+    "hostVersion": "0.7.6",
+    "pid": 18652,
+    "pluginRunning": true,
+    "toolModeList": "49 tools, catalogRevision 16; all ten decision_* rows including decision_batch",
+    "extensionState": "@try-works/extension-laya active, ownerPid 18652",
+    "digestFixLoaded": "installed lib/index.js contains createSystemMessage(text) for the first-turn digest",
+    "note": "a new-session visual check of the user-message absence is still an operator-visible check"
+  },
+  "updateHandling": "FIXED in 0.7.5: ExtensionState now carries availableVersion/updateAvailable (source-of-record version vs selected installed version); the Extensions page and the unified Models row render 'Update to vX'; the update action deactivates the old binding, installs, prepares and re-activates via the existing install+follow-through lifecycle. Wire descriptors and the client bundle were regenerated; 2 backend tests + 53 focused extension tests pass.",
+  "next": "Restart to load extension 2.1.1, then recapture the R22 draft replay with the opaque-label fix. Remaining live requirements are still blocked on reviewed R19/R22 thresholds and fixtures, the R23 pattern file, R25 blind expected files and the R27 graduation config; the bundled base checkpoint is near chance and the typed-decisions upgrade needs operator approval"
+}

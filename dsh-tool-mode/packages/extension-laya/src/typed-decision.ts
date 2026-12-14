@@ -87,11 +87,23 @@ export interface TypedNativeAnswer {
   readonly low_confidence?: boolean
 }
 
+/**
+ * The native binary question.
+ *
+ * Upstream's honest-limits section says boolean-word choice labels can be
+ * followed instead of the option text. Opaque keys with semantic descriptions
+ * avoid that failure mode; the answer is mapped back to yes/no by the caller.
+ */
+export const BINARY_QUESTION_CRITERIA = Object.freeze({
+  yes: 'the statement is true',
+  no: 'the statement is false',
+})
+
 /** A typed question as it is sent to the prepared head. */
 export interface TypedQuestionPlan {
   readonly kind: 'test' | 'score'
   readonly questionType: 'choice' | 'score'
-  readonly criteria: Record<string, null> | readonly string[]
+  readonly criteria: Record<string, string | null> | readonly string[]
   readonly prompt: string
   readonly expectedProbabilities: number
 }
@@ -226,7 +238,7 @@ export function typedQuestionPlan(implementationId: string, input: unknown): Typ
     return {
       kind: 'test',
       questionType: 'choice',
-      criteria: { true: null, false: null },
+      criteria: { ...BINARY_QUESTION_CRITERIA },
       prompt: decisionTestPrompt(validated),
       expectedProbabilities: 2,
     }
@@ -271,9 +283,11 @@ export function typedTestFromNative(
     return { status: 'abstained', answer: null, probabilityTrue: null, probabilityKind: 'model_probability' }
   }
   const probabilities = validateProbabilityDistribution(answer!.probabilities ?? {}, 2)
-  const probabilityTrue = probabilities['true']
+  // The native keys are the opaque A/B criteria; a legacy true/false answer is
+  // still accepted so an older prepared cache cannot break the typed surface.
+  const probabilityTrue = probabilities['A'] ?? probabilities['true'] ?? probabilities['yes']
   if (typeof probabilityTrue !== 'number') {
-    throw new Error('the native answer has no "true" probability; refusing to fabricate probabilityTrue')
+    throw new Error('the native answer has no "A"/"true" probability; refusing to fabricate probabilityTrue')
   }
   return {
     status: 'answered',

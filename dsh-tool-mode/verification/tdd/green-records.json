@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-22T00:09:35.180Z",
+  "generatedAt": "2026-11-23T23:41:05.753Z",
   "count": 309,
   "records": [
     {
@@ -1560,7 +1560,10 @@
     {
       "id": "DEC-04",
       "testLayer": "unit",
-      "testIds": [],
+      "testIds": [
+        "packages/extension-laya/tests/decision-margin-abstention.test.ts",
+        "packages/extension-laya/tests/decision-v2-contract.test.ts"
+      ],
       "requirementStatus": "DONE"
     },
     {

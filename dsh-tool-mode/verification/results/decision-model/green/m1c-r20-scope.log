@@ -1,0 +1,13 @@
+✔ the three local schemas admit out-of-scope and their descriptions state the boundary (21.1228ms)
+✔ the payload builder withholds an out-of-scope answer (null answer, abstained:true) (1500.5657ms)
+✔ scopeOf refuses greetings/thanks, arithmetic, dates, multi-hop and generation requests (114.6649ms)
+✔ a greeting judgment produces the out-of-scope withheld payload (698.8514ms)
+✔ the three local tool descriptions carry the JEV "System One, not a reasoner" boundary (7.3018ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8625.6979

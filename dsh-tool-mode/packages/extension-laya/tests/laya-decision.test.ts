@@ -128,9 +128,9 @@ test('H5: the manifest declares the decision family with the UNCALIBRATED honest
   assert.equal(manifest.id, '@try-works/extension-laya')
   assert.deepEqual(
     manifest.tools.map(tool => tool.name),
-    ['decision_choose_local', 'decision_choose', 'decision_test', 'decision_score', 'decision_test_typed', 'decision_score_typed'],
+    ['decision_choose_local', 'decision_choose', 'decision_test', 'decision_score', 'decision_test_typed', 'decision_score_typed', 'decision_batch'],
   )
-  assert.equal(manifest.implementations.length, 6)
+  assert.equal(manifest.implementations.length, 7)
   assert.match(manifest.description, /UNCALIBRATED/)
   assert.equal(manifest.network?.requiredTelemetry, false)
   assert.equal(manifest.network?.otherNetworkUse, false)
@@ -146,17 +146,17 @@ test('H5: the lock pins the six artifacts with the measured digests (no placehol
     }
   }
   const set = lock.assetSets['laya-decision-onnx']!
-  assert.equal(set.conversion.revision, '7b928d828b7b0e022f929d9bd2e44165aa270148')
+  assert.equal(set.conversion.revision, '54c72865e4781233396a56c2db013e29ced3b43c')
   const assets = set.groups.flatMap(group => group.assets)
   assert.equal(assets.length, 6)
   const byFile = new Map(assets.map(asset => [asset.file, asset]))
-  assert.equal(byFile.get('encoder.onnx')!.digest, 'A774C5C634B99D1A4CED21ACBF11B9617A5CD55C7C7957BD52480B17D95A97F4')
-  assert.equal(byFile.get('encoder.onnx')!.bytes, 2451566)
-  assert.equal(byFile.get('encoder.onnx.data')!.bytes, 1227816960)
-  assert.equal(byFile.get('head.onnx')!.digest, '7F6B9AC15D5FDF9EEBB352E66BDD3CE799D32885F1446014D268D8C53207858B')
-  assert.equal(byFile.get('head.onnx.data')!.digest, '0292A4EB478C2C3EC0B6555B4A4093BC802E965654D7AEB4AC22907A17F261D3')
-  assert.equal(byFile.get('tokenizer.json')!.digest, '609D8F4C067CD3950F88594C5A802616CEA245823836EF5848EE4FC40AAB5B6F')
-  assert.equal(byFile.get('rl_agent_config.json')!.digest, '25061739243B617AD88D1219BA6F8A9C86C5881CA28DF024FA2D9B3B2FCC30C6')
+  assert.equal(byFile.get('encoder.onnx')!.digest, '66FFE2D003A5CE3492921A167027EEB6CD3A110C30A9231AB6F31C7CC30AEB72')
+  assert.equal(byFile.get('encoder.onnx')!.bytes, 3068067)
+  assert.equal(byFile.get('encoder.onnx.data')!.bytes, 1579126784)
+  assert.equal(byFile.get('head.onnx')!.digest, 'BCF8EF70F0A871B1F0F3B4DFA56F0FD87A649447A2D5CD2837243ADB50E452BB')
+  assert.equal(byFile.get('head.onnx.data')!.digest, '0AF7519B0CF27E8DD339C9014FE4887B185381CA80A6A251E912B072E50FA7F0')
+  assert.equal(byFile.get('tokenizer.json')!.digest, '6C8AAA9A542084F2457EAB775D4EEB51F92A70C0FD9DE28D5EDB0DDEC3C08D30')
+  assert.equal(byFile.get('rl_agent_config.json')!.digest, 'EBF0CD524D92342A6BE5E48E9FCA3D7C2BABFB5A56CCD79D2171EF5D8C7F7BE8')
 })
 
 test('TOOL-02: standard decision.choose maps to an option INDEX and revalidates the choice', () => {

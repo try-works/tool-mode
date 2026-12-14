@@ -1,0 +1,31 @@
+{
+  "requirementId": "R24",
+  "status": "PASS",
+  "kind": "seeded in-process acceptance (no model call, no live host)",
+  "recordedAt": "2026-11-23T13:29:22.660Z",
+  "seed": [
+    {
+      "name": "preferred_ten",
+      "uses": 10,
+      "failures": 0,
+      "verifiedCorrect": 9,
+      "overridden": 1,
+      "rate": 0.9
+    },
+    {
+      "name": "raw_hundred",
+      "uses": 100,
+      "failures": 0,
+      "verifiedCorrect": 0,
+      "overridden": 0,
+      "rate": null
+    }
+  ],
+  "ranked": [
+    "preferred_ten",
+    "raw_hundred"
+  ],
+  "primary": "preferred_ten",
+  "cheapestVerificationRoute": "verify with one Code Mode program looping read over the list.",
+  "failures": []
+}

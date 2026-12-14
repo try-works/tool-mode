@@ -233,10 +233,11 @@ export const MATRIX_TOOLS = Object.freeze([
     input: 'decision-test',
     schemaPath: 'packages/extension-laya/schema/decision-test.output.json',
     checks: [
-      'output-schema', 'not-calibrated', 'decision-is-boolean-vocabulary',
-      'confidence-in-range', 'probabilities-are-probabilities', 'abstain-consistency',
+      'output-schema', 'probability-kind', 'decision-is-boolean-vocabulary',
+      'margin-in-range', 'scope-valid', 'scope-consistent',
+      'probabilities-are-probabilities', 'abstain-consistency',
     ],
-    note: 'The decision must be yes/no/null, never a free-form string; confidence is uncalibrated.',
+    note: 'The decision must be yes/no/null, with raw model probabilities, a top-two margin, probabilityKind and scope; there is no numeric confidence field (v2 local contract).',
   },
   {
     id: 'decision_score',
@@ -247,10 +248,57 @@ export const MATRIX_TOOLS = Object.freeze([
     input: 'decision-score',
     schemaPath: 'packages/extension-laya/schema/decision-score.output.json',
     checks: [
-      'output-schema', 'not-calibrated', 'score-is-level', 'confidence-in-range',
-      'probabilities-are-probabilities', 'abstain-consistency',
+      'output-schema', 'probability-kind', 'score-is-level', 'margin-in-range',
+      'scope-valid', 'scope-consistent', 'probabilities-are-probabilities', 'abstain-consistency',
     ],
-    note: 'The returned level must be one of the caller\'s ordinal levels; confidence is uncalibrated.',
+    note: 'The returned level must be one of the caller\'s ordinal levels, with raw model probabilities, a top-two margin, probabilityKind and scope; no numeric confidence field (v2 local contract).',
+  },
+  {
+    id: 'decision_choose_local',
+    extension: '@try-works/extension-laya',
+    kind: 'tool',
+    toolName: 'decision_choose_local',
+    contractId: '@try-works/extension-laya/decision_choose_local',
+    input: 'decision-choose-local',
+    schemaPath: 'packages/extension-laya/schema/decision-choose.output.json',
+    checks: [
+      'output-schema', 'probability-kind', 'chosen-is-offered-option', 'margin-in-range',
+      'scope-valid', 'scope-consistent', 'probabilities-are-probabilities', 'abstain-consistency',
+    ],
+    note: 'Local decision_choose_local v2: chosen is an option LABEL (or null), with raw per-option probabilities, a top-two margin, probabilityKind and scope; no numeric confidence field.',
+  },
+  {
+    id: 'decision_test_typed',
+    extension: '@try-works/extension-laya',
+    kind: 'tool',
+    toolName: 'decision_test_typed',
+    contractId: '@try-works/extension-laya/decision_test_typed',
+    input: 'decision-test-typed',
+    schemaPath: 'packages/extension-laya/schema/decision-test-typed.output.json',
+    checks: ['output-schema', 'probability-kind', 'probability-true-range', 'typed-status-consistency'],
+    note: 'Typed decision_test: status/answered-or-abstained, a boolean|null answer and the native probabilityTrue in 0..1, named model_probability; answered and abstained shapes must agree.',
+  },
+  {
+    id: 'decision_score_typed',
+    extension: '@try-works/extension-laya',
+    kind: 'tool',
+    toolName: 'decision_score_typed',
+    contractId: '@try-works/extension-laya/decision_score_typed',
+    input: 'decision-score-typed',
+    schemaPath: 'packages/extension-laya/schema/decision-score-typed.output.json',
+    checks: ['output-schema', 'probability-kind', 'expected-index-range', 'ordinal-probabilities'],
+    note: 'Typed decision_score: the native ORDINAL distribution is returned in level order with a FRACTIONAL expectedIndex, never converted to a hard label; model_probability values name themselves.',
+  },
+  {
+    id: 'decision_batch',
+    extension: '@try-works/extension-laya',
+    kind: 'tool',
+    toolName: 'decision_batch',
+    contractId: '@try-works/extension-laya/decision_batch',
+    input: 'decision-batch',
+    schemaPath: 'packages/extension-laya/schema/decision-batch.output.json',
+    checks: ['output-schema', 'probability-kind', 'rows-per-item', 'row-ids-ordered', 'row-margins'],
+    note: 'R21 batch: exactly one ordered row per input item, ids echoed, each row with margin/scope/reliability and model_probability; no caller-supplied threshold is part of the payload contract.',
   },
   {
     id: 'tools_plan',
@@ -963,17 +1011,18 @@ function validateDecisionChoose(payload, context) {
   check(checks, 'reason-is-string', typeof payload.reason === 'string' && payload.reason.length > 0, `reason=${JSON.stringify(payload.reason)}`)
 }
 
-/** decision_test: yes/no/null decision with uncalibrated confidence. */
+/** decision_test: yes/no/null decision with raw probabilities, margin and scope (v2 local). */
 function validateDecisionTest(payload, context) {
   const { checks } = context
-  check(checks, 'not-calibrated', payload.calibrated === false)
+  check(checks, 'probability-kind', payload.probabilityKind === 'model_probability', `probabilityKind=${JSON.stringify(payload.probabilityKind)}`)
   check(
     checks,
     'decision-is-boolean-vocabulary',
     payload.decision === null || payload.decision === 'yes' || payload.decision === 'no',
     `decision=${JSON.stringify(payload.decision)}`,
   )
-  check(checks, 'confidence-in-range', numberOf(payload.confidence) !== undefined && payload.confidence >= 0 && payload.confidence <= 1)
+  check(checks, 'margin-in-range', numberOf(payload.margin) !== undefined && payload.margin >= 0 && payload.margin <= 1, `margin=${JSON.stringify(payload.margin)}`)
+  check(checks, 'scope-valid', payload.scope === 'in-scope' || payload.scope === 'out-of-scope', `scope=${JSON.stringify(payload.scope)}`)
   check(checks, 'probabilities-are-probabilities', probabilitiesValid(payload.probabilities))
   check(
     checks,
@@ -981,21 +1030,34 @@ function validateDecisionTest(payload, context) {
     payload.abstained === true ? payload.decision === null : payload.abstained === false && payload.decision !== null,
     `abstained=${payload.abstained}, decision=${JSON.stringify(payload.decision)}`,
   )
+  check(
+    checks,
+    'scope-consistent',
+    payload.scope !== 'out-of-scope' || (payload.abstained === true && payload.decision === null),
+    `scope=${JSON.stringify(payload.scope)}, abstained=${payload.abstained}`,
+  )
 }
 
-/** decision_score: one of the caller's ordinal levels. */
+/** decision_score: one of the caller's ordinal levels (v2 local). */
 function validateDecisionScore(payload, context) {
   const { checks, input } = context
   const levels = Array.isArray(input.levels) ? input.levels : []
-  check(checks, 'not-calibrated', payload.calibrated === false)
+  check(checks, 'probability-kind', payload.probabilityKind === 'model_probability', `probabilityKind=${JSON.stringify(payload.probabilityKind)}`)
   check(checks, 'score-is-level', payload.score === null || levels.includes(payload.score), `score=${JSON.stringify(payload.score)}`)
-  check(checks, 'confidence-in-range', numberOf(payload.confidence) !== undefined && payload.confidence >= 0 && payload.confidence <= 1)
+  check(checks, 'margin-in-range', numberOf(payload.margin) !== undefined && payload.margin >= 0 && payload.margin <= 1, `margin=${JSON.stringify(payload.margin)}`)
+  check(checks, 'scope-valid', payload.scope === 'in-scope' || payload.scope === 'out-of-scope', `scope=${JSON.stringify(payload.scope)}`)
   check(checks, 'probabilities-are-probabilities', probabilitiesValid(payload.probabilities))
   check(
     checks,
     'abstain-consistency',
     payload.abstained === true ? payload.score === null : payload.abstained === false && levels.includes(payload.score),
     `abstained=${payload.abstained}, score=${JSON.stringify(payload.score)}`,
+  )
+  check(
+    checks,
+    'scope-consistent',
+    payload.scope !== 'out-of-scope' || (payload.abstained === true && payload.score === null),
+    `scope=${JSON.stringify(payload.scope)}, abstained=${payload.abstained}`,
   )
 }
 
@@ -1426,6 +1488,95 @@ function audioSilence(input) {
   }
 }
 
+/** decision_choose_local: an offered option LABEL (or an honest abstention). */
+function validateDecisionChooseLocal(payload, context) {
+  const { checks, input } = context
+  const options = Array.isArray(input.options) ? input.options : []
+  check(checks, 'probability-kind', payload.probabilityKind === 'model_probability', `probabilityKind=${JSON.stringify(payload.probabilityKind)}`)
+  check(
+    checks,
+    'chosen-is-offered-option',
+    payload.chosen === null || (typeof payload.chosen === 'string' && options.includes(payload.chosen)),
+    `chosen=${JSON.stringify(payload.chosen)}`,
+  )
+  check(checks, 'margin-in-range', numberOf(payload.margin) !== undefined && payload.margin >= 0 && payload.margin <= 1, `margin=${JSON.stringify(payload.margin)}`)
+  check(checks, 'scope-valid', payload.scope === 'in-scope' || payload.scope === 'out-of-scope', `scope=${JSON.stringify(payload.scope)}`)
+  check(checks, 'probabilities-are-probabilities', probabilitiesValid(payload.probabilities))
+  check(
+    checks,
+    'abstain-consistency',
+    payload.abstained === true ? payload.chosen === null : payload.abstained === false && payload.chosen !== null,
+    `abstained=${payload.abstained}, chosen=${JSON.stringify(payload.chosen)}`,
+  )
+  check(
+    checks,
+    'scope-consistent',
+    payload.scope !== 'out-of-scope' || (payload.abstained === true && payload.chosen === null),
+    `scope=${JSON.stringify(payload.scope)}, abstained=${payload.abstained}`,
+  )
+}
+
+/** decision_test_typed: answered/abstained with the native probabilityTrue. */
+function validateDecisionTestTyped(payload, context) {
+  const { checks } = context
+  check(checks, 'probability-kind', payload.probabilityKind === 'model_probability', `probabilityKind=${JSON.stringify(payload.probabilityKind)}`)
+  const probability = numberOf(payload.probabilityTrue)
+  check(
+    checks,
+    'probability-true-range',
+    payload.probabilityTrue === null || (probability !== undefined && probability >= 0 && probability <= 1),
+    `probabilityTrue=${JSON.stringify(payload.probabilityTrue)}`,
+  )
+  check(
+    checks,
+    'typed-status-consistency',
+    (payload.status === 'answered' && typeof payload.answer === 'boolean' && probability !== undefined)
+      || (payload.status === 'abstained' && payload.answer === null && payload.probabilityTrue === null),
+    `status=${JSON.stringify(payload.status)}, answer=${JSON.stringify(payload.answer)}`,
+  )
+}
+
+/** decision_score_typed: the ordinal distribution and a fractional expected index. */
+function validateDecisionScoreTyped(payload, context) {
+  const { checks, input } = context
+  const levels = Array.isArray(input.levels) ? input.levels : []
+  const levelIds = levels.map(level => (isRecord(level) ? level.id : level))
+  check(checks, 'probability-kind', payload.probabilityKind === 'model_probability', `probabilityKind=${JSON.stringify(payload.probabilityKind)}`)
+  const index = numberOf(payload.expectedIndex)
+  // A null index is the ABSTAINED shape only; a 'scored' status must carry a number.
+  check(
+    checks,
+    'expected-index-range',
+    payload.expectedIndex === null
+      ? payload.status === 'abstained'
+      : index !== undefined && index >= 0 && index <= Math.max(levels.length - 1, 0),
+    `expectedIndex=${JSON.stringify(payload.expectedIndex)} status=${JSON.stringify(payload.status)} levels=${levels.length}`,
+  )
+  const probabilities = Array.isArray(payload.probabilities) ? payload.probabilities : []
+  const idsMatch = probabilities.length === levelIds.length
+    && probabilities.every((entry, position) => isRecord(entry) && entry.levelId === levelIds[position])
+  const valuesValid = probabilities.length > 0
+    && probabilities.every(entry => isRecord(entry) && numberOf(entry.probability) !== undefined && entry.probability >= 0 && entry.probability <= 1)
+  const sum = probabilities.reduce((total, entry) => total + (isRecord(entry) ? (numberOf(entry.probability) ?? 0) : 0), 0)
+  check(checks, 'ordinal-probabilities', idsMatch && valuesValid && Math.abs(sum - 1) <= 1e-6, `rows=${probabilities.length} sum=${sum.toFixed(6)}`);
+}
+
+/** decision_batch: exactly one ordered row per input item. */
+function validateDecisionBatch(payload, context) {
+  const { checks, input } = context
+  const items = Array.isArray(input.items) ? input.items : []
+  const rows = Array.isArray(payload.rows) ? payload.rows : []
+  check(checks, 'probability-kind', payload.probabilityKind === 'model_probability', `probabilityKind=${JSON.stringify(payload.probabilityKind)}`)
+  check(checks, 'rows-per-item', rows.length === items.length, `rows=${rows.length} items=${items.length}`)
+  const idsMatch = rows.length === items.length && rows.every((row, position) => {
+    const item = items[position]
+    return isRecord(row) && isRecord(item) && row.id === item.id
+  })
+  check(checks, 'row-ids-ordered', idsMatch, `row ids=${JSON.stringify(rows.map(row => (isRecord(row) ? row.id : null)))}`)
+  const marginsValid = rows.every(row => isRecord(row) && numberOf(row.margin) !== undefined && row.margin >= 0 && row.margin <= 1)
+  check(checks, 'row-margins', marginsValid, `margins=${JSON.stringify(rows.map(row => (isRecord(row) ? row.margin : null)))}`)
+}
+
 /** The semantic validator for each matrix id. */
 const VALIDATORS = Object.freeze({
   lang_detect: validateLangDetect,
@@ -1433,6 +1584,10 @@ const VALIDATORS = Object.freeze({
   decision_choose: validateDecisionChoose,
   decision_test: validateDecisionTest,
   decision_score: validateDecisionScore,
+  decision_choose_local: validateDecisionChooseLocal,
+  decision_test_typed: validateDecisionTestTyped,
+  decision_score_typed: validateDecisionScoreTyped,
+  decision_batch: validateDecisionBatch,
   tools_plan: validateToolsPlan,
   structured_extract: validateStructuredExtract,
   text_embed: validateTextEmbed,

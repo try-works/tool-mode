@@ -1,6 +1,6 @@
 {
   "name": "@try-works/tool-mode-recipes",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Declarative harness-model recipe format, a provider-neutral LLM broker and the built-in text_title and describe_image recipes",
   "license": "Apache-2.0",
   "publishConfig": {

@@ -44,7 +44,7 @@ function createToolviews(createElement) {
       'multimodal_embed', 'semantic_similarity', 'semantic_rank', 'semantic_classify',
       'semantic_deduplicate', 'media_find_moments', 'dedupe_and_rank',
       // laya
-      'decision_choose', 'decision_test', 'decision_score',
+      'decision_choose', 'decision_test', 'decision_score', 'decision_batch',
       'decision_choose_local', 'decision_score_typed', 'decision_test_typed',
       // needle
       'tools_plan', 'structured_extract', 'validate_record', 'extract_with_repair',

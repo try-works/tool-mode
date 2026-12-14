@@ -1,0 +1,27 @@
+{
+  "requirementId": "R23",
+  "requirement": "R23 three-tier router",
+  "status": "PARTIAL: implementation PASS (unit); acceptance BLOCKED (committed pattern file PROPOSED, tier-2 E50a gate not run)",
+  "implemented": [
+    "task-shape-patterns loader reviewed-only (refuses PROPOSED/null reviewedAt/version<1/bad regex)",
+    "classifyTaskShape deterministic first-match with cue+negative and ambiguity abstention",
+    "routeTaskShape: tier 1 patterns; tier 2 only with injected judge + reviewed margin; tier 3 no hint",
+    "adoption.router mode off|replace + patternFile; replace emits exactly one Task shape directive, no Use line"
+  ],
+  "tests": [
+    "packages/dsh-tool-mode/tests/task-router.test.ts",
+    "task-router-tier2.test.ts",
+    "task-router-digest.test.ts"
+  ],
+  "evidence": [
+    "red/m4-r23-router.log",
+    "green/m5-r24-r27-focused.log"
+  ],
+  "remaining": [
+    "operator review of config/task-shape-patterns.json + reviewedAt",
+    "tier-2 E50a gate measurement",
+    "cold-start structural digest (R26)"
+  ],
+  "notes": "Implementation exists; no acceptance claim while the pattern file is proposed.",
+  "recordedAt": "2026-11-22"
+}

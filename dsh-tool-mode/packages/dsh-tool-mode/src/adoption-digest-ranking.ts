@@ -14,6 +14,7 @@
  */
 
 import type { ArtifactScope } from './artifact-promotion.ts'
+import { compareVerifiedOutcomes } from './preference-ranking.ts'
 
 /** The scopes a digest candidate can come from (caller scope = the session scope). */
 export type AdoptionScope = ArtifactScope
@@ -48,6 +49,16 @@ export interface AdoptionDigestCandidate {
   readonly callSignature?: string
   /** True when the input schema takes a list, so the digest can ask for one batched call. */
   readonly batch?: boolean
+  /** R11: the artifact declares a one-call perItem mode. */
+  readonly perItem?: boolean
+  /** R8: the author's declared output granularity. */
+  readonly verifiability?: 'per-item' | 'aggregate'
+  /** R24: caller-reported correct verifications for THIS caller's scope. */
+  readonly verifiedCorrect?: number
+  /** R24: caller-reported overrides for THIS caller's scope. */
+  readonly overridden?: number
+  /** R24: most recent verification instant, used to break equal verified rates. */
+  readonly lastVerifiedAt?: string
 }
 
 /** Higher wins. Session is the caller's own scope. */
@@ -76,6 +87,39 @@ function lastUsedMs(candidate: AdoptionDigestCandidate): number {
 
 /** One deterministic comparison, evidence first. */
 function compareCandidates(left: AdoptionDigestCandidate, right: AdoptionDigestCandidate): number {
+  /**
+   * R24 verified preference: a row with recorded verifications outranks every row without
+   * one; among verified rows the higher verified-correct rate wins, and recency breaks an
+   * equal rate. Raw uses only order AFTER the rate (R14 evidence is the secondary key).
+   */
+  const leftSamples = (left.verifiedCorrect ?? 0) + (left.overridden ?? 0)
+  const rightSamples = (right.verifiedCorrect ?? 0) + (right.overridden ?? 0)
+  if ((leftSamples > 0) !== (rightSamples > 0)) return leftSamples > 0 ? -1 : 1
+  if (leftSamples > 0 && rightSamples > 0) {
+    const byRate = compareVerifiedOutcomes(
+      { samples: leftSamples, correct: left.verifiedCorrect ?? 0 },
+      { samples: rightSamples, correct: right.verifiedCorrect ?? 0 },
+    )
+    if (byRate !== 0) return byRate
+    const leftVerifiedAt = left.lastVerifiedAt === undefined ? Number.NEGATIVE_INFINITY : Date.parse(left.lastVerifiedAt)
+    const rightVerifiedAt = right.lastVerifiedAt === undefined ? Number.NEGATIVE_INFINITY : Date.parse(right.lastVerifiedAt)
+    const byRecency = (Number.isFinite(rightVerifiedAt) ? rightVerifiedAt : Number.NEGATIVE_INFINITY)
+      - (Number.isFinite(leftVerifiedAt) ? leftVerifiedAt : Number.NEGATIVE_INFINITY)
+    if (byRecency !== 0) return byRecency
+  }
+
+  /**
+   * R26 zero-usage fallback: with NO use evidence on either side, capability preference
+   * decides (perItem > plain > aggregate) instead of the name/recency ties that would make
+   * the order look arbitrary. Any use still outranks an unused artifact below.
+   */
+  if (left.uses === 0 && right.uses === 0) {
+    const capability = (candidate: AdoptionDigestCandidate): number =>
+      candidate.perItem === true ? 2 : candidate.verifiability === 'aggregate' ? 0 : 1
+    const byCapability = capability(right) - capability(left)
+    if (byCapability !== 0) return byCapability
+  }
+
   // R14: evidence outranks everything. A fresh draft must never displace a used artifact.
   const byUses = right.uses - left.uses
   if (byUses !== 0) return byUses

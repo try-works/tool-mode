@@ -102,4 +102,18 @@ describe('adoption digest ranking', () => {
     ])
     assert.deepEqual(ranked.map(row => row.name), ['ok'])
   })
+
+  it('R26 zero-usage fallback: perItem outranks aggregate, never rank-by-zero', () => {
+    const ranked = rankAdoptionCandidates([
+      candidate({ name: 'agg', uses: 0, failures: 0, verifiability: 'aggregate' }),
+      candidate({ name: 'plain', uses: 0, failures: 0 }),
+      candidate({ name: 'per', uses: 0, failures: 0, perItem: true }),
+    ])
+    assert.deepEqual(ranked.map(row => row.name), ['per', 'plain', 'agg'])
+    const used = rankAdoptionCandidates([
+      candidate({ name: 'agg-used', uses: 2, failures: 0, verifiability: 'aggregate' }),
+      candidate({ name: 'per-unused', uses: 0, failures: 0, perItem: true }),
+    ])
+    assert.deepEqual(used.map(row => row.name), ['agg-used', 'per-unused'], 'evidence still outranks capability preference')
+  })
 })

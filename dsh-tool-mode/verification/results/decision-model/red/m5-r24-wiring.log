@@ -1,0 +1,18 @@
+# M5c red episode — R24 verification recording + preference ranking + digest wiring (task-131)
+
+Command (from `D:/DEV/tool-mode/dsh-tool-mode`):
+```
+npx tsx --test packages/dsh-tool-mode/tests/artifact-verification-record.test.ts packages/dsh-tool-mode/tests/preference-ranking.test.ts packages/dsh-tool-mode/tests/digest-cheapest-route.test.ts
+```
+
+Result: tests 15, pass 8, fail 7. The eight passing cases are the existing pure-core controls
+(`preference-ranking.ts`). The wiring reds:
+- artifact-usage v2 suite: all three fail — no `recordVerification` (`TypeError: store.recordVerification is not a function`), no v1→v2 upgrade fields.
+- digest suite: `SyntaxError: The requested module '../src/library-digest.ts' does not provide an export named 'cheapestVerificationRoute'`.
+- R24 adoption-ranking suite: three failures — the 100-use/0-verified row still ranks first, so verified rate is not the primary key (verified/recency/worse-rate assertions all fail on ordering).
+```
+✖ R24: verified rate first, then R14 evidence — every eligible artifact stays listed
+  actual: [ 'popular', 'checked' ]  expected: [ 'checked', 'popular' ]
+✖ R24: recency breaks equal verified rates and a worse rate cannot win on raw uses
+✖ R24: zero-verification rows keep R14 order
+```

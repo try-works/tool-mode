@@ -51,7 +51,7 @@ test('DEC-06: the manifest publishes both typed tools WITHOUT changing the compa
   const manifest = discoverExtension(PACKAGE_DIR).manifest
   assert.deepEqual(
     manifest.tools.map(tool => tool.name),
-    ['decision_choose_local', 'decision_choose', 'decision_test', 'decision_score', 'decision_test_typed', 'decision_score_typed'],
+    ['decision_choose_local', 'decision_choose', 'decision_test', 'decision_score', 'decision_test_typed', 'decision_score_typed', 'decision_batch'],
   )
   const byName = new Map(manifest.tools.map(tool => [tool.name, tool]))
   const typedTest = byName.get('decision_test_typed')!
@@ -71,7 +71,7 @@ test('DEC-06: the manifest publishes both typed tools WITHOUT changing the compa
   assert.equal(standardChoose.inputSchema, './schema/decision-choose-standard.input.json')
   assert.equal(standardChoose.outputSchema, './schema/decision-choose-standard.output.json')
   assert.equal(byName.get('decision_choose_local')!.contractId, '@try-works/extension-laya/decision_choose_local')
-  assert.equal(manifest.implementations.length, 6)
+  assert.equal(manifest.implementations.length, 7)
   const implementationIds = manifest.implementations.map(implementation => implementation.id)
   assert.ok(implementationIds.includes('laya-onnx-decision-test-typed'))
   assert.ok(implementationIds.includes('laya-onnx-decision-score-typed'))
@@ -143,7 +143,7 @@ test('DEC-06: typed test maps the native P(true) through the disclosed policy, n
   assert.deepEqual(plan, {
     kind: 'test',
     questionType: 'choice',
-    criteria: { true: null, false: null },
+    criteria: { yes: 'the statement is true', no: 'the statement is false' },
     prompt: decisionTestPrompt(input),
     expectedProbabilities: 2,
   })

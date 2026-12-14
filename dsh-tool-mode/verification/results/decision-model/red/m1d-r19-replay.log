@@ -1,0 +1,36 @@
+# R19 replay — RED (coverageBudget wired to reviewed, blind fixtures)
+# date: 2026-11-22
+# command:
+npx tsx --test packages/extension-laya/tests/decision-margin-abstention.test.ts
+
+# new test ids (existing R19/R22 tests stayed green: 14 pass):
+# - BLOCKS the committed task-shape fixtures with a named reason (draft-unreviewed, no blind record)
+# - replays reviewed+blind synthetic rows and reports abstentions, wrong routes, lostCorrect and the coverage verdict
+# - BLOCKS reviewed fixtures that carry no captured vectors instead of inventing them
+# - requires blind:true, a non-empty reviewer and a parseable reviewedAt
+
+# exit code: 1
+# result: tests 18, pass 14, fail 4
+
+# failures (verbatim, condensed):
+✖ BLOCKS the committed task-shape fixtures with a named reason (draft-unreviewed, no blind record)
+  AssertionError [ERR_ASSERTION]: pure.ts must export evaluateR19Replay
+  + 'undefined' - 'function'
+✖ replays reviewed+blind synthetic rows and reports abstentions, wrong routes, lostCorrect and the coverage verdict
+  AssertionError [ERR_ASSERTION]: pure.ts must export evaluateR19Replay
+✖ BLOCKS reviewed fixtures that carry no captured vectors instead of inventing them
+  AssertionError [ERR_ASSERTION]: pure.ts must export evaluateR19Replay
+✖ requires blind:true, a non-empty reviewer and a parseable reviewedAt
+  AssertionError [ERR_ASSERTION]: pure.ts must export evaluateR19Replay
+
+# fixture guard: verification/fixtures/decision-model/task-shape.{dev,heldout}.json are
+# reviewStatus 'draft-unreviewed' with NO reviewedAt, blind or reviewer; this task must not
+# mark them reviewed.
+
+# MUTATION CHECK (after green) — 2026-11-22
+# command: npx tsx --test packages/extension-laya/tests/decision-margin-abstention.test.ts
+# change: evaluateR19Replay ignored the reviewed coverageBudget (+1000) when calling the verdict
+# result: tests 18, pass 17, fail 1 (exit 1)
+# failure (verbatim):
+✖ replays reviewed+blind synthetic rows and reports abstentions, wrong routes, lostCorrect and the coverage verdict
+# restored the reviewed budget; focused suite green again (tests 18, pass 18).

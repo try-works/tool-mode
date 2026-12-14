@@ -1,0 +1,21 @@
+{
+  "requirementId": "R19",
+  "requirement": "R19 margin-gated abstention",
+  "status": "BLOCKED (live acceptance): committed thresholds config is PROPOSED",
+  "implemented": [
+    "reviewed-threshold loader refuses proposed/unreviewed config with named codes",
+    "marginGate/applyMarginGate/coverageBudgetFailure; gate applies only when reviewed",
+    "abstainMargin echoed in the local payload and schemas (audit)",
+    "evaluateR19Replay wired to reviewed+blind fixtures, captured vectors and the coverage budget (BLOCKED on draft/missing vectors)"
+  ],
+  "tests": [
+    "packages/extension-laya/tests/decision-margin-abstention.test.ts"
+  ],
+  "evidence": [
+    "red/m1d-r19-margin.log",
+    "red/m1d-r19-replay.log",
+    "green/m1d-r19-margin.log"
+  ],
+  "notes": "Operator must supply reviewed values + ReviewedAt; the real task-shape replay stays BLOCKED until the fixtures are reviewed and carry captured vectors.",
+  "recordedAt": "2026-11-22"
+}

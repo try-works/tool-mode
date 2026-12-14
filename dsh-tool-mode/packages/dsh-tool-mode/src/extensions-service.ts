@@ -85,6 +85,7 @@ import type {
   ExtensionsDescribeResult,
   ModelToolsRemote,
 } from './extensions-api.ts'
+import { extensionUpdateInfo } from './extension-versions.ts'
 import {
   type ApprovalDecision,
   type ApprovalRecord,
@@ -1986,6 +1987,13 @@ export class ExtensionsService implements ModelToolsRemote {
     const blocked = requirements.some(candidate => blocksRow(installed, candidate))
 
     const version = record?.version ?? view.sourcePackage?.version ?? null
+    /**
+     * UPDATE DETECTION. The source of record (the configured first-party checkout or
+     * a newer installed record) is the only version this page can compare without a
+     * network call. If it is strictly newer than the SELECTED installed version, the
+     * row says so and offers Update; an equal/older copy never looks like an update.
+     */
+    const update = extensionUpdateInfo(record?.version ?? null, view.sourcePackage?.version ?? null)
     const reason = this.#reasonFor({
       ...view,
       state,
@@ -1999,6 +2007,8 @@ export class ExtensionsService implements ModelToolsRemote {
       id: view.id,
       package: view.id,
       version,
+      availableVersion: update.availableVersion,
+      updateAvailable: update.updateAvailable,
       installed,
       active,
       disabled: view.disabled,

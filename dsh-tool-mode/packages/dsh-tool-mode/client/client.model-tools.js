@@ -172,6 +172,21 @@ window.__ModuleLoader__.load({
                     "kind": "string"
                   }
                 },
+                "availableVersion": {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "nullable",
+                    "of": {
+                      "kind": "string"
+                    }
+                  }
+                },
+                "updateAvailable": {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "boolean"
+                  }
+                },
                 "installed": {
                   "kind": "boolean"
                 },

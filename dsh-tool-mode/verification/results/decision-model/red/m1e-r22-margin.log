@@ -1,0 +1,41 @@
+# R22 M1e — RED (per-item marginThreshold/reliability + replay harness)
+# date: 2026-11-22
+# command:
+npx tsx --test packages/extension-laya/tests/decision-margin-abstention.test.ts
+
+# new test ids (existing R19 tests stayed green: 6 pass):
+# - singles carry marginThreshold and reliability under a REVIEWED trust margin
+# - never guesses reliability while the committed config is PROPOSED (null, gate blocked)
+# - the three local schemas declare nullable marginThreshold and reliability and accept both payload shapes
+# - the committed R22 replay is BLOCKED with a named reason, never a pass claim
+# - a synthetic reviewed fixture replays the containment rule; missing vectors block instead of guessing
+
+# exit code: 1
+# result: tests 11, pass 6, fail 5
+
+# failures (verbatim, condensed):
+✖ singles carry marginThreshold and reliability under a REVIEWED trust margin
+  AssertionError [ERR_ASSERTION]: the reviewed threshold is echoed
+  undefined !== 0.1
+✖ never guesses reliability while the committed config is PROPOSED (null, gate blocked)
+  AssertionError [ERR_ASSERTION]: no reviewed trustMargin means no reliability claim
+  + undefined - null
+✖ the three local schemas declare nullable marginThreshold and reliability and accept both payload shapes
+  AssertionError [ERR_ASSERTION]: decision-test.output.json must declare marginThreshold
+✖ the committed R22 replay is BLOCKED with a named reason, never a pass claim
+  AssertionError [ERR_ASSERTION]: pure.ts must export evaluateR22Replay
+✖ a synthetic reviewed fixture replays the containment rule; missing vectors block instead of guessing
+  AssertionError [ERR_ASSERTION]: pure.ts must export evaluateR22Replay
+
+# fixture guard in the replay test: both committed files are reviewStatus 'draft-unreviewed'
+# with NO reviewedAt, and this task must not mark them reviewed.
+
+# MUTATION CHECK (after green) — 2026-11-22
+# command: npx tsx --test packages/extension-laya/tests/decision-margin-abstention.test.ts
+# change: disabled the tentative branch in src/pure.ts reliabilityOf() (always 'confident')
+# result: tests 11, pass 9, fail 2 (exit 1)
+# failures (verbatim):
+✖ singles carry marginThreshold and reliability under a REVIEWED trust margin
+  expected: 'tentative'
+✖ a synthetic reviewed fixture replays the containment rule; missing vectors block instead of guessing
+# restored reliabilityOf; focused suite green again (tests 11, pass 11).

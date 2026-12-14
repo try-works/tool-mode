@@ -1,9 +1,9 @@
 {
   "protocolVersion": "1.1.0",
   "id": "@try-works/extension-laya",
-  "version": "1.0.4",
+  "version": "2.2.0",
   "displayName": "Laya decision family",
-  "description": "The Laya decision family (H5): decision_choose (a choice over the caller's options), decision_test (yes/no) and decision_score (an ordinal level) over the pinned multilingual Laya checkpoint (github.com/NandhaKishorM/laya, commit c73908d96ff73c0062c340a11bf7c54ec7d8bc4d, tag v0.4.6, Apache-2.0), running through the vendored laya-ts runtime. Every returned confidence is EXPLICITLY UNCALIBRATED (DEC-08): the upstream model card ships uncalibrated logits and a clamping warning, and this extension never presents them as calibrated probabilities.",
+  "description": "The Laya decision family (H5): decision_choose (a choice over the caller's options), decision_test (yes/no) and decision_score (an ordinal level) over the pinned multilingual Laya checkpoint (github.com/NandhaKishorM/laya, commit c73908d96ff73c0062c340a11bf7c54ec7d8bc4d, tag v0.4.6, Apache-2.0), running through the vendored laya-ts runtime. The local v2 contracts return raw model probabilities, a top-two margin and a scope with NO numeric confidence field (DEC-04); the standard and typed surfaces disclose their confidence as EXPLICITLY UNCALIBRATED (DEC-08) because the upstream model card ships uncalibrated logits with a clamping warning.",
   "license": "Apache-2.0",
   "activation": {
     "policy": "operator",
@@ -47,8 +47,8 @@
       "id": "decision-choose-local",
       "name": "decision_choose_local",
       "contractId": "@try-works/extension-laya/decision_choose_local",
-      "contractVersion": "1.0.0",
-      "description": "Choose one of the caller's options for a stated prompt, over the pinned Laya checkpoint, using the extension-local result shape (label + per-option probabilities). Bounded by 512 state tokens and a 192-token head budget; up to 16 options. Requests that drop state tokens or collapse distinct options are rejected (INPUT_TRUNCATED / INDISTINGUISHABLE_OPTIONS, DEC-05). Returns the chosen option, the per-option scores, and a confidence that is EXPLICITLY UNCALIBRATED (DEC-08) — the upstream model ships uncalibrated logits.",
+      "contractVersion": "2.1.0",
+      "description": "Choose one of the caller's options for a stated prompt, over the pinned Laya checkpoint, using the extension-local result shape (label + per-option probabilities). Bounded by 512 state tokens and a 192-token head budget; up to 32 options. Requests that drop state tokens or collapse distinct options are rejected (INPUT_TRUNCATED / INDISTINGUISHABLE_OPTIONS, DEC-05). Returns the chosen option, the raw per-option model probabilities, the top-two margin, probabilityKind \"model_probability\" and scope; there is NO numeric confidence field (DEC-04/DEC-08). Bounded judgment only (System One, not a reasoner): generation, arithmetic, dates, multi-hop reasoning and greeting/thanks judgments are out-of-scope, where the answer is withheld (null answer, abstained:true).",
       "inputSchema": "./schema/decision-choose.input.json",
       "outputSchema": "./schema/decision-choose.output.json"
     },
@@ -65,8 +65,8 @@
       "id": "decision-test",
       "name": "decision_test",
       "contractId": "@try-works/extension-laya/decision_test",
-      "contractVersion": "1.0.0",
-      "description": "Answer a stated yes/no question over the pinned Laya checkpoint. Bounded by 512 state tokens and a 192-token head budget; truncated state or collapsed options are rejected (INPUT_TRUNCATED / INDISTINGUISHABLE_OPTIONS, DEC-05). The confidence is EXPLICITLY UNCALIBRATED (DEC-08).",
+      "contractVersion": "2.1.0",
+      "description": "Answer a stated yes/no question over the pinned Laya checkpoint. Bounded by 512 state tokens and a 192-token head budget; truncated state or collapsed options are rejected (INPUT_TRUNCATED / INDISTINGUISHABLE_OPTIONS, DEC-05). Returns the decision, raw model probabilities, top-two margin, probabilityKind \"model_probability\" and scope; there is NO numeric confidence field (DEC-04/DEC-08). Bounded judgment only (System One, not a reasoner): generation, arithmetic, dates, multi-hop reasoning and greeting/thanks judgments are out-of-scope, where the answer is withheld (null answer, abstained:true).",
       "inputSchema": "./schema/decision-test.input.json",
       "outputSchema": "./schema/decision-test.output.json"
     },
@@ -74,8 +74,8 @@
       "id": "decision-score",
       "name": "decision_score",
       "contractId": "@try-works/extension-laya/decision_score",
-      "contractVersion": "1.0.0",
-      "description": "Score a stated prompt onto one of the caller's ordinal levels over the pinned Laya checkpoint. Bounded by 512 state tokens and a 192-token head budget, with up to 16 levels/options; truncated state or collapsed levels are rejected (INPUT_TRUNCATED / INDISTINGUISHABLE_OPTIONS, DEC-05). The confidence is EXPLICITLY UNCALIBRATED (DEC-08).",
+      "contractVersion": "2.1.0",
+      "description": "Score a stated prompt onto one of the caller's ordinal levels over the pinned Laya checkpoint. Bounded by 512 state tokens and a 192-token head budget, with up to 10 levels/options; truncated state or collapsed levels are rejected (INPUT_TRUNCATED / INDISTINGUISHABLE_OPTIONS, DEC-05). Returns the scored level, raw model probabilities, top-two margin, probabilityKind \"model_probability\" and scope; there is NO numeric confidence field (DEC-04/DEC-08). Bounded judgment only (System One, not a reasoner): generation, arithmetic, dates, multi-hop reasoning and greeting/thanks judgments are out-of-scope, where the answer is withheld (null answer, abstained:true).",
       "inputSchema": "./schema/decision-score.input.json",
       "outputSchema": "./schema/decision-score.output.json"
     },
@@ -96,13 +96,22 @@
       "description": "Score a state/question onto 2–32 ordered levels over the SAME pinned Laya checkpoint and head as decision_score, preserving the native ORDINAL distribution and its FRACTIONAL expected index (Σ i·p_i, never converted to a hard label), with UNCALIBRATED model_probability values (DEC-06, DEC-08). Level ids and descriptions must be unique; truncated state or collapsed levels are rejected (INPUT_TRUNCATED / INDISTINGUISHABLE_OPTIONS, DEC-05).",
       "inputSchema": "./schema/decision-score-typed.input.json",
       "outputSchema": "./schema/decision-score-typed.output.json"
+    },
+    {
+      "id": "decision-batch",
+      "name": "decision_batch",
+      "contractId": "@try-works/extension-laya/decision_batch",
+      "contractVersion": "1.1.0",
+      "description": "R21 decision_batch: carry up to 100 bounded judgments (test/choose/score) in ONE call and return one ordered row per item with margin, scope, reliability and probabilityKind. Abstention uses ONLY the reviewed config; a caller-supplied threshold is refused. Atomic: any failing item fails the whole call and no partial rows are returned.",
+      "inputSchema": "./schema/decision-batch.input.json",
+      "outputSchema": "./schema/decision-batch.output.json"
     }
   ],
   "implementations": [
     {
       "id": "laya-onnx-decision-choose",
       "contractId": "@try-works/extension-laya/decision_choose_local",
-      "contractVersion": "1.0.0",
+      "contractVersion": "2.1.0",
       "modelId": "laya",
       "recipeVersion": "1.0.0"
     },
@@ -116,14 +125,14 @@
     {
       "id": "laya-onnx-decision-test",
       "contractId": "@try-works/extension-laya/decision_test",
-      "contractVersion": "1.0.0",
+      "contractVersion": "2.1.0",
       "modelId": "laya",
       "recipeVersion": "1.0.0"
     },
     {
       "id": "laya-onnx-decision-score",
       "contractId": "@try-works/extension-laya/decision_score",
-      "contractVersion": "1.0.0",
+      "contractVersion": "2.1.0",
       "modelId": "laya",
       "recipeVersion": "1.0.0"
     },
@@ -138,6 +147,13 @@
       "id": "laya-onnx-decision-score-typed",
       "contractId": "@try-works/extension-laya/decision_score_typed",
       "contractVersion": "1.0.0",
+      "modelId": "laya",
+      "recipeVersion": "1.0.0"
+    },
+    {
+      "id": "laya-onnx-decision-batch",
+      "contractId": "@try-works/extension-laya/decision_batch",
+      "contractVersion": "1.1.0",
       "modelId": "laya",
       "recipeVersion": "1.0.0"
     }
