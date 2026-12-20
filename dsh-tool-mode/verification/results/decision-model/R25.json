@@ -25,5 +25,10 @@
     "operator blind expected files (reviewedAt/reviewer/blind:true)",
     "acceptance run through the comparison CLI"
   ],
-  "recordedAt": "2026-11-22"
+  "recordedAt": "2026-11-22",
+  "operatorReview": {
+    "reviewer": "erik",
+    "reviewedAt": "2026-12-20T22:58:02.683Z",
+    "decision": "baseline-only"
+  }
 }
