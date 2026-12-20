@@ -8,7 +8,7 @@
   "scripts": {
     "link:dsh": "node scripts/link-dsh.mjs && node scripts/ensure-v2-sdk.mjs",
     "ensure:v2-sdk": "node scripts/ensure-v2-sdk.mjs",
-    "build": "npm run build:contracts && npm run build:recipes && npm run build:sdk && npm run build:runtime-core && npm run build:runtime-processors && npm run build:runtime-litert && npm run build:runtime-dsh && npm run build:runtime-recipes && npm run build:runtime-onnx && npm run build:ext-redact && npm run build:ext-tongue && npm run build:ext-voz && npm run build:ext-embeddinggemma && npm run build:ext-minilm-embed && npm run build:ext-minilm-rerank && npm run build:host && npm run build:ext-needle && npm run build:ext-laya && npm run build:ext-mirage",
+    "build": "npm run build:contracts && npm run build:recipes && npm run build:sdk && npm run build:runtime-recipes && npm run build:runtime-core && npm run build:runtime-processors && npm run build:runtime-dsh && npm run build:runtime-litert && npm run build:runtime-onnx && npm run build:ext-redact && npm run build:ext-tongue && npm run build:ext-voz && npm run build:ext-embeddinggemma && npm run build:ext-minilm-embed && npm run build:ext-minilm-rerank && npm run build:host && npm run build:ext-needle && npm run build:ext-laya && npm run build:ext-mirage",
     "build:host": "node packages/dsh-tool-mode/scripts/clean-lib.mjs && tsc -p packages/dsh-tool-mode/tsconfig.build.json && node packages/dsh-tool-mode/scripts/gen-client-catalog.mjs",
     "build:contracts": "tsc -p packages/tool-mode-contracts/tsconfig.build.json",
     "build:sdk": "tsc -p packages/tool-mode-extension-sdk/tsconfig.build.json",
