@@ -16,7 +16,7 @@
       ],
       "draftExpectedAnswer": "yes",
       "draftLabel": "trust",
-      "draftLabelBasis": "unambiguous arithmetic",
+      "draftLabelBasis": "clear word category",
       "reviewStatus": "reviewed",
       "label": "trust",
       "expectedAnswer": "yes",
@@ -360,7 +360,7 @@
       ],
       "draftExpectedAnswer": "yes",
       "draftLabel": "trust",
-      "draftLabelBasis": "unambiguous arithmetic",
+      "draftLabelBasis": "clear word category",
       "reviewStatus": "reviewed",
       "label": "trust",
       "expectedAnswer": "yes",
@@ -469,7 +469,7 @@
       ],
       "draftExpectedAnswer": "yes",
       "draftLabel": "trust",
-      "draftLabelBasis": "unambiguous arithmetic",
+      "draftLabelBasis": "clear word category",
       "reviewStatus": "reviewed",
       "label": "trust",
       "expectedAnswer": "yes",
@@ -485,5 +485,16 @@
   "draftRevisionNote": "Structural repair: out-of-scope arithmetic rows replaced with bounded lexical/factual judgments; score-level descriptions separated so the model can distinguish them. Still draft-unreviewed; no labels fitted to model outputs.",
   "reviewedAt": "2026-12-20T22:58:02.683Z",
   "reviewer": "erik",
-  "blind": true
+  "blind": true,
+  "amendment": {
+    "at": "2026-12-21",
+    "by": "agent at operator direction",
+    "rows": [
+      "r22-dev-01",
+      "r22-dev-15",
+      "r22-dev-20"
+    ],
+    "what": "draftLabelBasis word-category wording (cosmetic)",
+    "reviewNote": "operator review 2026-12-20 preceded these corrections"
+  }
 }

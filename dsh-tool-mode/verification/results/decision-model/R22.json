@@ -281,7 +281,22 @@
       "stale draftLabelBasis \"unambiguous arithmetic\" on 5-6 rows"
     ],
     "effectOnReplay": "none at trustMargin 0.54: both affected rows are tentative; confidence metrics unchanged",
-    "status": "reported to the operator; fixtures unchanged pending a fresh review"
+    "status": "corrected 2026-12-21 at operator direction (see correctionsApplied)"
   },
-  "correctionsProposal": "verification/results/decision-model/r22-corrections-proposal-2026-12-21.json (proposed; fixtures unchanged; simulated outcome at 0.54 unchanged)"
+  "correctionsProposal": "verification/results/decision-model/r22-corrections-proposal-2026-12-21.json (proposed; fixtures unchanged; simulated outcome at 0.54 unchanged)",
+  "correctionsApplied": {
+    "at": "2026-12-21",
+    "rows": [
+      "r22-heldout-04",
+      "r22-heldout-20",
+      "r22-heldout-01",
+      "r22-heldout-15",
+      "r22-dev-01",
+      "r22-dev-15",
+      "r22-dev-20"
+    ],
+    "what": "heldout-04 options+probabilities recaptured (banana/hammer/stone), heldout-20 expected yes, stale bases fixed",
+    "outcome": "replay at 0.54 unchanged: tentativeContainsMustRecheck false, toleranceExceeded true, confidentCorrect 4/4",
+    "by": "agent at operator direction (chat)"
+  }
 }
