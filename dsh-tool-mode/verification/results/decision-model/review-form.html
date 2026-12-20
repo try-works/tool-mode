@@ -32,8 +32,7 @@ pre{background:#f5f5f5;padding:14px;border-radius:6px;white-space:pre-wrap;overf
 function generate(){
   const value = id => document.getElementById(id).value.trim()
   const checked = id => document.getElementById(id).checked
-  const expected = value('expected').split('
-').map(line => line.trim()).filter(Boolean).map(line => { try { return JSON.parse(line) } catch { return { invalid: line } } })
+  const expected = value('expected').split(String.fromCharCode(10)).map(line => line.trim()).filter(Boolean).map(line => { try { return JSON.parse(line) } catch { return { invalid: line } } })
   const review = {
     reviewer: value('reviewer') || null,
     reviewedAt: new Date().toISOString(),
