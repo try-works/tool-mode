@@ -27,7 +27,7 @@
   },
   "dependencies": {},
   "optionalDependencies": {
-    "@desert-ant-labs/voz": "^3.6.0",
+    "@desert-ant-labs/voz": "^6.1.0",
     "onnxruntime-node": "^1.20.0"
   },
   "devDependencies": {

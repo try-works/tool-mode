@@ -97,7 +97,7 @@
   "devDependencies": {
     "@deepseek-ai/schemastery": "^3.19.0",
     "@desert-ant-labs/tongue": "^3.6.0",
-    "@desert-ant-labs/voz": "^3.6.0",
+    "@desert-ant-labs/voz": "^6.1.0",
     "@effect/language-service": "^0.87.5",
     "@huggingface/transformers": "^4.3.2",
     "@litertjs/core": "2.5.3",
