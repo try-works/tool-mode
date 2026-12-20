@@ -24,6 +24,7 @@ import {
 const MODEL_ID = 'laya-mlx'
 const IMPL_TEST = 'laya-mlx-decision-test'
 const IMPL_CHOOSE = 'laya-mlx-decision-choose'
+const IMPL_SCORE = 'laya-mlx-decision-score'
 const PYTHON = process.env['LAYA_MLX_PYTHON'] ?? '/Users/erik/DEV/python312/bin/python3'
 const MLX_DIR = process.env['LAYA_MLX_DIR'] ?? '/Users/erik/DEV/laya-mlx'
 const HELPER = join(dirname(fileURLToPath(import.meta.url)), '..', 'answer.py')
@@ -38,10 +39,11 @@ function throwIfAborted(signal: AbortSignal): void {
 }
 
 interface HelperRequest {
-  readonly task: 'test' | 'choose'
+  readonly task: 'test' | 'choose' | 'score'
   readonly state: string
   readonly question: string
   readonly options?: readonly string[]
+  readonly levels?: readonly string[]
 }
 
 function runMlx(request: HelperRequest, signal: AbortSignal): Promise<HelperAnswer> {
@@ -98,8 +100,8 @@ function createLayaMlxProvider(): ModelProviderV1 {
     async invoke({ implementationId, input, context: invocation }): Promise<JsonObject> {
       throwIfAborted(invocation.signal)
       if (disposed) throw new Error('laya-mlx provider disposed')
-      if (implementationId !== IMPL_TEST && implementationId !== IMPL_CHOOSE) {
-        throw new Error('this extension implements ' + IMPL_TEST + ' and ' + IMPL_CHOOSE + ', not ' + JSON.stringify(implementationId))
+      if (implementationId !== IMPL_TEST && implementationId !== IMPL_CHOOSE && implementationId !== IMPL_SCORE) {
+        throw new Error('this extension implements ' + IMPL_TEST + ', ' + IMPL_CHOOSE + ' and ' + IMPL_SCORE + ', not ' + JSON.stringify(implementationId))
       }
       if (implementationId === IMPL_TEST) {
         const text = input['text']
@@ -116,6 +118,25 @@ function createLayaMlxProvider(): ModelProviderV1 {
           confidence: confidenceFromMargin(margin),
           evidence: 'Laya (MLX 8-bit) yes ' + yes.toFixed(4) + ' / no ' + no.toFixed(4) + '; margin ' + margin.toFixed(4),
         }
+      }
+      if (implementationId === IMPL_SCORE) {
+        const criterion = input['criterion']
+        const options = input['options']
+        if (typeof criterion !== 'string' || criterion.length === 0) throw new Error('argument "criterion" must be a non-empty string')
+        if (!Array.isArray(options) || options.length < 1 || options.some(o => typeof o !== 'string' || o.length === 0)) {
+          throw new Error('argument "options" must be one or more non-empty strings')
+        }
+        const levels = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10']
+        const scores: JsonObject[] = []
+        for (let index = 0; index < options.length; index += 1) {
+          const option = options[index] as string
+          const answer = await runMlx({ task: 'score', state: option, question: criterion, levels }, invocation.signal)
+          const probabilities = answer.probabilities ?? {}
+          let expected = 0
+          for (let i = 0; i < levels.length; i += 1) expected += i * Number(probabilities[String(i)] ?? 0)
+          scores.push({ index, score: Math.round(Math.min(10, Math.max(0, expected)) * 100) / 100 })
+        }
+        return { scores }
       }
       const decision = input['decision']
       const options = input['options']

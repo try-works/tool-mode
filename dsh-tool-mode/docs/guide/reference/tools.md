@@ -28,6 +28,7 @@ your deployment.
 | `decision_judgments_jev` | Batch independent yes/no judgments through the remote Jev API. | Remote Jev (Opt-in remote route) | Only when jev.enabled is true and a Jev API key is configured |
 | `decision_route` | Route a judgment probability into accept, reject or the escalate band. | Host (Host tool) | Built into the host |
 | `decision_score` | Score a stated prompt onto one of the caller's ordinal levels over the pinned Laya checkpoint. Bounded by 512 state tokens and a 192-token head budge… | Laya decision family (Extension) | Requires @try-works/extension-laya to be installed and enabled |
+| `decision_score` | Score supplied options against one criterion on a 0-10 scale with the Laya typed-decisions checkpoint via MLX (Apple silicon). | Laya decision (MLX, Apple silicon) (Extension) | Requires @try-works/extension-laya-mlx to be installed and enabled |
 | `decision_score_typed` | Score a state/question onto 2–32 ordered levels over the SAME pinned Laya checkpoint and head as decision_score, preserving the native ORDINAL distri… | Laya decision family (Extension) | Requires @try-works/extension-laya to be installed and enabled |
 | `decision_test` | Answer a stated yes/no question over the pinned Laya checkpoint. Bounded by 512 state tokens and a 192-token head budget; truncated state or collapse… | Laya decision family (Extension) | Requires @try-works/extension-laya to be installed and enabled |
 | `decision_test` | Test a binary predicate against supplied text with the Laya typed-decisions checkpoint via MLX (Apple silicon). | Laya decision (MLX, Apple silicon) (Extension) | Requires @try-works/extension-laya-mlx to be installed and enabled |
@@ -89,7 +90,7 @@ extension packages. Their descriptions and schemas are available through
 | [EmbeddingGemma 2 multimodal embeddings](../guides/install-extensions.md) | `@try-works/extension-embeddinggemma` | 0.1.2 | 7 | operator |
 | [Emo emoji suggestions (declarative)](../guides/install-extensions.md) | `@try-works/extension-emo-recipe` | 0.1.2 | 1 | operator |
 | [Laya decision family](../guides/install-extensions.md) | `@try-works/extension-laya` | 2.2.0 | 7 | operator |
-| [Laya decision (MLX, Apple silicon)](../guides/install-extensions.md) | `@try-works/extension-laya-mlx` | 0.1.0 | 2 | operator |
+| [Laya decision (MLX, Apple silicon)](../guides/install-extensions.md) | `@try-works/extension-laya-mlx` | 0.1.0 | 3 | operator |
 | [MiniLM text_embed](../guides/install-extensions.md) | `@try-works/extension-minilm-embed` | 1.0.0 | 0 | operator |
 | [MiniLM text_rerank](../guides/install-extensions.md) | `@try-works/extension-minilm-rerank` | 1.0.0 | 0 | operator |
 | [Cactus Mirage vision (describe, detect, OCR, forms)](../guides/install-extensions.md) | `@try-works/extension-mirage` | 0.1.2 | 4 | operator |

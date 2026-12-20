@@ -59,7 +59,7 @@ when the package is installed, its assets are ready, and it is enabled.
 | EmbeddingGemma 2 multimodal embeddings | `@try-works/extension-embeddinggemma` | `multimodal_embed`, `semantic_similarity`, `semantic_rank`, `semantic_classify`, `semantic_deduplicate`, `dedupe_and_rank`, `media_find_moments` |
 | Emo emoji suggestions (declarative) | `@try-works/extension-emo-recipe` | `suggest_emojis` |
 | Laya decision family | `@try-works/extension-laya` | `decision_choose_local`, `decision_choose`, `decision_test`, `decision_score`, `decision_test_typed`, `decision_score_typed`, `decision_batch` |
-| Laya decision (MLX, Apple silicon) | `@try-works/extension-laya-mlx` | `decision_test`, `decision_choose` |
+| Laya decision (MLX, Apple silicon) | `@try-works/extension-laya-mlx` | `decision_test`, `decision_choose`, `decision_score` |
 | MiniLM text_embed | `@try-works/extension-minilm-embed` | — |
 | MiniLM text_rerank | `@try-works/extension-minilm-rerank` | — |
 | Cactus Mirage vision (describe, detect, OCR, forms) | `@try-works/extension-mirage` | `mirage_describe`, `mirage_detect`, `mirage_ocr`, `mirage_extract` |

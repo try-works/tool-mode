@@ -58,6 +58,15 @@
       "description": "Choose one option from a bounded set for a stated decision with the Laya typed-decisions checkpoint via MLX (Apple silicon).",
       "inputSchema": "./schema/decision-choose.input.json",
       "outputSchema": "./schema/decision-choose.output.json"
+    },
+    {
+      "id": "laya-mlx-decision-score",
+      "name": "decision_score",
+      "contractId": "decision.score",
+      "contractVersion": "1.0.0",
+      "description": "Score supplied options against one criterion on a 0-10 scale with the Laya typed-decisions checkpoint via MLX (Apple silicon).",
+      "inputSchema": "./schema/decision-score.input.json",
+      "outputSchema": "./schema/decision-score.output.json"
     }
   ],
   "implementations": [
@@ -71,6 +80,13 @@
     {
       "id": "laya-mlx-decision-choose",
       "contractId": "decision.choose",
+      "contractVersion": "1.0.0",
+      "modelId": "laya-mlx",
+      "recipeVersion": "1.0.0"
+    },
+    {
+      "id": "laya-mlx-decision-score",
+      "contractId": "decision.score",
       "contractVersion": "1.0.0",
       "modelId": "laya-mlx",
       "recipeVersion": "1.0.0"

@@ -16,3 +16,5 @@ Laya typed-decisions checkpoint (`cavi-ai/laya-MLX-8bit`).
   statement positive?') -> verdict false, confidence likely, evidence yes 0.152 / no 0.848.
 
 - decision_choose smoke (darwin-arm64): decision 'Which is a fruit: banana, hammer or stone?', options [banana,hammer,stone] -> chosen 0 (banana), confidence tentative, margin 0.0919.
+
+- decision_score smoke: criterion 'How positive is this statement?' options [I love this product, The update is fine] -> scores 5.32 / 4.91 (expected value over 0..10 levels).
