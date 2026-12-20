@@ -749,7 +749,10 @@ function buildRun() {
     git: gitIdentity(),
     platform: PLATFORM,
     command: 'npm run verify',
-    specification: SPEC_FILES.map(([id, file]) => ({ id, file, path: join(SPEC_DIR, file) })),
+    // POSIX separators in the committed metadata, so `--check` is portable across
+    // the Windows and macOS checkouts (join() emitted `docs\\tool-mode\\...` on Windows
+    // and the string comparison in requirementsMetadata failed on the other platform).
+    specification: SPEC_FILES.map(([id, file]) => ({ id, file, path: join(SPEC_DIR, file).replace(/\\/g, '/') })),
     artifacts: artifactHashes(),
     packages: packageIdentities(),
     counts,

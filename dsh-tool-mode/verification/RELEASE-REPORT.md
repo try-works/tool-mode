@@ -1,6 +1,6 @@
 # Tool Mode release report
 
-Generated 2026-11-23T23:41:05.753Z from commit `9a339490273974b9d3f2bcca2a87c94d1ccf5c2e` (working tree DIRTY, so this describes a state that exists in no commit).
+Generated 2026-12-20T12:52:39.203Z from commit `d4e6373ca2309d91d514b9dd0f4cc7e7abbf4192` (working tree DIRTY, so this describes a state that exists in no commit).
 
 ## How to reproduce
 

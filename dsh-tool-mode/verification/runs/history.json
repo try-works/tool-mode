@@ -1,29 +1,5 @@
 [
   {
-    "generatedAt": "2026-11-18T11:54:35.571Z",
-    "commit": "0ccc7923a922e8fc0c069b27490e3ed608078175",
-    "dirty": true,
-    "counts": {
-      "PASS": 309,
-      "FAIL": 0,
-      "BLOCKED": 8,
-      "NOT_RUN": 0,
-      "NOT_APPLICABLE": 0
-    }
-  },
-  {
-    "generatedAt": "2026-11-18T12:22:34.271Z",
-    "commit": "c0d8004abb219a726ca383588ae83c4f0b94e75c",
-    "dirty": true,
-    "counts": {
-      "PASS": 309,
-      "FAIL": 0,
-      "BLOCKED": 8,
-      "NOT_RUN": 0,
-      "NOT_APPLICABLE": 0
-    }
-  },
-  {
     "generatedAt": "2026-11-19T21:33:15.517Z",
     "commit": "f8888a31e3b9a1b63b7749afc586b3e55d969b24",
     "dirty": false,
@@ -590,6 +566,30 @@
   {
     "generatedAt": "2026-11-23T23:41:05.753Z",
     "commit": "9a339490273974b9d3f2bcca2a87c94d1ccf5c2e",
+    "dirty": true,
+    "counts": {
+      "PASS": 309,
+      "FAIL": 0,
+      "BLOCKED": 8,
+      "NOT_RUN": 0,
+      "NOT_APPLICABLE": 0
+    }
+  },
+  {
+    "generatedAt": "2026-12-20T12:52:21.208Z",
+    "commit": "d4e6373ca2309d91d514b9dd0f4cc7e7abbf4192",
+    "dirty": true,
+    "counts": {
+      "PASS": 309,
+      "FAIL": 0,
+      "BLOCKED": 8,
+      "NOT_RUN": 0,
+      "NOT_APPLICABLE": 0
+    }
+  },
+  {
+    "generatedAt": "2026-12-20T12:52:39.203Z",
+    "commit": "d4e6373ca2309d91d514b9dd0f4cc7e7abbf4192",
     "dirty": true,
     "counts": {
       "PASS": 309,

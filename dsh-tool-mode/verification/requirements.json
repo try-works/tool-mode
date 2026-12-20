@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-11-23T23:41:05.753Z",
+  "generatedAt": "2026-12-20T12:52:39.203Z",
   "specification": [
     {
       "id": "TM-DSH-001",
       "file": "Tool_Mode_DSH_Implementation_Spec_v1.2.md",
-      "path": "docs\\tool-mode\\specs\\Tool_Mode_DSH_Implementation_Spec_v1.2.md"
+      "path": "docs/tool-mode/specs/Tool_Mode_DSH_Implementation_Spec_v1.2.md"
     },
     {
       "id": "TMX-1.1",
       "file": "Tool_Mode_Extension_Protocol_v1.1.md",
-      "path": "docs\\tool-mode\\specs\\Tool_Mode_Extension_Protocol_v1.1.md"
+      "path": "docs/tool-mode/specs/Tool_Mode_Extension_Protocol_v1.1.md"
     },
     {
       "id": "CHECKLIST-1.2",
       "file": "Tool_Mode_Verification_Checklist_v1.2.md",
-      "path": "docs\\tool-mode\\specs\\Tool_Mode_Verification_Checklist_v1.2.md"
+      "path": "docs/tool-mode/specs/Tool_Mode_Verification_Checklist_v1.2.md"
     }
   ],
   "requirementCount": 317,

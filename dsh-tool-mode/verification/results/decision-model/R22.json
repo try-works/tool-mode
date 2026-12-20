@@ -1,7 +1,7 @@
 {
   "requirementId": "R22",
   "requirement": "R22 per-item margin/reliability",
-  "status": "BLOCKED (acceptance): fixtures draft-unreviewed and the bundled base checkpoint is near chance on the draft replay"
+  "status": "BLOCKED (acceptance): fixtures draft-unreviewed and the bundled base checkpoint is near chance on the draft replay",
   "implemented": [
     "marginThreshold/reliability/abstainMargin in payloads+schemas; reliability only from reviewed trustMargin",
     "null answer forces abstained and clears reliability",

@@ -163,6 +163,12 @@ describe('the committed artifacts satisfy the generator contract', () => {
     assert.deepEqual(offenders.map(entry => entry.id), [], 'evidence must be text or null')
   })
 
+  it('specification paths are POSIX so --check is portable across platforms', () => {
+    const inventory = JSON.parse(readFileSync(REQUIREMENTS, 'utf8'))
+    const offenders = (inventory.specification ?? []).filter((entry: { path?: string }) => String(entry.path ?? '').includes('\\'))
+    assert.deepEqual(offenders.map((entry: { id: string }) => entry.id), [], 'specification paths must use forward slashes')
+  })
+
   it('evidence.json carries string-or-null evidence too', () => {
     if (!existsSync(EVIDENCE)) return
     const evidence = JSON.parse(readFileSync(EVIDENCE, 'utf8'))
