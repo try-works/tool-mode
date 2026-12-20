@@ -21,5 +21,31 @@
   "operatorReview": {
     "reviewer": "erik",
     "reviewedAt": "2026-12-20T22:58:02.683Z"
+  },
+  "exploratoryTaskShapeCapture": {
+    "at": "2026-12-21",
+    "capture": "verification/results/decision-model/task-shape-mlx-capture-2026-12-21.json",
+    "question": "choice over the 8 R23 families, instructions \"Which task-shape family does this request belong to?\", state = the prompt (constructed for exploration; NOT pre-registered and NOT the reviewed tier-2 judge contract)",
+    "model": "cavi-ai/laya-MLX-8bit typed-decisions on darwin-arm64 (MLX 8-bit conversion)",
+    "capturedCorrect": {
+      "dev": "6/6",
+      "heldout": "4/6"
+    },
+    "replay": {
+      "abstainMargin": 0.9,
+      "coverageBudget": 7,
+      "outcome": {
+        "status": "REPLAYED",
+        "abstentions": 6,
+        "lostCorrect": 4,
+        "wrongRoutes": 0,
+        "coverage": {
+          "ok": true,
+          "lostCorrect": 4,
+          "budget": 7
+        }
+      }
+    },
+    "note": "exploratory only: the tier-2 judge question is not part of the shipped contract and this question was not pre-registered. The result: at abstainMargin 0.9 all 6 heldout rows abstain (4 correct rows lost; budget 7 allows it; 0 wrong routes)."
   }
 }
