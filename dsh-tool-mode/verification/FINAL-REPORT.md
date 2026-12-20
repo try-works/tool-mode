@@ -38,6 +38,7 @@ Read from every `packages/*/package.json` at generation time (name and version, 
 | `@try-works/extension-embeddinggemma` | 0.1.2 |
 | `@try-works/extension-emo-recipe` | 0.1.2 |
 | `@try-works/extension-laya` | 2.2.0 |
+| `@try-works/extension-laya-mlx` | 0.1.0 |
 | `@try-works/extension-minilm-embed` | 1.0.0 |
 | `@try-works/extension-minilm-rerank` | 1.0.0 |
 | `@try-works/extension-mirage` | 0.1.2 |

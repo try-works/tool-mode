@@ -1,0 +1,65 @@
+{
+  "protocolVersion": "1.1.0",
+  "id": "@try-works/extension-laya-mlx",
+  "version": "0.1.0",
+  "displayName": "Laya decision (MLX, Apple silicon)",
+  "description": "Laya typed-decisions on Apple silicon via the MLX 8-bit conversion: a separate, experimental MLX extension exposing the standard decision.test contract (yes/no judgment over supplied text).",
+  "license": "Apache-2.0",
+  "activation": {
+    "policy": "operator",
+    "deactivatable": true
+  },
+  "runtimeApi": 1,
+  "compatibility": {
+    "hostApi": "^1.1.0",
+    "requiredFeatures": []
+  },
+  "execution": {
+    "kind": "module",
+    "entry": "./lib/index.js",
+    "isolation": "host-inline"
+  },
+  "permissions": {
+    "networkOrigins": [],
+    "inputFiles": false,
+    "storage": "extension-private",
+    "secrets": [],
+    "nativeCode": true
+  },
+  "models": [
+    {
+      "id": "laya-mlx",
+      "assetSet": "laya-mlx-mlx",
+      "assetLock": "./models.lock.json",
+      "platforms": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "accelerator": "gpu"
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "id": "laya-mlx-decision-test",
+      "name": "decision_test",
+      "contractId": "decision.test",
+      "contractVersion": "1.0.0",
+      "description": "Test a binary predicate against supplied text with the Laya typed-decisions checkpoint via MLX (Apple silicon).",
+      "inputSchema": "./schema/decision-test.input.json",
+      "outputSchema": "./schema/decision-test.output.json"
+    }
+  ],
+  "implementations": [
+    {
+      "id": "laya-mlx-decision-test",
+      "contractId": "decision.test",
+      "contractVersion": "1.0.0",
+      "modelId": "laya-mlx",
+      "recipeVersion": "1.0.0"
+    }
+  ],
+  "skills": [],
+  "network": []
+}

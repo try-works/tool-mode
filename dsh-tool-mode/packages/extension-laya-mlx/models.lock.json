@@ -1,0 +1,24 @@
+{
+  "lockVersion": 1,
+  "assetSets": {
+    "laya-mlx-mlx": {
+      "model": {
+        "provider": "cavi-ai",
+        "identity": "cavi-ai/laya-MLX-8bit",
+        "revision": "typed-decisions"
+      },
+      "engine": {
+        "kind": "mlx",
+        "version": "0.33.0"
+      },
+      "platforms": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "accelerator": "gpu"
+        }
+      ],
+      "note": "External Python MLX backend (cavi-ai/laya-MLX-8bit typed-decisions, 8-bit) — not prepared as a host asset; the operator points LAYA_MLX_DIR/LAYA_MLX_PYTHON at the Python environment."
+    }
+  }
+}

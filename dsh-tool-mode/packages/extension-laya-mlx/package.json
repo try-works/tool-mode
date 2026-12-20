@@ -1,0 +1,36 @@
+{
+  "name": "@try-works/extension-laya-mlx",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Apple-silicon (MLX) Laya typed-decisions extension: a separate MLX extension for macOS exposing the standard decision.test contract",
+  "license": "Apache-2.0",
+  "exports": {
+    "./tool-mode": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./tool-mode.extension.json": "./tool-mode.extension.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "tool-mode.extension.json",
+    "lib",
+    "models.lock.json",
+    "schema",
+    "README.md",
+    "answer.py"
+  ],
+  "toolMode": {
+    "manifest": "./tool-mode.extension.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@try-works/tool-mode-extension-sdk": "^0.1.0"
+  },
+  "peerDependencies": {
+    "@try-works/tool-mode-extension-sdk": ">=0.1.0"
+  }
+}
