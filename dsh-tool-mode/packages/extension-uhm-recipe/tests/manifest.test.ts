@@ -75,7 +75,7 @@ describe('manifest — code-free declarative package', () => {
     assert.equal(model.id, 'uhm')
     assert.equal(model.assetSet, 'uhm-onnx')
     assert.equal(model.assetLock, './models.lock.json')
-    assert.deepEqual(model.platforms, [{ os: 'win32', arch: 'x64', accelerator: 'cpu' }])
+    assert.deepEqual(model.platforms, [{ os: 'win32', arch: 'x64', accelerator: 'cpu' }, { os: 'darwin', arch: 'arm64', accelerator: 'cpu' }])
   })
 
   it('declares one tool whose schemas exist inside the package', () => {

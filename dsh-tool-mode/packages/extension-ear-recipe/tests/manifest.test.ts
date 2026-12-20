@@ -69,7 +69,7 @@ describe('manifest — code-free declarative package (preparatory)', () => {
     assert.equal(model.id, 'ear')
     assert.equal(model.assetSet, 'ear-litert')
     assert.equal(model.assetLock, './models.lock.json')
-    assert.deepEqual(model.platforms, [{ os: 'win32', arch: 'x64', accelerator: 'cpu' }])
+    assert.deepEqual(model.platforms, [{ os: 'win32', arch: 'x64', accelerator: 'cpu' }, { os: 'darwin', arch: 'arm64', accelerator: 'cpu' }])
   })
 
   it('declares the confirmed tool, implementation and skill', () => {

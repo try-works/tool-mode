@@ -183,7 +183,7 @@ describe('EXT-13/EXT-14 — the package is discoverable as data, before any of i
     // package's assertion, so both halves are checked here.
     assert.equal(model?.assetLock, './models.lock.json')
     assert.ok(existsSync(join(PACKAGE_DIR, 'models.lock.json')))
-    assert.deepEqual(model?.platforms.map(platform => platform.os), ['win32'])
+    assert.deepEqual(model?.platforms.map(platform => platform.os), ['win32', 'darwin'])
   })
 
   it('declares the three asset groups MOD-02 requires, and the provider agrees', () => {

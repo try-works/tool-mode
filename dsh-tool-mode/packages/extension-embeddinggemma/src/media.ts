@@ -552,6 +552,8 @@ export function melSpectrogram(samples: Float32Array): Float32Array {
 interface RawImageSurface {
   readonly width: number
   readonly height: number
+  /** Convert a 1- or 4-channel image to RGB (transformers.js RawImage.rgb); a no-op for 3 channels. */
+  rgb(): RawImageSurface
   resize(width: number, height: number, options?: { readonly resample?: number }): Promise<RawImageSurface>
   /** transformers 3.x: a uint8 tensor in CHW layout; normalization is the CALLER's job. */
   toTensor(format: 'CHW'): { readonly data: Uint8Array; readonly dims: readonly number[] }
@@ -628,6 +630,9 @@ export async function decodeImage(path: string, signal?: AbortSignal): Promise<D
   }
   // The pinned preprocessing: resize to the canonical grid with bicubic
   // resampling, then the 1/255 rescale over the decoder's CHW uint8 tensor.
+  // RGBA and grayscale sources are converted to RGB first: the pinned grid is 3 channels,
+  // and an RGBA PNG would otherwise produce a 4xHxW tensor and be refused.
+  raw = raw.rgb()
   // The sharp-backed resize returns a NEW RawImage; the returned value is the
   // resized image.
   raw = await raw.resize(IMAGE_PREPROCESSING.width, IMAGE_PREPROCESSING.height, { resample: 3 }) as unknown as RawImageSurface
