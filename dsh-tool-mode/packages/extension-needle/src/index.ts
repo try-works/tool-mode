@@ -75,6 +75,7 @@ import {
 } from './contracts.ts'
 import { DEFAULT_MAX_OUTPUT_BYTES } from './process-bridge.ts'
 import { EngineCallError, invokeEngine, type EngineResult } from './engine.ts'
+import { invokeEngineWasm } from './engine-wasm.ts'
 import { assertExtractionTextWithinLimit, extractWithRepair, readAttempt, withRepairFeedback } from './extraction.ts'
 import {
   resolveArtifacts,
@@ -101,6 +102,9 @@ const FEATURES: readonly string[] = ['tool-calling', 'structured-extraction', 'l
 interface NeedleConfiguration {
   readonly enginePath?: string
   readonly weightsPath?: string
+  /** Cactus WASM loader/wasm paths: the non-Windows engine path (engine-wasm.ts). */
+  readonly wasmLoaderPath?: string
+  readonly wasmPath?: string
   readonly timeoutMs?: number
   readonly maxOutputBytes?: number
   readonly maxNewTokens?: number
@@ -143,6 +147,8 @@ function readConfiguration(raw: Readonly<JsonObject>): NeedleConfiguration {
   return {
     ...readString(raw.enginePath, 'enginePath') === undefined ? {} : { enginePath: raw.enginePath as string },
     ...readString(raw.weightsPath, 'weightsPath') === undefined ? {} : { weightsPath: raw.weightsPath as string },
+    ...readString(raw.wasmLoaderPath, 'wasmLoaderPath') === undefined ? {} : { wasmLoaderPath: raw.wasmLoaderPath as string },
+    ...readString(raw.wasmPath, 'wasmPath') === undefined ? {} : { wasmPath: raw.wasmPath as string },
     ...readInteger(raw.timeoutMs, 'timeoutMs', 600_000) === undefined ? {} : { timeoutMs: raw.timeoutMs as number },
     ...readInteger(raw.maxOutputBytes, 'maxOutputBytes', 64 * 1024 * 1024) === undefined
       ? {} : { maxOutputBytes: raw.maxOutputBytes as number },
@@ -277,20 +283,23 @@ function createNeedleProvider(context: ExtensionContextV1): ModelProviderV1 {
     signal: AbortSignal,
   ): Promise<EngineResult> => {
     try {
-      return await invokeEngine(
-        {
-          enginePath,
-          weightsPath,
-          prompt: request.prompt,
-          tools: request.tools,
-          maxNewTokens: request.maxNewTokens,
-          timeoutMs,
-          maxOutputBytes,
-          ...request.system === undefined ? {} : { system: request.system },
-          ...configuration.threads === undefined ? {} : { threads: configuration.threads },
-        },
-        signal,
-      )
+      const engineRequest = {
+        enginePath,
+        weightsPath,
+        prompt: request.prompt,
+        tools: request.tools,
+        maxNewTokens: request.maxNewTokens,
+        timeoutMs,
+        maxOutputBytes,
+        ...request.system === undefined ? {} : { system: request.system },
+        ...configuration.threads === undefined ? {} : { threads: configuration.threads },
+      }
+      // Non-Windows hosts run the same Cactus model through the Cactus WASM engine
+      // when the operator supplies the loader and wasm binary (engine-wasm.ts).
+      if (process.platform !== 'win32' && configuration.wasmLoaderPath !== undefined && configuration.wasmPath !== undefined) {
+        return await invokeEngineWasm(engineRequest, { loaderPath: configuration.wasmLoaderPath, wasmPath: configuration.wasmPath }, signal)
+      }
+      return await invokeEngine(engineRequest, signal)
     } catch (error) {
       if (error instanceof EngineCallError) {
         context.logger.log('warn', 'the needle engine call failed', {
