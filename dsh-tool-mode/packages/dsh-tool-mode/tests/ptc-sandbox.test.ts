@@ -194,7 +194,10 @@ describe('slice 5 — sandbox confinement', { skip: SKIP }, () => {
 
   it('workspace-write REFUSES a write OUTSIDE the workspace', { skip: workspaceWriteBlocked }, async () => {
     const dir = workspace()
-    const outside = join(tmpdir(), `tmx-outside-${process.pid}.txt`).replace(/\\/g, '/')
+    // The DSH sandbox allows workspaceRoot, /tmp and os.tmpdir() as writable roots, so a
+    // file under tmpdir() is NOT outside the sandbox. Use the repo checkout (the test cwd),
+    // which lies outside all three, as the escape target.
+    const outside = join(process.cwd(), `.tmx-outside-${process.pid}.txt`)
     const { runtime } = await runtimeUnder('workspace-write', dir)
 
     const result = await runtime.run(runtime.resolve({
@@ -215,7 +218,8 @@ describe('slice 5 — sandbox confinement', { skip: SKIP }, () => {
     // The escape is what confinement exists to stop: a mode that permits the workspace
     // must not permit its parent by the same token.
     assert.notEqual(result.value?.wrote, true, `workspace-write permitted an escape: ${JSON.stringify(result)}`)
-    assert.equal(existsSync(join(tmpdir(), `tmx-outside-${process.pid}.txt`)), false)
+    assert.equal(existsSync(outside), false)
+    rmSync(outside, { force: true })
   })
 
   it('reports the ENFORCEMENT the sandbox actually applied', async () => {
