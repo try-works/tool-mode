@@ -54,7 +54,7 @@ All 28 workspace packages, not only the published host packages.
 | `@try-works/extension-ear-recipe` | 0.1.1 | declarative | `identify_language` | ear |
 | `@try-works/extension-embeddinggemma` | 0.1.2 | module | `multimodal_embed`, `semantic_similarity`, `semantic_rank`, `semantic_classify`, `semantic_deduplicate`, `dedupe_and_rank`, `media_find_moments` | embeddinggemma-2 |
 | `@try-works/extension-emo-recipe` | 0.1.1 | declarative | `suggest_emojis` | emo |
-| `@try-works/extension-laya` | 1.0.4 | module | `decision_choose_local`, `decision_choose`, `decision_test`, `decision_score`, `decision_test_typed`, `decision_score_typed` | laya |
+| `@try-works/extension-laya` | 1.0.4 | module | `decision_choose_local`, `decision_choose`, `decision_test`, `decision_score`, `decision_test_typed`, `decision_score_typed`, `decision_batch` | laya |
 | `@try-works/extension-minilm-embed` | 1.0.0 | module | `text_embed` (implementation) | minilm-l6 |
 | `@try-works/extension-minilm-rerank` | 1.0.0 | module | `text_rerank` (implementation) | minilm-rerank |
 | `@try-works/extension-mirage` | 0.1.2 | module | `mirage_describe`, `mirage_detect`, `mirage_ocr`, `mirage_extract` | mirage |

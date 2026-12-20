@@ -34,10 +34,15 @@ const extensions = readdirSync(join(root, 'packages'), { withFileTypes: true })
       description: manifest.description ?? '',
       activation: manifest.activation?.policy ?? 'operator',
       tools: manifest.tools ?? [],
+      models: manifest.models ?? [],
       manifestPath,
     }]
   })
   .sort((left, right) => left.id.localeCompare(right.id))
+
+const macExtensions = extensions.filter(extension =>
+  (extension.models ?? []).some(model =>
+    (model.platforms ?? []).some(platform => platform.os === 'darwin' && platform.arch === 'arm64')))
 
 const clean = value => String(value ?? '')
   .replace(/\s*\((?:[A-Z]{2,4}-\d+(?:\s*,\s*[A-Z]{2,4}-\d+)*)\)/g, '')
@@ -110,6 +115,16 @@ when the package is installed, its assets are ready, and it is enabled.
 | Model | Package | Tools |
 |---|---|---|
 ${extensions.map(extension => `| ${escape(extension.displayName)} | \`${extension.packageName}\` | ${extension.tools.map(tool => `\`${tool.name}\``).join(', ') || '—'} |`).join('\n')}
+
+### macOS (darwin-arm64)
+
+An extension model declares \`darwin-arm64\` only where a real provider-level call succeeded
+on Apple silicon (Node 24.24.0). These extension models declare it:
+
+${macExtensions.map(extension => `- ${escape(extension.displayName)} (\`${extension.packageName}\`)`).join('\n')}
+
+Extension models not listed here do not declare macOS support; their manifest platform list is
+the reference.
 
 ## Catalog details
 

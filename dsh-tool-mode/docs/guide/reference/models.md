@@ -58,7 +58,7 @@ when the package is installed, its assets are ready, and it is enabled.
 | Ear spoken language identification (declarative) | `@try-works/extension-ear-recipe` | `identify_language` |
 | EmbeddingGemma 2 multimodal embeddings | `@try-works/extension-embeddinggemma` | `multimodal_embed`, `semantic_similarity`, `semantic_rank`, `semantic_classify`, `semantic_deduplicate`, `dedupe_and_rank`, `media_find_moments` |
 | Emo emoji suggestions (declarative) | `@try-works/extension-emo-recipe` | `suggest_emojis` |
-| Laya decision family | `@try-works/extension-laya` | `decision_choose_local`, `decision_choose`, `decision_test`, `decision_score`, `decision_test_typed`, `decision_score_typed` |
+| Laya decision family | `@try-works/extension-laya` | `decision_choose_local`, `decision_choose`, `decision_test`, `decision_score`, `decision_test_typed`, `decision_score_typed`, `decision_batch` |
 | MiniLM text_embed | `@try-works/extension-minilm-embed` | — |
 | MiniLM text_rerank | `@try-works/extension-minilm-rerank` | — |
 | Cactus Mirage vision (describe, detect, OCR, forms) | `@try-works/extension-mirage` | `mirage_describe`, `mirage_detect`, `mirage_ocr`, `mirage_extract` |
@@ -70,21 +70,29 @@ when the package is installed, its assets are ready, and it is enabled.
 | Harness Vision | `@try-works/harness-vision` | `describe_image` |
 | Harness Text Tools | `@try-works/tool-mode-harness-text` | `text_title` |
 
-## macOS (darwin-arm64) verification
+### macOS (darwin-arm64)
 
-Verified with a real provider-level call on Apple silicon (Node 24.24.0) on 2026-12-20;
-a model is listed only where a call succeeded.
+An extension model declares `darwin-arm64` only where a real provider-level call succeeded
+on Apple silicon (Node 24.24.0). These extension models declare it:
 
-- LiteRT WASM: Shapes, Emo, Moderator, Ear, Redact
-- ONNX Runtime: Clear, Uhm, MiniLM text_embed / text_rerank, EmbeddingGemma 2 (text, image, audio)
-- Cactus WASM: Mirage, Needle 3 (tool calling via cactus.wasm)
-- npm packages: Tongue; Voz (after upgrading `@desert-ant-labs/voz` to 6.1.0)
+- Clear speech enhancement (declarative) (`@try-works/extension-clear-recipe`)
+- Desert Ant Tongue language detection (`@try-works/extension-desert-ant-tongue`)
+- Desert Ant Voz speech transcription (`@try-works/extension-desert-ant-voz`)
+- Ear spoken language identification (declarative) (`@try-works/extension-ear-recipe`)
+- EmbeddingGemma 2 multimodal embeddings (`@try-works/extension-embeddinggemma`)
+- Emo emoji suggestions (declarative) (`@try-works/extension-emo-recipe`)
+- MiniLM text_embed (`@try-works/extension-minilm-embed`)
+- MiniLM text_rerank (`@try-works/extension-minilm-rerank`)
+- Cactus Mirage vision (describe, detect, OCR, forms) (`@try-works/extension-mirage`)
+- Moderator NSFW detection (declarative) (`@try-works/extension-moderator-recipe`)
+- Cactus Needle 3 tool calling and structured extraction (`@try-works/extension-needle`)
+- Redact PII redaction (`@try-works/extension-redact`)
+- Shapes stroke recognition (declarative) (`@try-works/extension-shapes-recipe`)
+- Uhm filler detection (declarative) (`@try-works/extension-uhm-recipe`)
 
-Not verified on macOS: Laya (its pinned split ONNX export is not distributed), the
-declarative harness recipes (need a live LLM), Harness Vision and Harness Text Tools.
+Extension models not listed here do not declare macOS support; their manifest platform list is
+the reference.
 
-See tool-mode-internal `research/plans/2026-12-20-macos-mlx-extension-paths.md` for the
-commands and observed results.
 ## Catalog details
 
 ### Align
