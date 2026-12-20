@@ -147,6 +147,7 @@ const WORKSPACE = {
   '@try-works/extension-minilm-embed': 'packages/extension-minilm-embed',
   '@try-works/extension-minilm-rerank': 'packages/extension-minilm-rerank',
   '@try-works/extension-laya': 'packages/extension-laya',
+  '@try-works/extension-laya-mlx': 'packages/extension-laya-mlx',
   // Runtime layer (Phase 0/1). A package absent from this map cannot be imported
   // across packages, so the dsh adapter would fail to resolve runtime-core.
   '@try-works/tool-mode-runtime-core': 'packages/tool-mode-runtime-core',
