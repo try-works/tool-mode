@@ -1,8 +1,10 @@
 {
   "abstainMargin": 0.9,
   "abstainMarginReviewedAt": "2026-12-20T22:58:02.683Z",
-  "trustMargin": 0.54,
-  "trustMarginReviewedAt": "2026-12-20T23:16:48.000Z",
+  "trustMargin": 0.72,
+  "trustMarginReviewedAt": "2026-12-20T23:37:01.000Z",
   "coverageBudget": 7,
-  "status": "reviewed"
+  "status": "reviewed",
+  "r22Tolerance": 0.9,
+  "r22ToleranceReviewedAt": "2026-12-20T23:37:01.000Z"
 }

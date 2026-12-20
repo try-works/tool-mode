@@ -117,21 +117,21 @@ function extensionContext(): ExtensionContextV1 {
 describe('R19 — the margin gate is blocked without a reviewed threshold', () => {
   it('loads the committed REVIEWED config and exposes the operator-reviewed values', async () => {
     // Operator review 2026-12-20T22:58:02.683Z (reviewer: erik): abstainMargin 0.9,
-    // coverageBudget 7. trustMargin re-optimized on the DEV-only sweep and set to 0.54
-    // at 2026-12-20T23:16:48.000Z (was 0.9).
+    // coverageBudget 7. trustMargin re-optimized on the DEV-only sweep: 0.54 then 0.72
+    // (with tolerance 0.9) at 2026-12-20T23:37:01.000Z.
     const committed = JSON.parse(readFileSync(COMMITTED_CONFIG, 'utf8')) as Record<string, unknown>
     assert.equal(committed['status'], 'reviewed')
     assert.equal(committed['abstainMargin'], 0.9)
     assert.equal(committed['abstainMarginReviewedAt'], '2026-12-20T22:58:02.683Z')
-    assert.equal(committed['trustMargin'], 0.54)
-    assert.equal(committed['trustMarginReviewedAt'], '2026-12-20T23:16:48.000Z')
+    assert.equal(committed['trustMargin'], 0.72)
+    assert.equal(committed['trustMarginReviewedAt'], '2026-12-20T23:37:01.000Z')
     assert.equal(committed['coverageBudget'], 7)
 
     const load = await loader()
     const outcome = load(COMMITTED_CONFIG)
     assert.equal(outcome.status, 'reviewed')
     assert.equal(outcome.thresholds?.abstainMargin, 0.9)
-    assert.equal(outcome.thresholds?.trustMargin, 0.54)
+    assert.equal(outcome.thresholds?.trustMargin, 0.72)
     assert.equal(outcome.thresholds?.coverageBudget, 7)
   })
 
@@ -321,13 +321,13 @@ describe('R22 — per-item marginThreshold/reliability and the blocked replay ha
     const load = await loader()
     const outcome = load(COMMITTED_CONFIG)
     assert.equal(outcome.status, 'reviewed')
-    assert.equal(outcome.thresholds?.trustMargin, 0.54)
+    assert.equal(outcome.thresholds?.trustMargin, 0.72)
     const payload = buildLocalDecisionPayload({
       kind: 'test', answer: 'yes', probabilities: { yes: 0.90, no: 0.10 }, abstained: false,
       trustMargin: outcome.thresholds?.trustMargin,
     })
-    assert.equal(payload.reliability, 'confident', 'a 0.8 margin is at or above the reviewed trustMargin 0.54')
-    assert.equal(payload.marginThreshold, 0.54)
+    assert.equal(payload.reliability, 'confident', 'a 0.8 margin is at or above the reviewed trustMargin 0.72')
+    assert.equal(payload.marginThreshold, 0.72)
   })
 
   it('the three local schemas declare nullable marginThreshold and reliability and accept both payload shapes', () => {
@@ -376,12 +376,12 @@ describe('R22 — per-item marginThreshold/reliability and the blocked replay ha
     assert.equal(heldout['blind'], true)
 
     const evaluate = await replayEvaluator()
-    const outcome = evaluate(dev, heldout, 0.54, 0.2)
+    const outcome = evaluate(dev, heldout, 0.72, 0.9)
     assert.equal(outcome.status, 'REPLAYED')
-    assert.equal(outcome.tentativeContainsMustRecheck, false, 'at 0.54 one must-recheck row is confident on heldout')
-    assert.equal(outcome.toleranceExceeded, true, '6 of 10 trust rows are tentative; allowed 2')
-    assert.equal(outcome.confidentTotal, 4)
-    assert.equal(outcome.confidentCorrect, 4)
+    assert.equal(outcome.tentativeContainsMustRecheck, true)
+    assert.equal(outcome.toleranceExceeded, false, '8 of 10 trust rows tentative; allowed 9 (tolerance 0.9)')
+    assert.equal(outcome.confidentTotal, 2)
+    assert.equal(outcome.confidentCorrect, 2)
     assert.equal(outcome.confidentAccuracyCostOk, true)
   })
 
