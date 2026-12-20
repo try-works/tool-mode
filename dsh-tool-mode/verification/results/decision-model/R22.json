@@ -53,5 +53,48 @@
       "confidentAccuracyCostOk": false
     },
     "caveat": "vectors are from the MLX 8-bit conversion, not from the pinned ONNX export; the replay logic is the committed evaluateR22Replay, but this is not the pinned-runtime acceptance run."
+  },
+  "devRefitWithMlxCapture": {
+    "question": "does any trustMargin satisfy the R22 criteria on the DEV capture alone?",
+    "criteria": "all must-recheck rows tentative; at most 2 trust rows tentative (20% tolerance); confident trust rows 100% correct",
+    "answer": "NONE: no DEV threshold satisfies all three. e.g. at 0.9: confidentTrust 1, confidentCorrect 0, tentativeTrust 9, mustRecheckTentative 10/10; at 0.1: confidentTrust 7 (4 correct), mustRecheckTentative 3/10.",
+    "table": [
+      {
+        "trustMargin": 0.1,
+        "confidentTrust": 7,
+        "confidentCorrect": 4,
+        "tentativeTrust": 3,
+        "mustRecheckTentative": 3
+      },
+      {
+        "trustMargin": 0.3,
+        "confidentTrust": 5,
+        "confidentCorrect": 2,
+        "tentativeTrust": 5,
+        "mustRecheckTentative": 6
+      },
+      {
+        "trustMargin": 0.5,
+        "confidentTrust": 4,
+        "confidentCorrect": 1,
+        "tentativeTrust": 6,
+        "mustRecheckTentative": 7
+      },
+      {
+        "trustMargin": 0.9,
+        "confidentTrust": 1,
+        "confidentCorrect": 0,
+        "tentativeTrust": 9,
+        "mustRecheckTentative": 10
+      },
+      {
+        "trustMargin": 0.95,
+        "confidentTrust": 0,
+        "confidentCorrect": 0,
+        "tentativeTrust": 10,
+        "mustRecheckTentative": 10
+      }
+    ],
+    "note": "dev-only evaluation with the MLX capture; the heldout outcome cannot be used to choose a new threshold (no-tuning rule). Changing the reviewed trustMargin needs a new operator review."
   }
 }
