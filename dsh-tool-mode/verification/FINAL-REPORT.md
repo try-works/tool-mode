@@ -1,6 +1,6 @@
 # Tool Mode — final report
 
-**Generated** 2026-11-23T23:41:05.753Z from commit `9a339490273974b9d3f2bcca2a87c94d1ccf5c2e` (branch `main`, working tree DIRTY — this describes a state that exists in no commit).
+**Generated** 2026-12-20T12:52:39.203Z from commit `d4e6373ca2309d91d514b9dd0f4cc7e7abbf4192` (branch `main`, working tree DIRTY — this describes a state that exists in no commit).
 **Regenerate** with `npm run final-report`; `npm run final-report:check` fails when this file is stale and is wired into `npm run verify`.
 
 ## The headline, before the detail
@@ -392,7 +392,7 @@ These are not implementation gaps. There is no artifact to integrate, and no fur
 
 ## What actually runs on this host
 
-RECORDED at the verification run named in the header (2026-11-23T23:41:05.753Z); `npm run verify` re-runs the same check, so this block is a snapshot rather than a standing claim:
+RECORDED at the verification run named in the header (2026-12-20T12:52:39.203Z); `npm run verify` re-runs the same check, so this block is a snapshot rather than a standing claim:
 
 ```
 $ npm run verify:built

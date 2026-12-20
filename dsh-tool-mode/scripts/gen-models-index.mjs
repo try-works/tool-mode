@@ -84,7 +84,8 @@ for (const pkg of readdirSync(packagesDir).sort()) {
   }
   entries.push({
     package: `@try-works/${pkg}`,
-    lockPath: join('packages', pkg, 'models.lock.json'),
+    // POSIX separators in committed metadata so `--check` is portable across Windows and macOS.
+    lockPath: join('packages', pkg, 'models.lock.json').replace(/\\/g, '/'),
     lockSha256: createHash('sha256').update(readFileSync(lockPath)).digest('hex'),
     lockVersion: typeof lock['lockVersion'] === 'number' ? lock['lockVersion'] : 'undeclared',
     assetSets: sets,
