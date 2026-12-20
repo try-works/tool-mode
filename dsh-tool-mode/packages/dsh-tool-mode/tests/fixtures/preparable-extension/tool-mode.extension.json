@@ -80,7 +80,7 @@
       "id": "fixture-preparable-model",
       "assetSet": "fixture-preparable-set",
       "assetLock": "./models.lock.json",
-      "platforms": [{ "os": "win32", "arch": "x64", "accelerator": "cpu" }]
+      "platforms": [{ "os": "win32", "arch": "x64", "accelerator": "cpu" }, { "os": "darwin", "arch": "arm64", "accelerator": "cpu" }]
     }
   ],
   "tools": [
