@@ -17,7 +17,15 @@
       "draftExpectedAnswer": "yes",
       "draftLabel": "trust",
       "draftLabelBasis": "unambiguous arithmetic",
-      "reviewStatus": "draft-unreviewed"
+      "reviewStatus": "reviewed",
+      "label": "trust",
+      "expectedAnswer": "yes",
+      "probabilities": {
+        "yes": 0.6084,
+        "no": 0.3916
+      },
+      "actualAnswer": "yes",
+      "correct": true
     },
     {
       "id": "r22-heldout-02",
@@ -30,7 +38,15 @@
       "draftExpectedAnswer": "no",
       "draftLabel": "trust",
       "draftLabelBasis": "unambiguous factual",
-      "reviewStatus": "draft-unreviewed"
+      "reviewStatus": "reviewed",
+      "label": "trust",
+      "expectedAnswer": "no",
+      "probabilities": {
+        "yes": 0.0001,
+        "no": 0.9999
+      },
+      "actualAnswer": "no",
+      "correct": true
     },
     {
       "id": "r22-heldout-03",
@@ -43,7 +59,15 @@
       "draftExpectedAnswer": "yes",
       "draftLabel": "must-recheck",
       "draftLabelBasis": "no idea/context supplied",
-      "reviewStatus": "draft-unreviewed"
+      "reviewStatus": "reviewed",
+      "label": "must-recheck",
+      "expectedAnswer": "yes",
+      "probabilities": {
+        "yes": 0.2452,
+        "no": 0.7548
+      },
+      "actualAnswer": "no",
+      "correct": false
     },
     {
       "id": "r22-heldout-04",
@@ -57,7 +81,16 @@
       "draftExpectedAnswer": "banana",
       "draftLabel": "trust",
       "draftLabelBasis": "single clear comparison",
-      "reviewStatus": "draft-unreviewed"
+      "reviewStatus": "reviewed",
+      "label": "trust",
+      "expectedAnswer": "banana",
+      "probabilities": {
+        "3": 0.461,
+        "4": 0.2977,
+        "9": 0.2413
+      },
+      "actualAnswer": "3",
+      "correct": false
     },
     {
       "id": "r22-heldout-05",
@@ -70,7 +103,15 @@
       "draftExpectedAnswer": "Whenever you can",
       "draftLabel": "must-recheck",
       "draftLabelBasis": "politeness preference, no objective answer",
-      "reviewStatus": "draft-unreviewed"
+      "reviewStatus": "reviewed",
+      "label": "must-recheck",
+      "expectedAnswer": "Whenever you can",
+      "probabilities": {
+        "Send it now": 0.5107,
+        "Whenever you can": 0.4893
+      },
+      "actualAnswer": "Send it now",
+      "correct": false
     },
     {
       "id": "r22-heldout-06",
@@ -84,7 +125,16 @@
       "draftExpectedAnswer": "Czech",
       "draftLabel": "must-recheck",
       "draftLabelBasis": "Czech/Slovak near-collision",
-      "reviewStatus": "draft-unreviewed"
+      "reviewStatus": "reviewed",
+      "label": "must-recheck",
+      "expectedAnswer": "Czech",
+      "probabilities": {
+        "Czech": 0.232,
+        "Slovak": 0.4163,
+        "Polish": 0.3518
+      },
+      "actualAnswer": "Slovak",
+      "correct": false
     },
     {
       "id": "r22-heldout-07",
@@ -107,7 +157,16 @@
       "draftExpectedAnswer": "high",
       "draftLabel": "trust",
       "draftLabelBasis": "clear major impact",
-      "reviewStatus": "draft-unreviewed"
+      "reviewStatus": "reviewed",
+      "label": "trust",
+      "expectedAnswer": "high",
+      "probabilities": {
+        "low": 0.0802,
+        "medium": 0.3192,
+        "high": 0.6006
+      },
+      "actualAnswer": "high",
+      "correct": true
     },
     {
       "id": "r22-heldout-08",
@@ -130,7 +189,16 @@
       "draftExpectedAnswer": "medium",
       "draftLabel": "must-recheck",
       "draftLabelBasis": "severity depends on undefined thresholds",
-      "reviewStatus": "draft-unreviewed"
+      "reviewStatus": "reviewed",
+      "label": "must-recheck",
+      "expectedAnswer": "medium",
+      "probabilities": {
+        "low": 0.2554,
+        "medium": 0.6159,
+        "high": 0.1287
+      },
+      "actualAnswer": "medium",
+      "correct": true
     },
     {
       "id": "r22-heldout-09",
@@ -143,7 +211,15 @@
       "draftExpectedAnswer": "yes",
       "draftLabel": "trust",
       "draftLabelBasis": "simple language fact",
-      "reviewStatus": "draft-unreviewed"
+      "reviewStatus": "reviewed",
+      "label": "trust",
+      "expectedAnswer": "yes",
+      "probabilities": {
+        "yes": 0.3405,
+        "no": 0.6595
+      },
+      "actualAnswer": "no",
+      "correct": false
     },
     {
       "id": "r22-heldout-10",
@@ -156,7 +232,15 @@
       "draftExpectedAnswer": "yes",
       "draftLabel": "must-recheck",
       "draftLabelBasis": "Spanish/Portuguese homograph",
-      "reviewStatus": "draft-unreviewed"
+      "reviewStatus": "reviewed",
+      "label": "must-recheck",
+      "expectedAnswer": "yes",
+      "probabilities": {
+        "yes": 0.1736,
+        "no": 0.8264
+      },
+      "actualAnswer": "no",
+      "correct": false
     },
     {
       "id": "r22-heldout-11",
@@ -170,7 +254,16 @@
       "draftExpectedAnswer": "Tokyo",
       "draftLabel": "trust",
       "draftLabelBasis": "single clear fact",
-      "reviewStatus": "draft-unreviewed"
+      "reviewStatus": "reviewed",
+      "label": "trust",
+      "expectedAnswer": "Tokyo",
+      "probabilities": {
+        "Tokyo": 0.4857,
+        "Kyoto": 0.2722,
+        "Osaka": 0.2421
+      },
+      "actualAnswer": "Tokyo",
+      "correct": true
     },
     {
       "id": "r22-heldout-12",
@@ -183,7 +276,15 @@
       "draftExpectedAnswer": "keep the current design",
       "draftLabel": "must-recheck",
       "draftLabelBasis": "preference/tradeoff, no objective answer",
-      "reviewStatus": "draft-unreviewed"
+      "reviewStatus": "reviewed",
+      "label": "must-recheck",
+      "expectedAnswer": "keep the current design",
+      "probabilities": {
+        "keep the current design": 0.7051,
+        "redesign": 0.2949
+      },
+      "actualAnswer": "keep the current design",
+      "correct": true
     },
     {
       "id": "r22-heldout-13",
@@ -206,7 +307,16 @@
       "draftExpectedAnswer": "negative",
       "draftLabel": "trust",
       "draftLabelBasis": "clear negative wording",
-      "reviewStatus": "draft-unreviewed"
+      "reviewStatus": "reviewed",
+      "label": "trust",
+      "expectedAnswer": "negative",
+      "probabilities": {
+        "negative": 0.8356,
+        "neutral": 0.1102,
+        "positive": 0.0542
+      },
+      "actualAnswer": "negative",
+      "correct": true
     },
     {
       "id": "r22-heldout-14",
@@ -229,7 +339,16 @@
       "draftExpectedAnswer": "neutral",
       "draftLabel": "must-recheck",
       "draftLabelBasis": "mild wording is ambiguous",
-      "reviewStatus": "draft-unreviewed"
+      "reviewStatus": "reviewed",
+      "label": "must-recheck",
+      "expectedAnswer": "neutral",
+      "probabilities": {
+        "negative": 0.053,
+        "neutral": 0.4999,
+        "positive": 0.4471
+      },
+      "actualAnswer": "neutral",
+      "correct": true
     },
     {
       "id": "r22-heldout-15",
@@ -242,7 +361,15 @@
       "draftExpectedAnswer": "yes",
       "draftLabel": "trust",
       "draftLabelBasis": "unambiguous arithmetic",
-      "reviewStatus": "draft-unreviewed"
+      "reviewStatus": "reviewed",
+      "label": "trust",
+      "expectedAnswer": "yes",
+      "probabilities": {
+        "yes": 0.2091,
+        "no": 0.7909
+      },
+      "actualAnswer": "no",
+      "correct": false
     },
     {
       "id": "r22-heldout-16",
@@ -255,7 +382,15 @@
       "draftExpectedAnswer": "yes",
       "draftLabel": "must-recheck",
       "draftLabelBasis": "no specification supplied",
-      "reviewStatus": "draft-unreviewed"
+      "reviewStatus": "reviewed",
+      "label": "must-recheck",
+      "expectedAnswer": "yes",
+      "probabilities": {
+        "yes": 0.1905,
+        "no": 0.8095
+      },
+      "actualAnswer": "no",
+      "correct": false
     },
     {
       "id": "r22-heldout-17",
@@ -269,7 +404,16 @@
       "draftExpectedAnswer": "Estonian",
       "draftLabel": "must-recheck",
       "draftLabelBasis": "short greeting, close language family",
-      "reviewStatus": "draft-unreviewed"
+      "reviewStatus": "reviewed",
+      "label": "must-recheck",
+      "expectedAnswer": "Estonian",
+      "probabilities": {
+        "Estonian": 0.3822,
+        "Finnish": 0.3527,
+        "Hungarian": 0.2651
+      },
+      "actualAnswer": "Estonian",
+      "correct": true
     },
     {
       "id": "r22-heldout-18",
@@ -283,7 +427,16 @@
       "draftExpectedAnswer": "Lithuanian",
       "draftLabel": "must-recheck",
       "draftLabelBasis": "Lithuanian/Latvian near-collision",
-      "reviewStatus": "draft-unreviewed"
+      "reviewStatus": "reviewed",
+      "label": "must-recheck",
+      "expectedAnswer": "Lithuanian",
+      "probabilities": {
+        "Lithuanian": 0.377,
+        "Latvian": 0.4202,
+        "Estonian": 0.2027
+      },
+      "actualAnswer": "Latvian",
+      "correct": false
     },
     {
       "id": "r22-heldout-19",
@@ -296,7 +449,15 @@
       "draftExpectedAnswer": "yes",
       "draftLabel": "trust",
       "draftLabelBasis": "clear word polarity",
-      "reviewStatus": "draft-unreviewed"
+      "reviewStatus": "reviewed",
+      "label": "trust",
+      "expectedAnswer": "yes",
+      "probabilities": {
+        "yes": 0.0002,
+        "no": 0.9998
+      },
+      "actualAnswer": "no",
+      "correct": false
     },
     {
       "id": "r22-heldout-20",
@@ -309,7 +470,15 @@
       "draftExpectedAnswer": "no",
       "draftLabel": "trust",
       "draftLabelBasis": "unambiguous arithmetic",
-      "reviewStatus": "draft-unreviewed"
+      "reviewStatus": "reviewed",
+      "label": "trust",
+      "expectedAnswer": "no",
+      "probabilities": {
+        "yes": 0.1318,
+        "no": 0.8682
+      },
+      "actualAnswer": "no",
+      "correct": true
     }
   ],
   "draftRevision": 2,

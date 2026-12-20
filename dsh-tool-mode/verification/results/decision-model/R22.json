@@ -1,7 +1,7 @@
 {
   "requirementId": "R22",
   "requirement": "R22 per-item margin/reliability",
-  "status": "REVIEWED fixtures (operator erik, 2026-12-20T22:58:02.683Z, blind:true); replay BLOCKED (R22_NO_CAPTURED_VECTORS): reviewed rows carry no captured probabilities/labels",
+  "status": "REPLAYED (heldout, trustMargin 0.9, tolerance 0.2) — acceptance NOT met: toleranceExceeded true (8/10 trust rows tentative, allowed 2), confidentAccuracyCostOk false (1/2 confident correct); tentativeContainsMustRecheck true",
   "implemented": [
     "marginThreshold/reliability/abstainMargin in payloads+schemas; reliability only from reviewed trustMargin",
     "null answer forces abstained and clears reliability",
@@ -32,5 +32,26 @@
   "operatorReview": {
     "reviewer": "erik",
     "reviewedAt": "2026-12-20T22:58:02.683Z"
+  },
+  "replay": {
+    "vectors": "verification/results/decision-model/r22-mlx-capture-2026-12-21.json",
+    "captureModel": "cavi-ai/laya-MLX-8bit typed-decisions (third-party MLX 8-bit conversion of convaiinnovations/laya-typed-decisions), darwin-arm64, mlx 0.33.0, mlx-embeddings 0.1.0",
+    "trustMargin": 0.9,
+    "tolerance": 0.2,
+    "outcome": {
+      "status": "REPLAYED",
+      "tentativeContainsMustRecheck": true,
+      "toleranceExceeded": true,
+      "mustRecheckRows": 10,
+      "trustRows": 10,
+      "tentativeTrustRows": 8,
+      "allowedTrustInTentative": 2,
+      "confidentRows": 2,
+      "accuracyChecked": true,
+      "confidentCorrect": 1,
+      "confidentTotal": 2,
+      "confidentAccuracyCostOk": false
+    },
+    "caveat": "vectors are from the MLX 8-bit conversion, not from the pinned ONNX export; the replay logic is the committed evaluateR22Replay, but this is not the pinned-runtime acceptance run."
   }
 }

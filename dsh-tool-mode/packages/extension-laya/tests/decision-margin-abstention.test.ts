@@ -365,7 +365,7 @@ describe('R22 — per-item marginThreshold/reliability and the blocked replay ha
     }
   })
 
-  it('the reviewed committed R22 replay is BLOCKED on missing captured vectors, never a pass claim', async () => {
+  it('the reviewed committed R22 replay REPLAYS on the MLX-captured heldout vectors (tolerance exceeded)', async () => {
     const dev = JSON.parse(readFileSync(join(R22_DIR, 'dev.json'), 'utf8')) as Record<string, unknown>
     const heldout = JSON.parse(readFileSync(join(R22_DIR, 'heldout.json'), 'utf8')) as Record<string, unknown>
     assert.equal(dev['reviewStatus'], 'reviewed')
@@ -375,10 +375,12 @@ describe('R22 — per-item marginThreshold/reliability and the blocked replay ha
 
     const evaluate = await replayEvaluator()
     const outcome = evaluate(dev, heldout, 0.9, 0.2)
-    assert.equal(outcome.status, 'BLOCKED')
-    assert.equal(outcome.code, 'R22_NO_CAPTURED_VECTORS')
-    assert.match(String(outcome.reason), /captured/i)
-    assert.notEqual(outcome.status, 'REPLAYED')
+    assert.equal(outcome.status, 'REPLAYED')
+    assert.equal(outcome.tentativeContainsMustRecheck, true)
+    assert.equal(outcome.toleranceExceeded, true, '8 of 10 trust rows are tentative; allowed 2')
+    assert.equal(outcome.confidentCorrect, 1)
+    assert.equal(outcome.confidentTotal, 2)
+    assert.equal(outcome.confidentAccuracyCostOk, false)
   })
 
   it('a reviewed fixture without the blind protocol is BLOCKED', async () => {
