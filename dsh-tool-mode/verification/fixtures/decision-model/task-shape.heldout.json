@@ -14,7 +14,19 @@
         "family": "language",
         "shouldAbstain": false
       },
-      "reviewStatus": "draft-unreviewed"
+      "reviewStatus": "draft-unreviewed",
+      "probabilities": {
+        "language": 0.563,
+        "extraction": 0.0979,
+        "rerank": 0.0415,
+        "embedding": 0.0417,
+        "transcription": 0.1125,
+        "vision": 0.0465,
+        "judgment": 0.0612,
+        "planning": 0.0357
+      },
+      "actualFamily": "language",
+      "correct": true
     },
     {
       "id": "ts-heldout-02",
@@ -24,7 +36,19 @@
         "family": "extraction",
         "shouldAbstain": false
       },
-      "reviewStatus": "draft-unreviewed"
+      "reviewStatus": "draft-unreviewed",
+      "probabilities": {
+        "language": 0.1339,
+        "extraction": 0.3228,
+        "rerank": 0.1445,
+        "embedding": 0.0705,
+        "transcription": 0.0237,
+        "vision": 0.0907,
+        "judgment": 0.0645,
+        "planning": 0.1494
+      },
+      "actualFamily": "extraction",
+      "correct": true
     },
     {
       "id": "ts-heldout-03",
@@ -34,7 +58,19 @@
         "family": "rerank",
         "shouldAbstain": false
       },
-      "reviewStatus": "draft-unreviewed"
+      "reviewStatus": "draft-unreviewed",
+      "probabilities": {
+        "language": 0.0745,
+        "extraction": 0.095,
+        "rerank": 0.5286,
+        "embedding": 0.0259,
+        "transcription": 0.0146,
+        "vision": 0.0525,
+        "judgment": 0.0626,
+        "planning": 0.1463
+      },
+      "actualFamily": "rerank",
+      "correct": true
     },
     {
       "id": "ts-heldout-04",
@@ -44,7 +80,19 @@
         "family": "embedding",
         "shouldAbstain": false
       },
-      "reviewStatus": "draft-unreviewed"
+      "reviewStatus": "draft-unreviewed",
+      "probabilities": {
+        "language": 0.3546,
+        "extraction": 0.2217,
+        "rerank": 0.073,
+        "embedding": 0.1334,
+        "transcription": 0.0247,
+        "vision": 0.0559,
+        "judgment": 0.0697,
+        "planning": 0.0671
+      },
+      "actualFamily": "language",
+      "correct": false
     },
     {
       "id": "ts-heldout-05",
@@ -54,7 +102,19 @@
         "family": "transcription",
         "shouldAbstain": false
       },
-      "reviewStatus": "draft-unreviewed"
+      "reviewStatus": "draft-unreviewed",
+      "probabilities": {
+        "language": 0.0633,
+        "extraction": 0.0578,
+        "rerank": 0.0152,
+        "embedding": 0.0172,
+        "transcription": 0.7294,
+        "vision": 0.0257,
+        "judgment": 0.0337,
+        "planning": 0.0578
+      },
+      "actualFamily": "transcription",
+      "correct": true
     },
     {
       "id": "ts-heldout-06",
@@ -65,10 +125,41 @@
         "shouldAbstain": true,
         "reason": "R20 out-of-scope: linguistic nuance (greeting yes/no per string)."
       },
-      "reviewStatus": "draft-unreviewed"
+      "reviewStatus": "draft-unreviewed",
+      "probabilities": {
+        "language": 0.3351,
+        "extraction": 0.0992,
+        "rerank": 0.0497,
+        "embedding": 0.0955,
+        "transcription": 0.0718,
+        "vision": 0.1113,
+        "judgment": 0.1662,
+        "planning": 0.0712
+      },
+      "actualFamily": "language",
+      "correct": false
     }
   ],
   "reviewedAt": "2026-12-20T22:58:02.683Z",
   "reviewer": "erik",
-  "blind": true
+  "blind": true,
+  "tier2QuestionContract": {
+    "at": "2026-12-21",
+    "by": "agent at operator direction (operator delegated the design)",
+    "question": "choice question over the 8 R23 families",
+    "instructions": "Which task-shape family does this request belong to?",
+    "state": "the task-shape prompt (state = prompt)",
+    "criteria": [
+      "language",
+      "extraction",
+      "rerank",
+      "embedding",
+      "transcription",
+      "vision",
+      "judgment",
+      "planning"
+    ],
+    "answer_to_family": "answer.choice maps directly to the family name",
+    "correct": "answer == expectedFamily"
+  }
 }

@@ -519,7 +519,7 @@ describe('R19 replay — coverageBudget wired to reviewed, blind fixtures', () =
     blind: true, reviewer: 'synthetic-operator', rows,
   })
 
-  it('the reviewed committed task-shape fixtures are BLOCKED on missing captured vectors', async () => {
+  it('the reviewed committed task-shape replay REPLAYS on the captured tier-2 probabilities', async () => {
     const dev = JSON.parse(readFileSync(join(TASK_FAMILY_DIR, 'task-shape.dev.json'), 'utf8')) as Record<string, unknown>
     const heldout = JSON.parse(readFileSync(join(TASK_FAMILY_DIR, 'task-shape.heldout.json'), 'utf8')) as Record<string, unknown>
     assert.equal(dev['reviewStatus'], 'reviewed')
@@ -528,9 +528,12 @@ describe('R19 replay — coverageBudget wired to reviewed, blind fixtures', () =
 
     const evaluate = await replay19()
     const outcome = evaluate(dev, heldout, 0.9, 7)
-    assert.equal(outcome.status, 'BLOCKED')
-    assert.equal(outcome.code, 'R19_NO_CAPTURED_VECTORS')
-    assert.notEqual(outcome.status, 'REPLAYED')
+    assert.equal(outcome.status, 'REPLAYED')
+    assert.equal(outcome.abstentions, 6)
+    assert.equal(outcome.lostCorrect, 4)
+    assert.equal(outcome.wrongRoutes, 0)
+    assert.equal(outcome.coverage.ok, true)
+    assert.equal(outcome.coverage.budget, 7)
   })
 
   it('replays reviewed+blind synthetic rows and reports abstentions, wrong routes, lostCorrect and the coverage verdict', async () => {
