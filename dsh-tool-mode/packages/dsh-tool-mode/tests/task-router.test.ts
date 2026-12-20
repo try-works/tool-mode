@@ -124,3 +124,21 @@ describe('R23 tier 1 — deterministic classifier', () => {
     assert.equal(classifyTaskShape('alpha beta', ordered).family, 'language')
   })
 })
+
+describe('tier-1 against the committed draft task-shape fixtures', () => {
+  it('routes every draft prompt to its expected family with zero wrong routes (proposal measurement, not acceptance)', () => {
+    const raw = committedRaw()
+    const patterns = { ...raw, reviewedAt: raw.reviewedAt ?? 'draft' } as TaskShapePatterns
+    for (const split of ['task-shape.dev', 'task-shape.heldout']) {
+      const doc = JSON.parse(readFileSync(join(process.cwd(), 'verification', 'fixtures', 'decision-model', split + '.json'), 'utf8')) as {
+        reviewStatus: string;
+        rows: Array<{ id: string; prompt: string; expectedFamily: string | null }>;
+      }
+      assert.equal(doc.reviewStatus, 'draft-unreviewed', 'the fixtures stay draft-unreviewed until a human reviews them')
+      for (const row of doc.rows) {
+        const decision = classifyTaskShape(row.prompt, patterns)
+        assert.equal(decision.family, row.expectedFamily, split + ' ' + row.id + ' -> ' + JSON.stringify(decision))
+      }
+    }
+  })
+})

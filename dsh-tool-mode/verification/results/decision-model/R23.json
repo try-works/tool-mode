@@ -1,12 +1,14 @@
 {
   "requirementId": "R23",
   "requirement": "R23 three-tier router",
-  "status": "PARTIAL: implementation PASS (unit); acceptance BLOCKED (committed pattern file PROPOSED, tier-2 E50a gate not run)",
+  "status": "PARTIAL: implementation PASS (unit); tier-1 routes all 12 committed draft task-shape prompts with zero wrong routes (proposal measurement, not acceptance); acceptance BLOCKED (pattern file still PROPOSED, tier-2 E50a gate not run)",
   "implemented": [
     "task-shape-patterns loader reviewed-only (refuses PROPOSED/null reviewedAt/version<1/bad regex)",
     "classifyTaskShape deterministic first-match with cue+negative and ambiguity abstention",
     "routeTaskShape: tier 1 patterns; tier 2 only with injected judge + reviewed margin; tier 3 no hint",
-    "adoption.router mode off|replace + patternFile; replace emits exactly one Task shape directive, no Use line"
+    "adoption.router mode off|replace + patternFile; replace emits exactly one Task shape directive, no Use line",
+    "tier-1 keyword->family mapping enumerated in config/task-shape-patterns.json (8 families, regex cues + negatives, first-match with ambiguity abstention)",
+    "judgment-binary rule gains the 'answer yes or no' cue (proposal): the draft dev judgment prompt routes to judgment; the greeting row stays negated (out of scope, R20) and abstains"
   ],
   "tests": [
     "packages/dsh-tool-mode/tests/task-router.test.ts",
@@ -15,12 +17,14 @@
   ],
   "evidence": [
     "red/m4-r23-router.log",
-    "green/m5-r24-r27-focused.log"
+    "green/m5-r24-r27-focused.log",
+    "task-router.test.ts: tier-1 against the draft task-shape fixtures = dev 6/6, heldout 6/6, zero wrong routes (fixtures remain draft-unreviewed; not an acceptance claim)"
   ],
   "remaining": [
     "operator review of config/task-shape-patterns.json + reviewedAt",
     "tier-2 E50a gate measurement",
-    "cold-start structural digest (R26)"
+    "cold-start structural digest (R26)",
+    "held-out acceptance re-run after the pattern file is reviewed and the host loads the reviewed config"
   ],
   "notes": "Implementation exists; no acceptance claim while the pattern file is proposed.",
   "recordedAt": "2026-11-22"

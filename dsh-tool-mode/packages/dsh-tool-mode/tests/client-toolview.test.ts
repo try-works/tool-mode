@@ -115,7 +115,7 @@ test('Code Mode has its own card and reads the sub-call trace', () => {
     block: {
       phase: 'result',
       isError: false,
-      args: { raw: JSON.stringify({ description: 'pick then compare', code: 'const a = await tools.decision_choose({prompt:"x"});', tools: ['decision_choose', 'semantic_similarity'] }) },
+      args: { raw: JSON.stringify({ description: 'pick then compare', code: 'const a = await tools.decision_choose({decision:"x", options:["a","b"]});', tools: ['decision_choose', 'semantic_similarity'] }) },
       content: [{
         type: 'text',
         text: JSON.stringify({

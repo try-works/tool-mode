@@ -104,7 +104,8 @@
       "cues": [
         "\\bis (this|it)\\b[^.\\n]{0,40}\\b(yes|no)\\b",
         "\\bclassify each\\b",
-        "\\bdecide whether\\b"
+        "\\bdecide whether\\b",
+        "\\banswer yes or no\\b"
       ],
       "negatives": [
         "\\bgreeting\\b",
