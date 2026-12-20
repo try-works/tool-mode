@@ -12,7 +12,9 @@
         "sourceCommit": "3da4261073199444f2e070800854436fbc31fb6a",
         "engineVersionDeclaredByFetchPy": "3.3.1",
         "engineVersionDeclaredByConfig": "3.1.0",
-        "modalities": ["text"],
+        "modalities": [
+          "text"
+        ],
         "note": "There is no GitHub release and no npm package: GET /repos/cactus-compute/needle/releases returns []. The windows-x86_64/ folder the review directive names lives in this HuggingFace MODEL repository, not in the git tree, so the HuggingFace revision is what makes the bytes immutable. The two engine versions disagree and BOTH are recorded: needle/agent/fetch.py ENGINE_VERSIONS[3] names 3.3.1 at source commit 3da42610, while the pinned revision's own config.json says engine_version 3.1.0. Neither is silently preferred; see PINNING.md."
       },
       "engine": {
@@ -44,12 +46,32 @@
           "sha256": "c9d915eca282ed42d1a09b143b592adb4cc6744ffe2d294adf5cfc5548170c38",
           "role": "the 2-bit Needle 3 archive: weights, vocabulary and metadata in one file",
           "verified": "downloaded and hashed on this host on 2026-10-14; loaded successfully by the engine in the same one-shot inference"
+        },
+        {
+          "id": "needle-cactus-loader",
+          "fileName": "cactus.js",
+          "url": "https://huggingface.co/Cactus-Compute/cactus/resolve/4e822c9036be2eb0e47ef556df32a818bb1572ef/releases/4.1.0/wasm/cactus.js",
+          "bytes": 62247,
+          "sha256": "707341e44776ab0eb8dfc8f6a579ed5ac41e2ffc6419a18012f61619a6dfc70c",
+          "role": "Cactus 4.1.0 WASM Emscripten loader, the non-Windows needle engine route (optional)",
+          "verified": "pinned from the mirage extension lock (same Cactus-Compute/cactus revision)"
+        },
+        {
+          "id": "needle-cactus-wasm",
+          "fileName": "cactus.wasm",
+          "url": "https://huggingface.co/Cactus-Compute/cactus/resolve/4e822c9036be2eb0e47ef556df32a818bb1572ef/releases/4.1.0/wasm/cactus.wasm",
+          "bytes": 1241811,
+          "sha256": "6fb6cb41145cd51fd8af97644cd684fbdd434d4d3ce261881df58cbaef5b67f7",
+          "role": "Cactus 4.1.0 WASM inference engine binary, the non-Windows needle engine route (optional)",
+          "verified": "pinned from the mirage extension lock (same Cactus-Compute/cactus revision)"
         }
       ],
       "groups": [
         {
           "id": "native-engine",
-          "enables": ["text"],
+          "enables": [
+            "text"
+          ],
           "assets": [
             {
               "id": "needle-engine-win-x64",
@@ -115,7 +137,16 @@
         }
       ],
       "platforms": [
-        { "os": "win32", "arch": "x64", "accelerator": "cpu" }
+        {
+          "os": "win32",
+          "arch": "x64",
+          "accelerator": "cpu"
+        },
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "accelerator": "cpu"
+        }
       ],
       "platformNote": "Only the platform that was actually exercised is declared. The upstream repository publishes macos-arm64, macos-x86_64 (via wheels), linux-x86_64, linux-arm64, linux-armv7, linux-riscv64, linux-mipsel, android-*, ios-*, tvos-arm64, watchos-arm64, wasm and wasm-component folders; declaring any of them here would advertise a route nothing has run on.",
       "network": {

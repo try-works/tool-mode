@@ -90,6 +90,45 @@ export const NEEDLE_ARTIFACTS: readonly ArtifactPin[] = [
   },
 ]
 
+/** The pinned Cactus 4.1.0 WASM engine: the non-Windows route for the same needle3 model. */
+export const CACTUS_WASM_REVISION = '4e822c9036be2eb0e47ef556df32a818bb1572ef'
+
+/** The release folder the Cactus WASM engine was published under at that revision. */
+export const CACTUS_WASM_BASE =
+  `https://huggingface.co/Cactus-Compute/cactus/resolve/${CACTUS_WASM_REVISION}/releases/4.1.0/wasm`
+
+/**
+ * Optional Cactus WASM engine artifacts (cactus.js + cactus.wasm).
+ *
+ * A host that prepares them can run needle3.cact on non-Windows machines through the
+ * Cactus WASM engine (engine-wasm.ts). They are OPTIONAL: the Windows needle.exe route
+ * does not need them, so a missing pair is not an unprepared deployment.
+ */
+export const NEEDLE_WASM_ARTIFACTS: readonly ArtifactPin[] = [
+  {
+    assetId: 'needle-cactus-loader',
+    fileName: 'cactus.js',
+    url: `${CACTUS_WASM_BASE}/cactus.js`,
+    bytes: 62_247,
+    sha256: '707341e44776ab0eb8dfc8f6a579ed5ac41e2ffc6419a18012f61619a6dfc70c',
+    role: 'Cactus 4.1.0 WASM Emscripten loader (non-Windows needle engine)',
+  },
+  {
+    assetId: 'needle-cactus-wasm',
+    fileName: 'cactus.wasm',
+    url: `${CACTUS_WASM_BASE}/cactus.wasm`,
+    bytes: 1_241_811,
+    sha256: '6fb6cb41145cd51fd8af97644cd684fbdd434d4d3ce261881df58cbaef5b67f7',
+    role: 'Cactus 4.1.0 WASM inference engine binary (non-Windows needle engine)',
+  },
+]
+
+/** The Cactus WASM loader pin. */
+export const NEEDLE_WASM_LOADER_PIN: ArtifactPin = NEEDLE_WASM_ARTIFACTS[0] as ArtifactPin
+
+/** The Cactus WASM binary pin. */
+export const NEEDLE_WASM_BINARY_PIN: ArtifactPin = NEEDLE_WASM_ARTIFACTS[1] as ArtifactPin
+
 /**
  * The artifacts that were inspected but are NOT part of this deployment.
  *
@@ -121,6 +160,7 @@ export const NEEDLE_INSPECTED_NOT_PINNED: readonly ArtifactPin[] = [
 /** Look one pinned artifact up by asset id. */
 export function artifactById(assetId: string): ArtifactPin | undefined {
   return NEEDLE_ARTIFACTS.find(artifact => artifact.assetId === assetId)
+    ?? NEEDLE_WASM_ARTIFACTS.find(artifact => artifact.assetId === assetId)
 }
 
 /** The engine pin, which the bridge must execute. */

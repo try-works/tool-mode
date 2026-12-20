@@ -31,6 +31,7 @@ import {
 } from '../src/contracts.ts'
 import {
   NEEDLE_ARTIFACTS,
+  NEEDLE_WASM_ARTIFACTS,
   NEEDLE_CONFIG_ENGINE_VERSION,
   NEEDLE_ENGINE_VERSION,
   NEEDLE_INSPECTED_NOT_PINNED,
@@ -114,7 +115,7 @@ describe('EXT-13/EXT-14 — the package is discoverable as data, before any of i
     assert.ok(existsSync(join(PACKAGE_DIR, 'models.lock.json')))
     // Only the platform that was EXERCISED is declared. The upstream repository publishes
     // fifteen platform folders; a platform table is not proof of correct inference.
-    assert.deepEqual(model?.platforms.map(platform => `${platform.os}/${platform.arch}`), ['win32/x64'])
+    assert.deepEqual(model?.platforms.map(platform => `${platform.os}/${platform.arch}`), ['win32/x64', 'darwin/arm64'])
   })
 
   it('declares the native code and input-file access it actually needs', () => {
@@ -413,7 +414,7 @@ describe('MOD-01/MOD-19 — the lock records MEASURED artifacts, and says what i
       bytes: number
       sha256: string
     }[]
-    assert.equal(assets.length, 2)
+    assert.equal(assets.length, 4)
     for (const asset of assets) {
       // A digest that was never computed is worse than an absent one, because it reads as
       // verification. These were computed from bytes received over HTTPS on this host.
@@ -427,9 +428,9 @@ describe('MOD-01/MOD-19 — the lock records MEASURED artifacts, and says what i
     const assets = at(lock, 'assetSets', 'needle3-native', 'assets') as { id: string }[]
     assert.deepEqual(
       assets.map(asset => asset.id).sort(),
-      NEEDLE_ARTIFACTS.map(artifact => artifact.assetId).sort(),
+      [...NEEDLE_ARTIFACTS, ...NEEDLE_WASM_ARTIFACTS].map(artifact => artifact.assetId).sort(),
     )
-    for (const artifact of NEEDLE_ARTIFACTS) {
+    for (const artifact of [...NEEDLE_ARTIFACTS, ...NEEDLE_WASM_ARTIFACTS]) {
       const fromLock = assets.find(asset => asset.id === artifact.assetId) as
         | { bytes: number; sha256: string; url: string; fileName: string }
         | undefined
@@ -489,7 +490,7 @@ describe('MOD-01/MOD-19 — the lock records MEASURED artifacts, and says what i
   it('requires the platform it declares to be a platform it exercised', () => {
     const lock = readJson('models.lock.json')
     const platforms = at(lock, 'assetSets', 'needle3-native', 'platforms') as { os: string; arch: string }[]
-    assert.deepEqual(platforms.map(platform => `${platform.os}/${platform.arch}`), ['win32/x64'])
+    assert.deepEqual(platforms.map(platform => `${platform.os}/${platform.arch}`), ['win32/x64', 'darwin/arm64'])
   })
 
   it('ships PINNING.md, which records the measurement and the open questions', () => {

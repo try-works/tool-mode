@@ -81,6 +81,8 @@ import {
   resolveArtifacts,
   resolvedEngine,
   resolvedWeights,
+  resolvedWasmLoader,
+  resolvedWasmBinary,
   type Resolution,
 } from './resolve.ts'
 import {
@@ -294,10 +296,13 @@ function createNeedleProvider(context: ExtensionContextV1): ModelProviderV1 {
         ...request.system === undefined ? {} : { system: request.system },
         ...configuration.threads === undefined ? {} : { threads: configuration.threads },
       }
-      // Non-Windows hosts run the same Cactus model through the Cactus WASM engine
-      // when the operator supplies the loader and wasm binary (engine-wasm.ts).
-      if (process.platform !== 'win32' && configuration.wasmLoaderPath !== undefined && configuration.wasmPath !== undefined) {
-        return await invokeEngineWasm(engineRequest, { loaderPath: configuration.wasmLoaderPath, wasmPath: configuration.wasmPath }, signal)
+      // Non-Windows hosts run the same Cactus model through the Cactus WASM engine when
+      // the pinned Cactus loader + wasm binary were prepared (or configured directly).
+      const wasmResolution = await resolve()
+      const wasmLoaderPath = resolvedWasmLoader(wasmResolution)?.path ?? configuration.wasmLoaderPath
+      const wasmBinaryPath = resolvedWasmBinary(wasmResolution)?.path ?? configuration.wasmPath
+      if (process.platform !== 'win32' && wasmLoaderPath !== undefined && wasmBinaryPath !== undefined) {
+        return await invokeEngineWasm(engineRequest, { loaderPath: wasmLoaderPath, wasmPath: wasmBinaryPath }, signal)
       }
       return await invokeEngine(engineRequest, signal)
     } catch (error) {

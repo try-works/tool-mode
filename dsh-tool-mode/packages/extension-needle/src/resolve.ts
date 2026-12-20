@@ -22,6 +22,9 @@ import {
   NEEDLE_ARTIFACTS,
   NEEDLE_ENGINE_PIN,
   NEEDLE_WEIGHTS_PIN,
+  NEEDLE_WASM_ARTIFACTS,
+  NEEDLE_WASM_LOADER_PIN,
+  NEEDLE_WASM_BINARY_PIN,
   artifactById,
   type ArtifactPin,
 } from './artifacts.ts'
@@ -231,7 +234,40 @@ export async function resolveArtifacts(options: {
     }
   }
 
+  resolved.push(...await resolveOptionalWasm({
+    ...options.assets === undefined ? {} : { assets: options.assets },
+    ...options.hints === undefined ? {} : { hints: options.hints },
+    ...options.storageDirectory === undefined ? {} : { storageDirectory: options.storageDirectory },
+    env,
+  }))
   return { resolved, problems }
+}
+
+/** Resolve the optional Cactus WASM engine artifacts; a miss is not a problem. */
+/** Resolve the optional Cactus WASM engine artifacts; a miss is not a problem. */
+async function resolveOptionalWasm(options: {
+  readonly assets?: { get(assetId: string): { readonly path: string; readonly digest: string } | undefined }
+  readonly hints?: ResolutionHints
+  readonly storageDirectory?: string
+  readonly env: Readonly<Record<string, string | undefined>>
+}): Promise<ResolvedArtifact[]> {
+  const found: ResolvedArtifact[] = []
+  for (const pin of NEEDLE_WASM_ARTIFACTS) {
+    const candidates: string[] = []
+    const prepared = options.assets?.get(pin.assetId)
+    if (prepared !== undefined) candidates.push(prepared.path)
+    const configured = options.hints?.paths?.[pin.assetId]
+    if (configured !== undefined) candidates.push(configured)
+    if (options.hints?.directory !== undefined) candidates.push(join(options.hints.directory, pin.fileName))
+    if (options.storageDirectory !== undefined && options.storageDirectory.length > 0) {
+      candidates.push(join(options.storageDirectory, pin.fileName))
+    }
+    for (const candidate of candidates) {
+      const outcome = await verify(pin.assetId, candidate, 'configuration', [])
+      if (isResolved(outcome)) { found.push(outcome); break }
+    }
+  }
+  return found
 }
 
 /** Fetch one verified artifact out of a resolution. */
@@ -247,6 +283,16 @@ export function resolvedEngine(resolution: Resolution): ResolvedArtifact | undef
 /** The weights, when they verified. */
 export function resolvedWeights(resolution: Resolution): ResolvedArtifact | undefined {
   return resolvedById(resolution, NEEDLE_WEIGHTS_PIN.assetId)
+}
+
+/** The Cactus WASM loader, when it verified (optional non-Windows route). */
+export function resolvedWasmLoader(resolution: Resolution): ResolvedArtifact | undefined {
+  return resolvedById(resolution, NEEDLE_WASM_LOADER_PIN.assetId)
+}
+
+/** The Cactus WASM binary, when it verified (optional non-Windows route). */
+export function resolvedWasmBinary(resolution: Resolution): ResolvedArtifact | undefined {
+  return resolvedById(resolution, NEEDLE_WASM_BINARY_PIN.assetId)
 }
 
 /** Clear the in-process digest cache. Exported so a test can prove a changed file is
