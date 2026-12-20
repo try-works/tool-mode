@@ -20,6 +20,7 @@ your deployment.
 | `classify_nsfw` | Check an image for nudity or sexual content on device: per-region scores, an NSFW decision at a threshold, and the policy and quality used. | Moderator NSFW detection (declarative) (Extension) | Requires @try-works/extension-moderator-recipe to be installed and enabled |
 | `decision_batch` | R21 decision_batch: carry up to 100 bounded judgments (test/choose/score) in ONE call and return one ordered row per item with margin, scope, reliabi… | Laya decision family (Extension) | Requires @try-works/extension-laya to be installed and enabled |
 | `decision_choose` | Standard decision.choose: choose one of 2–16 options for a stated decision and return the chosen option as an INDEX plus a confidence bucket and reas… | Laya decision family (Extension) | Requires @try-works/extension-laya to be installed and enabled |
+| `decision_choose` | Choose one option from a bounded set for a stated decision with the Laya typed-decisions checkpoint via MLX (Apple silicon). | Laya decision (MLX, Apple silicon) (Extension) | Requires @try-works/extension-laya-mlx to be installed and enabled |
 | `decision_choose_jev` | Choose one of 2–16 options through the remote Jev (TypeSafe System One) typed-question API. | Remote Jev (Opt-in remote route) | Only when jev.enabled is true and a Jev API key is configured |
 | `decision_choose_local` | Choose one of the caller's options for a stated prompt, over the pinned Laya checkpoint, using the extension-local result shape (label + per-option p… | Laya decision family (Extension) | Requires @try-works/extension-laya to be installed and enabled |
 | `decision_combine` | Combine code-computed facts and model judgment probabilities through explicit first-match rules. | Host (Host tool) | Built into the host |
@@ -88,7 +89,7 @@ extension packages. Their descriptions and schemas are available through
 | [EmbeddingGemma 2 multimodal embeddings](../guides/install-extensions.md) | `@try-works/extension-embeddinggemma` | 0.1.2 | 7 | operator |
 | [Emo emoji suggestions (declarative)](../guides/install-extensions.md) | `@try-works/extension-emo-recipe` | 0.1.2 | 1 | operator |
 | [Laya decision family](../guides/install-extensions.md) | `@try-works/extension-laya` | 2.2.0 | 7 | operator |
-| [Laya decision (MLX, Apple silicon)](../guides/install-extensions.md) | `@try-works/extension-laya-mlx` | 0.1.0 | 1 | operator |
+| [Laya decision (MLX, Apple silicon)](../guides/install-extensions.md) | `@try-works/extension-laya-mlx` | 0.1.0 | 2 | operator |
 | [MiniLM text_embed](../guides/install-extensions.md) | `@try-works/extension-minilm-embed` | 1.0.0 | 0 | operator |
 | [MiniLM text_rerank](../guides/install-extensions.md) | `@try-works/extension-minilm-rerank` | 1.0.0 | 0 | operator |
 | [Cactus Mirage vision (describe, detect, OCR, forms)](../guides/install-extensions.md) | `@try-works/extension-mirage` | 0.1.2 | 4 | operator |

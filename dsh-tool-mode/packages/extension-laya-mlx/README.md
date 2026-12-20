@@ -14,3 +14,5 @@ Laya typed-decisions checkpoint (`cavi-ai/laya-MLX-8bit`).
   trustMargin), likely >=0.3, else tentative.
 - Verified on darwin-arm64 (Node 24.24.0): decision_test('I love this product', 'Is this
   statement positive?') -> verdict false, confidence likely, evidence yes 0.152 / no 0.848.
+
+- decision_choose smoke (darwin-arm64): decision 'Which is a fruit: banana, hammer or stone?', options [banana,hammer,stone] -> chosen 0 (banana), confidence tentative, margin 0.0919.

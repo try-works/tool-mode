@@ -49,12 +49,28 @@
       "description": "Test a binary predicate against supplied text with the Laya typed-decisions checkpoint via MLX (Apple silicon).",
       "inputSchema": "./schema/decision-test.input.json",
       "outputSchema": "./schema/decision-test.output.json"
+    },
+    {
+      "id": "laya-mlx-decision-choose",
+      "name": "decision_choose",
+      "contractId": "decision.choose",
+      "contractVersion": "1.0.0",
+      "description": "Choose one option from a bounded set for a stated decision with the Laya typed-decisions checkpoint via MLX (Apple silicon).",
+      "inputSchema": "./schema/decision-choose.input.json",
+      "outputSchema": "./schema/decision-choose.output.json"
     }
   ],
   "implementations": [
     {
       "id": "laya-mlx-decision-test",
       "contractId": "decision.test",
+      "contractVersion": "1.0.0",
+      "modelId": "laya-mlx",
+      "recipeVersion": "1.0.0"
+    },
+    {
+      "id": "laya-mlx-decision-choose",
+      "contractId": "decision.choose",
       "contractVersion": "1.0.0",
       "modelId": "laya-mlx",
       "recipeVersion": "1.0.0"
