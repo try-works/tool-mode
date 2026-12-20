@@ -1,0 +1,32 @@
+{
+  "id": "R25-capability-inputs",
+  "at": "2026-12-21",
+  "status": "PARTIAL (correctness evidence; fresh-solver adoption NOT_RUN)",
+  "why": "the plan-named fixtures (D:\\DEV\\dsh-temp\\english-16k.wav etc.) are not on this machine. The repo carries an in-repo fixture set with synthesized, recorded ground truth: tool-mode-internal/research/artifacts/adoption/capability-inputs (manifest.json, README.md).",
+  "fixtureSet": "verification/fixtures/decision-model/capability-inputs.expected.json",
+  "observed": [
+    {
+      "fixtureId": "audio-en-01",
+      "tool": "stt_transcribe (extension-desert-ant-voz 6.1.0, darwin-arm64)",
+      "observed": "The quick brown fox jumps over the lazy dog. This recording tests speech transcription accuracy",
+      "match": "exact after punctuation/case normalisation",
+      "coverage": {
+        "complete": true,
+        "transcribedSeconds": 6.22
+      },
+      "evidence": "research/plans/2026-12-20-macos-mlx-extension-paths.md (voz 6.1.0 round)"
+    },
+    {
+      "fixtureId": "image-en-circle-7",
+      "tool": "mirage-wasm-describe (Cactus WASM, darwin-arm64)",
+      "observed": "objects: text (top left), red circle (center, score 0.87); text: CIRCLE (0.757); scene background white, style graphic",
+      "match": "partial: circle and CIRCLE match; the digit 7 not read; crimson called red",
+      "evidence": "research/plans/2026-12-20-macos-mlx-extension-paths.md round 24"
+    }
+  ],
+  "adoption": {
+    "status": "NOT_RUN",
+    "reason": "the neutral adoption protocol needs a fresh solver whose catalog is the DSH host (model_tools receipts); the temp DSH 127.0.0.1:3099 is unreachable (HTTP 000)"
+  },
+  "note": "This is provider-level correctness against source-recorded ground truth, not the R25 fresh-solver adoption measurement. R25 stays BLOCKED for acceptance."
+}

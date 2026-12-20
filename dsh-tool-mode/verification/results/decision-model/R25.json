@@ -30,5 +30,12 @@
     "reviewer": "erik",
     "reviewedAt": "2026-12-20T22:58:02.683Z",
     "decision": "baseline-only"
+  },
+  "capabilityInputsEvidence": {
+    "at": "2026-12-21",
+    "expected": "verification/fixtures/decision-model/capability-inputs.expected.json",
+    "result": "verification/results/decision-model/speech-vision-capability-inputs-2026-12-21.json",
+    "status": "PARTIAL: correctness evidence (audio-en-01 exact; image-en-circle-7 partial); fresh-solver adoption NOT_RUN",
+    "note": "the plan-named D:\\DEV fixtures are not on this machine; these in-repo capability-inputs carry manifest-recorded ground truth"
   }
 }

@@ -1,0 +1,60 @@
+{
+  "fixtureSet": "capability-inputs (in-repo; the plan-named D:\\DEV\\... fixtures are not on this machine)",
+  "source": "tool-mode-internal/research/artifacts/adoption/capability-inputs/manifest.json",
+  "generatedAt": "2026-11-16T10:44:14.9244335Z",
+  "generator": "Windows SAPI / System.Drawing (synthetic; ground truth recorded at synthesis, not from model output)",
+  "blind": true,
+  "reviewedAt": "2026-12-20T23:50:00.000Z",
+  "reviewer": "recorded at fixture synthesis (manifest.json); surfaced by the agent 2026-12-21 at operator direction",
+  "basis": "capability-inputs README + manifest.json: every transcript and image is synthetic with a known ground truth",
+  "fixtures": [
+    {
+      "fixtureId": "audio-en-01",
+      "file": "audio/en-01.wav",
+      "assertions": {
+        "transcript": "The quick brown fox jumps over the lazy dog. This recording tests speech transcription accuracy."
+      }
+    },
+    {
+      "fixtureId": "audio-sv-01",
+      "file": "audio/sv-01.wav",
+      "assertions": {
+        "transcript": "Det här är en inspelning för att testa taligenkänning. Klockan är tolv och vädret är vackert."
+      }
+    },
+    {
+      "fixtureId": "audio-zh-01",
+      "file": "audio/zh-01.wav",
+      "assertions": {
+        "transcript": "这是一段用于测试语音识别的录音。今天天气很好，我们一起去公园散步。"
+      }
+    },
+    {
+      "fixtureId": "image-en-circle-7",
+      "file": "images/en-circle-7.png",
+      "assertions": {
+        "text": "CIRCLE 7",
+        "shape": "circle",
+        "colour": "Crimson"
+      }
+    },
+    {
+      "fixtureId": "image-en-hello-42",
+      "file": "images/en-hello-42.png",
+      "assertions": {
+        "text": "HELLO 42",
+        "shape": "rectangle",
+        "colour": "RoyalBlue"
+      }
+    },
+    {
+      "fixtureId": "image-en-triangle-3",
+      "file": "images/en-triangle-3.png",
+      "assertions": {
+        "text": "TRIANGLE 3",
+        "shape": "triangle",
+        "colour": "ForestGreen"
+      }
+    }
+  ]
+}
