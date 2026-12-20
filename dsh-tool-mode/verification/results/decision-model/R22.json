@@ -282,5 +282,6 @@
     ],
     "effectOnReplay": "none at trustMargin 0.54: both affected rows are tentative; confidence metrics unchanged",
     "status": "reported to the operator; fixtures unchanged pending a fresh review"
-  }
+  },
+  "correctionsProposal": "verification/results/decision-model/r22-corrections-proposal-2026-12-21.json (proposed; fixtures unchanged; simulated outcome at 0.54 unchanged)"
 }

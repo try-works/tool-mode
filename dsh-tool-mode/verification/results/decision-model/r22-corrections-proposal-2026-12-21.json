@@ -1,0 +1,83 @@
+{
+  "at": "2026-12-21",
+  "status": "proposed — not applied; needs operator confirmation (reviewed fixtures untouched)",
+  "changes": [
+    {
+      "id": "r22-heldout-04",
+      "field": "options",
+      "from": [
+        "3",
+        "9",
+        "4"
+      ],
+      "to": [
+        "banana",
+        "hammer",
+        "stone"
+      ]
+    },
+    {
+      "id": "r22-heldout-04",
+      "field": "probabilities/actualAnswer/correct",
+      "from": {
+        "probabilities": {
+          "3": 0.3816,
+          "4": 0.3515,
+          "9": 0.2669
+        },
+        "actualAnswer": "3",
+        "correct": false
+      },
+      "to": {
+        "probabilities": {
+          "banana": 0.4594,
+          "hammer": 0.3675,
+          "stone": 0.1731
+        },
+        "actualAnswer": "banana",
+        "correct": true
+      },
+      "note": "recaptured with laya-MLX after the prompt-consistent options"
+    },
+    {
+      "id": "r22-heldout-20",
+      "field": "draftExpectedAnswer/expectedAnswer",
+      "from": "no",
+      "to": "yes"
+    },
+    {
+      "id": "r22-heldout-20",
+      "field": "correct",
+      "from": false,
+      "to": true
+    },
+    {
+      "ids": [
+        "r22-dev-01",
+        "r22-dev-15",
+        "r22-dev-20",
+        "r22-heldout-01",
+        "r22-heldout-15",
+        "r22-heldout-20"
+      ],
+      "field": "draftLabelBasis",
+      "from": "unambiguous arithmetic",
+      "to": "patching-proposal: use a content-appropriate basis",
+      "note": "cosmetic"
+    }
+  ],
+  "simulatedOutcomeAtTrustMargin054": {
+    "status": "REPLAYED",
+    "tentativeContainsMustRecheck": false,
+    "toleranceExceeded": true,
+    "mustRecheckRows": 10,
+    "trustRows": 10,
+    "tentativeTrustRows": 6,
+    "allowedTrustInTentative": 2,
+    "confidentRows": 4,
+    "confidentCorrect": 4,
+    "confidentTotal": 4,
+    "confidentAccuracyCostOk": true
+  },
+  "simulationNote": "simulated in memory only (fixtures untouched): applying the two corrections leaves the 0.54 outcome unchanged"
+}
