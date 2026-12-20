@@ -1,7 +1,7 @@
 {
   "requirementId": "R22",
   "requirement": "R22 per-item margin/reliability",
-  "status": "REPLAYED (heldout, trustMargin 0.9, tolerance 0.2) — acceptance NOT met: toleranceExceeded true (8/10 trust rows tentative, allowed 2), confidentAccuracyCostOk false (1/2 confident correct); tentativeContainsMustRecheck true",
+  "status": "REPLAYED at trustMargin 0.54 (DEV-optimized, was 0.9) — acceptance still NOT met: tentativeContainsMustRecheck false (1 must-recheck confident), toleranceExceeded true (6/10 trust tentative, allowed 2), confidentCorrect 4/4 (accuracy cost ok)",
   "implemented": [
     "marginThreshold/reliability/abstainMargin in payloads+schemas; reliability only from reviewed trustMargin",
     "null answer forces abstained and clears reliability",
@@ -240,5 +240,36 @@
     ],
     "devRefit": "no trustMargin satisfies all three criteria (must-tent 10/10 => t>=0.5; at 0.5 confCorrect 6/7 and tentTrust 3 > 2)",
     "note": "heldout sweep is diagnostic only, not used to fit; no heldout threshold passes either"
+  },
+  "trustMarginReoptimization": {
+    "at": "2026-12-20T23:16:48.000Z",
+    "previous": 0.9,
+    "new": 0.54,
+    "objective": "minimize acceptance-criteria violations on the DEV state=prompt capture: v1 confident must-recheck + v2 max(0, tentativeTrust-2) + v3 confident trust rows wrong",
+    "devAtNew": {
+      "confidentTrust": 7,
+      "confidentCorrect": 6,
+      "tentativeTrust": 3,
+      "mustRecheckTentative": 10,
+      "v1": 0,
+      "v2": 1,
+      "v3": 1,
+      "violations": 2
+    },
+    "bestCandidates": "every t in (0.484, 0.593] gives the same DEV stats (V=2); chose 0.54, midpoint of the plateau; no DEV threshold gets V<2",
+    "heldoutAtNew": {
+      "status": "REPLAYED",
+      "tentativeContainsMustRecheck": false,
+      "toleranceExceeded": true,
+      "mustRecheckRows": 10,
+      "trustRows": 10,
+      "tentativeTrustRows": 6,
+      "allowedTrustInTentative": 2,
+      "confidentRows": 4,
+      "confidentCorrect": 4,
+      "confidentTotal": 4,
+      "confidentAccuracyCostOk": true
+    },
+    "note": "operator-directed re-optimization after 0.9 was shown non-optimal; ReviewedAt set to the application time 2026-12-20T23:16:48.000Z"
   }
 }
