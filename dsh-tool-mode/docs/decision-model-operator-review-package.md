@@ -6,6 +6,9 @@
 > BLOCKED — no expected files). Record: `verification/results/decision-model/operator-review-2026-12-20.json`.
 > Outcomes: the thresholds loader returns reviewed; the R22/R19 replays are still BLOCKED
 > (`R22_NO_CAPTURED_VECTORS` / `R19_NO_CAPTURED_VECTORS`); the gate is active at 0.9.
+> Follow-up 2026-12-21: R22 held-out replay was run with vectors captured from `cavi-ai/laya-MLX-8bit` on
+> macOS → REPLAYED, acceptance NOT met (toleranceExceeded true 8/10 vs 2; confidentAccuracyCostOk false 1/2).
+> A DEV-only refit found no trustMargin satisfying all three criteria. R19 task-shape replay is still BLOCKED.
 >
 
 State: 2026-11-23, host 0.7.6 is running. To review without editing files, open
