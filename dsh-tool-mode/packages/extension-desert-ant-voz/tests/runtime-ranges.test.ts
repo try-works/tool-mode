@@ -115,9 +115,9 @@ test('the voz range is the published line (the live defect is pinned)', () => {
     optionalDependencies: Record<string, string>
     version: string
   }
-  assert.equal(manifest.optionalDependencies['@desert-ant-labs/voz'], '^3.6.0')
+  assert.equal(manifest.optionalDependencies['@desert-ant-labs/voz'], '^6.1.0')
   assert.equal(manifest.version, '0.1.5')
   const snapshotVoz = snapshot.packages['@desert-ant-labs/voz']!.published
-  assert.ok(snapshotVoz.some(version => satisfies(version, '^3.6.0')), '^3.6.0 must resolve')
+  assert.ok(snapshotVoz.some(version => satisfies(version, '^6.1.0')), '^6.1.0 must resolve')
   assert.ok(!snapshotVoz.some(version => satisfies(version, '^1.0.0')), 'the old ^1.0.0 must NOT resolve (the regression is pinned)')
 })
