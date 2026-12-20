@@ -52,10 +52,13 @@ function reviewed(): TaskShapePatterns {
 }
 
 describe('R23 tier 1 — reviewed pattern loader', () => {
-  it('refuses the committed PROPOSED file and loads a reviewed copy', () => {
-    const refused = loadTaskShapePatterns(DEFAULT_TASK_SHAPE_PATTERNS_PATH)
-    assert.equal(refused.status, 'blocked')
-    if (refused.status === 'blocked') assert.equal(refused.code, 'PATTERNS_NOT_REVIEWED')
+  it('loads the committed REVIEWED file and a reviewed copy', () => {
+    const committed = loadTaskShapePatterns(DEFAULT_TASK_SHAPE_PATTERNS_PATH)
+    assert.equal(committed.status, 'loaded')
+    if (committed.status === 'loaded') {
+      assert.equal(committed.patterns.status, 'reviewed')
+      assert.equal(committed.patterns.reviewedAt, '2026-12-20T22:58:02.683Z')
+    }
     const loaded = loadTaskShapePatterns(tempReviewedPatterns())
     assert.equal(loaded.status, 'loaded')
     if (loaded.status === 'loaded') {
@@ -134,7 +137,7 @@ describe('tier-1 against the committed draft task-shape fixtures', () => {
         reviewStatus: string;
         rows: Array<{ id: string; prompt: string; expectedFamily: string | null }>;
       }
-      assert.equal(doc.reviewStatus, 'draft-unreviewed', 'the fixtures stay draft-unreviewed until a human reviews them')
+      assert.equal(doc.reviewStatus, 'reviewed', 'the fixtures were operator-reviewed')
       for (const row of doc.rows) {
         const decision = classifyTaskShape(row.prompt, patterns)
         assert.equal(decision.family, row.expectedFamily, split + ' ' + row.id + ' -> ' + JSON.stringify(decision))

@@ -1,7 +1,7 @@
 {
-  "version": 0,
-  "reviewedAt": null,
-  "status": "proposed",
+  "version": 1,
+  "reviewedAt": "2026-12-20T22:58:02.683Z",
+  "status": "reviewed",
   "rules": [
     {
       "id": "planning-tool-calls",

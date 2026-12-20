@@ -1,7 +1,7 @@
 {
   "requirementId": "R23",
   "requirement": "R23 three-tier router",
-  "status": "PARTIAL: implementation PASS (unit); tier-1 routes all 12 committed draft task-shape prompts with zero wrong routes (proposal measurement, not acceptance); acceptance BLOCKED (pattern file still PROPOSED, tier-2 E50a gate not run)",
+  "status": "pattern file operator-reviewed (erik, 2026-12-20T22:58:02.683Z, version 1); tier-1 routes all 12 committed prompts with zero wrong routes; tier-2 E50a gate NOT_RUN",
   "implemented": [
     "task-shape-patterns loader reviewed-only (refuses PROPOSED/null reviewedAt/version<1/bad regex)",
     "classifyTaskShape deterministic first-match with cue+negative and ambiguity abstention",
@@ -27,5 +27,9 @@
     "held-out acceptance re-run after the pattern file is reviewed and the host loads the reviewed config"
   ],
   "notes": "Implementation exists; no acceptance claim while the pattern file is proposed.",
-  "recordedAt": "2026-11-22"
+  "recordedAt": "2026-11-22",
+  "operatorReview": {
+    "reviewer": "erik",
+    "reviewedAt": "2026-12-20T22:58:02.683Z"
+  }
 }

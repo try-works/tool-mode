@@ -1,7 +1,7 @@
 {
   "requirementId": "R19",
   "requirement": "R19 margin-gated abstention",
-  "status": "BLOCKED (live acceptance): committed thresholds config is PROPOSED",
+  "status": "REVIEWED (operator erik, 2026-12-20T22:58:02.683Z): margins 0.9/0.9, coverageBudget 7. Replay BLOCKED (R19_NO_CAPTURED_VECTORS): reviewed task-shape rows carry no captured vectors; live acceptance NOT_RUN",
   "implemented": [
     "reviewed-threshold loader refuses proposed/unreviewed config with named codes",
     "marginGate/applyMarginGate/coverageBudgetFailure; gate applies only when reviewed",
@@ -17,5 +17,9 @@
     "green/m1d-r19-margin.log"
   ],
   "notes": "Operator must supply reviewed values + ReviewedAt; the real task-shape replay stays BLOCKED until the fixtures are reviewed and carry captured vectors.",
-  "recordedAt": "2026-11-22"
+  "recordedAt": "2026-11-22",
+  "operatorReview": {
+    "reviewer": "erik",
+    "reviewedAt": "2026-12-20T22:58:02.683Z"
+  }
 }

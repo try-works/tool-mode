@@ -19,8 +19,8 @@ test('the config directory ships with the host package', () => {
     status: string
     reviewedAt: string | null
   }
-  assert.equal(patterns.status, 'proposed', 'the committed pattern file stays proposed until operator review')
-  assert.equal(patterns.reviewedAt, null)
+  assert.equal(patterns.status, 'reviewed', 'the committed pattern file was operator-reviewed')
+  assert.notEqual(patterns.reviewedAt, null)
 })
 
 test('the package version is a publishable semver distinct from the prior release', () => {

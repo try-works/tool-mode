@@ -1,0 +1,59 @@
+{
+  "kind": "operator-review-applied",
+  "reviewer": "erik",
+  "reviewedAt": "2026-12-20T22:58:02.683Z",
+  "source": "review-form.html generated JSON pasted into chat (reviewer erik; trustMargin 0.9 confirmed in a follow-up message)",
+  "values": {
+    "abstainMargin": 0.9,
+    "trustMargin": 0.9,
+    "coverageBudget": 7,
+    "graduationThreshold": 0.9,
+    "minRuleVerifiedSamples": 100
+  },
+  "approvals": {
+    "r22": true,
+    "taskShape": true,
+    "r25": "baseline-only"
+  },
+  "applied": {
+    "packages/extension-laya/config/decision-thresholds.json": {
+      "status": "reviewed",
+      "abstainMargin": 0.9,
+      "trustMargin": 0.9,
+      "coverageBudget": 7
+    },
+    "packages/extension-laya/config/shadow-graduation.json": {
+      "status": "reviewed",
+      "graduationThreshold": 0.9
+    },
+    "packages/dsh-tool-mode/config/task-shape-patterns.json": {
+      "status": "reviewed",
+      "version": 1
+    },
+    "verification/fixtures/decision-model/r22/dev.json": {
+      "reviewStatus": "reviewed",
+      "blind": true
+    },
+    "verification/fixtures/decision-model/r22/heldout.json": {
+      "reviewStatus": "reviewed",
+      "blind": true
+    },
+    "verification/fixtures/decision-model/task-shape.dev.json": {
+      "reviewStatus": "reviewed",
+      "blind": true
+    },
+    "verification/fixtures/decision-model/task-shape.heldout.json": {
+      "reviewStatus": "reviewed",
+      "blind": true
+    }
+  },
+  "outcomes": {
+    "thresholdsLoader": "reviewed (abstainMargin 0.9, trustMargin 0.9, coverageBudget 7)",
+    "r22Replay": "BLOCKED R22_NO_CAPTURED_VECTORS (reviewed fixtures carry no captured probabilities/labels)",
+    "r19Replay": "BLOCKED R19_NO_CAPTURED_VECTORS (reviewed task-shape rows carry no captured probabilities/correctness)",
+    "r25": "baseline-only: no expected files authored; acceptance stays BLOCKED",
+    "devFitBasis": "dev only (verification/results/decision-model/r22-draft-replay-v2.json); heldout never used to fit",
+    "devFitCaveat": "dev replay: 7/20 correct; abstainMargin 0.9 abstains 19/20 rows (coverage 0.05), mustRecheckAnswered 0, lostCorrect 7; confidence is anti-correlated with correctness on this draft"
+  },
+  "note": "Operator review applied after the form script syntax fix (35607d7). Labels were not changed. Trust margin 0.9 was confirmed after the reviewer initially left it null."
+}

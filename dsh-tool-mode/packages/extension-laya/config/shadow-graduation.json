@@ -1,6 +1,6 @@
 {
-  "graduationThreshold": null,
-  "graduationThresholdReviewedAt": null,
+  "graduationThreshold": 0.9,
+  "graduationThresholdReviewedAt": "2026-12-20T22:58:02.683Z",
   "minRuleVerifiedSamples": 100,
-  "status": "proposed"
+  "status": "reviewed"
 }

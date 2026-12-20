@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "status": "draft-unreviewed",
+  "status": "reviewed",
   "set": "task-shape.dev",
   "source": "docs/decision-model-implementation-plan.md (R19/R23 fallback families, M0) and 2026-11-22-decision-model-requirements.md (R19/R20/R23 task classes)",
   "split": "development: used only to fit/choose the tier-1/tier-2 threshold and to review coverage; never acceptance.",
-  "reviewStatus": "draft-unreviewed",
+  "reviewStatus": "reviewed",
   "rows": [
     {
       "id": "ts-dev-01",
@@ -66,5 +66,8 @@
       },
       "reviewStatus": "draft-unreviewed"
     }
-  ]
+  ],
+  "reviewedAt": "2026-12-20T22:58:02.683Z",
+  "reviewer": "erik",
+  "blind": true
 }

@@ -1,7 +1,7 @@
 {
   "requirementId": "R22",
   "requirement": "R22 per-item margin/reliability",
-  "status": "BLOCKED (acceptance): fixtures draft-unreviewed and the bundled base checkpoint is near chance on the draft replay",
+  "status": "REVIEWED fixtures (operator erik, 2026-12-20T22:58:02.683Z, blind:true); replay BLOCKED (R22_NO_CAPTURED_VECTORS): reviewed rows carry no captured probabilities/labels",
   "implemented": [
     "marginThreshold/reliability/abstainMargin in payloads+schemas; reliability only from reviewed trustMargin",
     "null answer forces abstained and clears reliability",
@@ -28,5 +28,9 @@
     "restart to load extension 2.2.0 and the typed-decisions assets, then recapture live",
     "operator review of fixtures/thresholds remains (65% is still not a reliable trust gate)"
   ],
-  "recordedAt": "2026-11-22"
+  "recordedAt": "2026-11-22",
+  "operatorReview": {
+    "reviewer": "erik",
+    "reviewedAt": "2026-12-20T22:58:02.683Z"
+  }
 }

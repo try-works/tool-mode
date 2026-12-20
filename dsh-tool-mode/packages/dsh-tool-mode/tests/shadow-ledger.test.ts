@@ -213,17 +213,19 @@ describe('per-band graduation', () => {
     assert.throws(() => graduationForBand(rows, 'bogus:in-scope', reviewed), /band/i)
   })
 
-  it('the committed PROPOSED threshold config BLOCKS graduation with a named code (no default)', () => {
+  it('loads the committed REVIEWED threshold config (0.9) and graduates only at that accuracy', () => {
     const committed = loadShadowGraduationThresholds(COMMITTED_GRADUATION)
-    assert.equal(committed.status, 'blocked')
-    assert.equal(committed.code, 'SHADOW_GRADUATION_NOT_REVIEWED')
-    assert.doesNotMatch(JSON.stringify(committed), /"graduationThreshold":\s*0\./)
+    assert.equal(committed.status, 'reviewed')
+    if (committed.status === 'reviewed') assert.equal(committed.thresholds.graduationThreshold, 0.9)
 
     const eligibleRows = withRows('language:in-scope', 200, 200)
-    const blocked = graduationForBand(eligibleRows, 'language:in-scope', committed)
-    assert.equal(blocked.status, 'BLOCKED')
-    assert.equal(blocked.code, 'SHADOW_GRADUATION_NOT_REVIEWED')
-    assert.equal(blocked.ruleVerifiedSamples, 200, 'evidence is reported but no graduation claim is made')
+    const graduated = graduationForBand(eligibleRows, 'language:in-scope', committed)
+    assert.equal(graduated.status, 'GRADUATED')
+
+    const below = withRows('language:in-scope', 200, 170)
+    const shadow = graduationForBand(below, 'language:in-scope', committed)
+    assert.equal(shadow.status, 'SHADOW')
+    assert.equal(shadow.code, 'SHADOW_BELOW_THRESHOLD')
   })
 
   it('an unreadable, unreviewed or invalid threshold config is BLOCKED, never a default', () => {

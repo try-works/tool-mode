@@ -25,7 +25,7 @@ test('the package version matches the manifest version (one release identity)', 
 test('the reviewed-thresholds config ships in the package', () => {
   assert.ok(pkg.files.includes('config'), 'config/ must be listed in files or the loader can never read a shipped threshold file')
   const thresholds = readFileSync(join(ROOT, 'config', 'decision-thresholds.json'), 'utf8')
-  assert.match(thresholds, /"status"\s*:\s*"proposed"/, 'the committed file stays proposed until operator review')
+  assert.match(thresholds, /"status"\s*:\s*"reviewed"/, 'the committed file is operator-reviewed')
 })
 
 test('every manifest tool carries a version and the local decision contracts are 2.1.0', () => {

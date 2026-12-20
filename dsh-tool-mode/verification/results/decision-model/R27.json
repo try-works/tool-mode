@@ -1,7 +1,7 @@
 {
   "requirementId": "R27",
   "requirement": "R27 shadow warm-up + graduation",
-  "status": "PARTIAL: served-path withholding + caller-reported ledger writer + rule-verified machine-check channel PASS (unit/integration); live fresh-install probe NOT_RUN; graduation thresholds remain proposed pending human review",
+  "status": "graduationThreshold reviewed 0.9 (operator erik, 2026-12-20T22:58:02.683Z); live fresh-install probe NOT_RUN",
   "implemented": [
     "shadow ledger fixed taxonomy, bounded 2000, scope key, corrupt=disabled",
     "shadow graduation: reviewed threshold only, rule-verified denominator, >=100 + threshold, per-band",
@@ -36,5 +36,9 @@
     "correlate a live solver answer with a machine-checked artifact outcome (the channel exists; no live run recorded)",
     "human review/sign-off of config/shadow-graduation.json (graduationThreshold + graduationThresholdReviewedAt), then re-measure and regenerate verification"
   ],
-  "recordedAt": "2026-11-22"
+  "recordedAt": "2026-11-22",
+  "operatorReview": {
+    "reviewer": "erik",
+    "reviewedAt": "2026-12-20T22:58:02.683Z"
+  }
 }

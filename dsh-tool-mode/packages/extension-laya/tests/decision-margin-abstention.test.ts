@@ -115,18 +115,22 @@ function extensionContext(): ExtensionContextV1 {
 }
 
 describe('R19 — the margin gate is blocked without a reviewed threshold', () => {
-  it('refuses the committed PROPOSED config with a named error (never a default)', async () => {
-    // Guard: this task must NOT mark the committed config reviewed.
+  it('loads the committed REVIEWED config and exposes the operator-reviewed values', async () => {
+    // Operator review 2026-12-20T22:58:02.683Z (reviewer: erik): abstainMargin 0.9,
+    // trustMargin 0.9, coverageBudget 7.
     const committed = JSON.parse(readFileSync(COMMITTED_CONFIG, 'utf8')) as Record<string, unknown>
-    assert.equal(committed['status'], 'proposed')
-    assert.equal(committed['abstainMarginReviewedAt'], null)
+    assert.equal(committed['status'], 'reviewed')
+    assert.equal(committed['abstainMargin'], 0.9)
+    assert.equal(committed['abstainMarginReviewedAt'], '2026-12-20T22:58:02.683Z')
+    assert.equal(committed['trustMargin'], 0.9)
+    assert.equal(committed['coverageBudget'], 7)
 
     const load = await loader()
     const outcome = load(COMMITTED_CONFIG)
-    assert.equal(outcome.status, 'blocked')
-    assert.equal(outcome.code, 'THRESHOLDS_NOT_REVIEWED')
-    assert.match(String(outcome.message), /proposed|reviewed/i)
-    assert.equal(outcome.thresholds, undefined, 'a blocked gate must not carry invented thresholds')
+    assert.equal(outcome.status, 'reviewed')
+    assert.equal(outcome.thresholds?.abstainMargin, 0.9)
+    assert.equal(outcome.thresholds?.trustMargin, 0.9)
+    assert.equal(outcome.thresholds?.coverageBudget, 7)
   })
 
   it('requires provenance: a reviewed status with a null ReviewedAt is refused', async () => {
@@ -230,7 +234,7 @@ describe('R19 — the margin gate is blocked without a reviewed threshold', () =
     assert.equal(within.ok, true)
   })
 
-  it('exposes the gate status BLOCKED on the provider inspection (no silent ungated answer)', async () => {
+  it('exposes the REVIEWED gate on the provider inspection', async () => {
     const instance = await activateExtension(extension as unknown as ToolModeExtensionV1, extensionContext())
     try {
       const provider = await instance.createProvider({ modelId: 'laya', configuration: {} })
@@ -238,8 +242,8 @@ describe('R19 — the margin gate is blocked without a reviewed threshold', () =
         readonly features?: readonly string[]
         readonly reason?: string
       }
-      assert.ok((inspection.features ?? []).includes('margin-gate-blocked'), 'features must expose the blocked gate')
-      assert.match(String(inspection.reason), /R19 margin gate BLOCKED/)
+      assert.ok((inspection.features ?? []).includes('margin-gate-reviewed'), 'features must expose the reviewed gate')
+      assert.match(String(inspection.reason), /R19 margin gate reviewed/)
     } finally {
       await instance.dispose('shutdown')
     }
@@ -311,16 +315,17 @@ describe('R22 — per-item marginThreshold/reliability and the blocked replay ha
     assert.equal(boundary.reliability, 'confident')
   })
 
-  it('never guesses reliability while the committed config is PROPOSED (null, gate blocked)', async () => {
+  it('applies the reviewed trustMargin to reliability for the committed config', async () => {
     const load = await loader()
     const outcome = load(COMMITTED_CONFIG)
-    assert.equal(outcome.status, 'blocked')
-    assert.equal(outcome.code, 'THRESHOLDS_NOT_REVIEWED')
+    assert.equal(outcome.status, 'reviewed')
+    assert.equal(outcome.thresholds?.trustMargin, 0.9)
     const payload = buildLocalDecisionPayload({
       kind: 'test', answer: 'yes', probabilities: { yes: 0.90, no: 0.10 }, abstained: false,
+      trustMargin: outcome.thresholds?.trustMargin,
     })
-    assert.equal(payload.reliability, null, 'no reviewed trustMargin means no reliability claim')
-    assert.equal(payload.marginThreshold, null)
+    assert.equal(payload.reliability, 'tentative', 'a 0.8 margin is below the reviewed trustMargin 0.9')
+    assert.equal(payload.marginThreshold, 0.9)
   })
 
   it('the three local schemas declare nullable marginThreshold and reliability and accept both payload shapes', () => {
@@ -360,19 +365,19 @@ describe('R22 — per-item marginThreshold/reliability and the blocked replay ha
     }
   })
 
-  it('the committed R22 replay is BLOCKED with a named reason, never a pass claim', async () => {
+  it('the reviewed committed R22 replay is BLOCKED on missing captured vectors, never a pass claim', async () => {
     const dev = JSON.parse(readFileSync(join(R22_DIR, 'dev.json'), 'utf8')) as Record<string, unknown>
     const heldout = JSON.parse(readFileSync(join(R22_DIR, 'heldout.json'), 'utf8')) as Record<string, unknown>
-    assert.equal(dev['reviewStatus'], 'draft-unreviewed', 'this task must leave the fixtures draft-unreviewed')
-    assert.equal(heldout['reviewStatus'], 'draft-unreviewed')
-    assert.equal(dev['reviewedAt'], undefined)
-    assert.equal(heldout['reviewedAt'], undefined)
+    assert.equal(dev['reviewStatus'], 'reviewed')
+    assert.equal(heldout['reviewStatus'], 'reviewed')
+    assert.equal(dev['reviewer'], 'erik')
+    assert.equal(heldout['blind'], true)
 
     const evaluate = await replayEvaluator()
-    const outcome = evaluate(dev, heldout, 0.10, 0.2)
+    const outcome = evaluate(dev, heldout, 0.9, 0.2)
     assert.equal(outcome.status, 'BLOCKED')
-    assert.equal(outcome.code, 'R22_FIXTURES_NOT_REVIEWED')
-    assert.match(String(outcome.reason), /draft-unreviewed|reviewedAt|operator-reviewed/i)
+    assert.equal(outcome.code, 'R22_NO_CAPTURED_VECTORS')
+    assert.match(String(outcome.reason), /captured/i)
     assert.notEqual(outcome.status, 'REPLAYED')
   })
 
@@ -510,19 +515,17 @@ describe('R19 replay — coverageBudget wired to reviewed, blind fixtures', () =
     blind: true, reviewer: 'synthetic-operator', rows,
   })
 
-  it('BLOCKS the committed task-shape fixtures with a named reason (draft-unreviewed, no blind record)', async () => {
+  it('the reviewed committed task-shape fixtures are BLOCKED on missing captured vectors', async () => {
     const dev = JSON.parse(readFileSync(join(TASK_FAMILY_DIR, 'task-shape.dev.json'), 'utf8')) as Record<string, unknown>
     const heldout = JSON.parse(readFileSync(join(TASK_FAMILY_DIR, 'task-shape.heldout.json'), 'utf8')) as Record<string, unknown>
-    assert.equal(dev['reviewStatus'], 'draft-unreviewed', 'this task must leave the fixtures draft-unreviewed')
-    assert.equal(heldout['reviewStatus'], 'draft-unreviewed')
-    assert.equal(dev['reviewedAt'], undefined)
-    assert.equal(dev['blind'], undefined)
+    assert.equal(dev['reviewStatus'], 'reviewed')
+    assert.equal(heldout['reviewStatus'], 'reviewed')
+    assert.equal(dev['blind'], true)
 
     const evaluate = await replay19()
-    const outcome = evaluate(dev, heldout, 0.10, 2)
+    const outcome = evaluate(dev, heldout, 0.9, 7)
     assert.equal(outcome.status, 'BLOCKED')
-    assert.equal(outcome.code, 'R19_FIXTURES_NOT_REVIEWED')
-    assert.match(String(outcome.reason), /draft-unreviewed|reviewedAt|blind|reviewer/i)
+    assert.equal(outcome.code, 'R19_NO_CAPTURED_VECTORS')
     assert.notEqual(outcome.status, 'REPLAYED')
   })
 

@@ -1,8 +1,8 @@
 {
-  "abstainMargin": null,
-  "abstainMarginReviewedAt": null,
-  "trustMargin": null,
-  "trustMarginReviewedAt": null,
-  "coverageBudget": null,
-  "status": "proposed"
+  "abstainMargin": 0.9,
+  "abstainMarginReviewedAt": "2026-12-20T22:58:02.683Z",
+  "trustMargin": 0.9,
+  "trustMarginReviewedAt": "2026-12-20T22:58:02.683Z",
+  "coverageBudget": 7,
+  "status": "reviewed"
 }

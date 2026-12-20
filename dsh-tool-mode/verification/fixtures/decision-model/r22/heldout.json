@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "status": "draft-unreviewed",
+  "status": "reviewed",
   "set": "r22.heldout",
   "source": "2026-11-22-decision-model-requirements.md R22; docs/decision-model-implementation-plan.md R22/M0",
   "split": "held-out: acceptance only after the dev-fitted threshold and labels are frozen; never used to tune.",
-  "reviewStatus": "draft-unreviewed",
+  "reviewStatus": "reviewed",
   "rows": [
     {
       "id": "r22-heldout-01",
@@ -313,5 +313,8 @@
     }
   ],
   "draftRevision": 2,
-  "draftRevisionNote": "Structural repair: out-of-scope arithmetic rows replaced with bounded lexical/factual judgments; score-level descriptions separated so the model can distinguish them. Still draft-unreviewed; no labels fitted to model outputs."
+  "draftRevisionNote": "Structural repair: out-of-scope arithmetic rows replaced with bounded lexical/factual judgments; score-level descriptions separated so the model can distinguish them. Still draft-unreviewed; no labels fitted to model outputs.",
+  "reviewedAt": "2026-12-20T22:58:02.683Z",
+  "reviewer": "erik",
+  "blind": true
 }

@@ -1,5 +1,13 @@
 # Decision-model operator review package (R18–R27)
 
+> **APPLIED 2026-12-20** — operator `erik`, reviewedAt `2026-12-20T22:58:02.683Z`:
+> abstainMargin 0.9, trustMargin 0.9, coverageBudget 7; graduationThreshold 0.9; R22 and
+> task-shape fixtures approved (`blind: true`); R25 baseline-only (acceptance stays
+> BLOCKED — no expected files). Record: `verification/results/decision-model/operator-review-2026-12-20.json`.
+> Outcomes: the thresholds loader returns reviewed; the R22/R19 replays are still BLOCKED
+> (`R22_NO_CAPTURED_VECTORS` / `R19_NO_CAPTURED_VECTORS`); the gate is active at 0.9.
+>
+
 State: 2026-11-23, host 0.7.6 is running. To review without editing files, open
 `verification/results/decision-model/review-form.html`, fill it, and paste the generated
 JSON into chat. A row-by-row extraction of every draft fixture is in
