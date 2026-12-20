@@ -70,6 +70,21 @@ when the package is installed, its assets are ready, and it is enabled.
 | Harness Vision | `@try-works/harness-vision` | `describe_image` |
 | Harness Text Tools | `@try-works/tool-mode-harness-text` | `text_title` |
 
+## macOS (darwin-arm64) verification
+
+Verified with a real provider-level call on Apple silicon (Node 24.24.0) on 2026-12-20;
+a model is listed only where a call succeeded.
+
+- LiteRT WASM: Shapes, Emo, Moderator, Ear, Redact
+- ONNX Runtime: Clear, Uhm, MiniLM text_embed / text_rerank, EmbeddingGemma 2 (text, image, audio)
+- Cactus WASM: Mirage, Needle 3 (tool calling via cactus.wasm)
+- npm packages: Tongue; Voz (after upgrading `@desert-ant-labs/voz` to 6.1.0)
+
+Not verified on macOS: Laya (its pinned split ONNX export is not distributed), the
+declarative harness recipes (need a live LLM), Harness Vision and Harness Text Tools.
+
+See tool-mode-internal `research/plans/2026-12-20-macos-mlx-extension-paths.md` for the
+commands and observed results.
 ## Catalog details
 
 ### Align
