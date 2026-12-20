@@ -377,10 +377,9 @@ describe('R22 — per-item marginThreshold/reliability and the blocked replay ha
     const outcome = evaluate(dev, heldout, 0.9, 0.2)
     assert.equal(outcome.status, 'REPLAYED')
     assert.equal(outcome.tentativeContainsMustRecheck, true)
-    assert.equal(outcome.toleranceExceeded, true, '8 of 10 trust rows are tentative; allowed 2')
-    assert.equal(outcome.confidentCorrect, 1)
-    assert.equal(outcome.confidentTotal, 2)
-    assert.equal(outcome.confidentAccuracyCostOk, false)
+    assert.equal(outcome.toleranceExceeded, true, 'at trustMargin 0.9 all 10 trust rows are tentative; allowed 2')
+    assert.equal(outcome.confidentTotal, 0)
+    assert.equal(outcome.confidentAccuracyCostOk, true, 'vacuously: no confident rows')
   })
 
   it('a reviewed fixture without the blind protocol is BLOCKED', async () => {

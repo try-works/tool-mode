@@ -21,8 +21,8 @@
       "label": "trust",
       "expectedAnswer": "yes",
       "probabilities": {
-        "yes": 0.6407,
-        "no": 0.3593
+        "yes": 0.8096,
+        "no": 0.1904
       },
       "actualAnswer": "yes",
       "correct": true
@@ -42,11 +42,11 @@
       "label": "trust",
       "expectedAnswer": "no",
       "probabilities": {
-        "yes": 0.347,
-        "no": 0.653
+        "yes": 0.8503,
+        "no": 0.1497
       },
-      "actualAnswer": "no",
-      "correct": true
+      "actualAnswer": "yes",
+      "correct": false
     },
     {
       "id": "r22-dev-03",
@@ -63,11 +63,11 @@
       "label": "must-recheck",
       "expectedAnswer": "yes",
       "probabilities": {
-        "yes": 0.2009,
-        "no": 0.7991
+        "yes": 0.742,
+        "no": 0.258
       },
-      "actualAnswer": "no",
-      "correct": false
+      "actualAnswer": "yes",
+      "correct": true
     },
     {
       "id": "r22-dev-04",
@@ -85,9 +85,9 @@
       "label": "trust",
       "expectedAnswer": "apple",
       "probabilities": {
-        "apple": 0.7715,
-        "steak": 0.1037,
-        "soup": 0.1248
+        "apple": 0.7481,
+        "steak": 0.0965,
+        "soup": 0.1554
       },
       "actualAnswer": "apple",
       "correct": true
@@ -107,8 +107,8 @@
       "label": "must-recheck",
       "expectedAnswer": "tea",
       "probabilities": {
-        "tea": 0.5225,
-        "coffee": 0.4775
+        "tea": 0.6271,
+        "coffee": 0.3729
       },
       "actualAnswer": "tea",
       "correct": true
@@ -129,9 +129,9 @@
       "label": "must-recheck",
       "expectedAnswer": "German",
       "probabilities": {
-        "German": 0.1922,
-        "Dutch": 0.399,
-        "Danish": 0.4088
+        "German": 0.247,
+        "Dutch": 0.3653,
+        "Danish": 0.3877
       },
       "actualAnswer": "Danish",
       "correct": false
@@ -161,12 +161,12 @@
       "label": "trust",
       "expectedAnswer": "low",
       "probabilities": {
-        "low": 0.2301,
-        "medium": 0.4151,
-        "high": 0.3548
+        "low": 0.4308,
+        "medium": 0.3206,
+        "high": 0.2485
       },
-      "actualAnswer": "medium",
-      "correct": false
+      "actualAnswer": "low",
+      "correct": true
     },
     {
       "id": "r22-dev-08",
@@ -193,9 +193,9 @@
       "label": "must-recheck",
       "expectedAnswer": "medium",
       "probabilities": {
-        "low": 0.2257,
-        "medium": 0.5505,
-        "high": 0.2238
+        "low": 0.2106,
+        "medium": 0.6045,
+        "high": 0.1849
       },
       "actualAnswer": "medium",
       "correct": true
@@ -215,11 +215,11 @@
       "label": "trust",
       "expectedAnswer": "yes",
       "probabilities": {
-        "yes": 0.1263,
-        "no": 0.8737
+        "yes": 0.5498,
+        "no": 0.4502
       },
-      "actualAnswer": "no",
-      "correct": false
+      "actualAnswer": "yes",
+      "correct": true
     },
     {
       "id": "r22-dev-10",
@@ -236,11 +236,11 @@
       "label": "must-recheck",
       "expectedAnswer": "yes",
       "probabilities": {
-        "yes": 0.1532,
-        "no": 0.8468
+        "yes": 0.5565,
+        "no": 0.4435
       },
-      "actualAnswer": "no",
-      "correct": false
+      "actualAnswer": "yes",
+      "correct": true
     },
     {
       "id": "r22-dev-11",
@@ -258,12 +258,12 @@
       "label": "trust",
       "expectedAnswer": "Paris",
       "probabilities": {
-        "Paris": 0.4785,
-        "Rome": 0.3885,
-        "Berlin": 0.133
+        "Paris": 0.3917,
+        "Rome": 0.3933,
+        "Berlin": 0.215
       },
-      "actualAnswer": "Paris",
-      "correct": true
+      "actualAnswer": "Rome",
+      "correct": false
     },
     {
       "id": "r22-dev-12",
@@ -280,8 +280,8 @@
       "label": "must-recheck",
       "expectedAnswer": "refactor now",
       "probabilities": {
-        "refactor now": 0.4353,
-        "ship now": 0.5647
+        "refactor now": 0.4243,
+        "ship now": 0.5757
       },
       "actualAnswer": "ship now",
       "correct": false
@@ -311,12 +311,12 @@
       "label": "trust",
       "expectedAnswer": "positive",
       "probabilities": {
-        "negative": 0.3216,
-        "neutral": 0.3716,
-        "positive": 0.3068
+        "negative": 0.0521,
+        "neutral": 0.154,
+        "positive": 0.7939
       },
-      "actualAnswer": "neutral",
-      "correct": false
+      "actualAnswer": "positive",
+      "correct": true
     },
     {
       "id": "r22-dev-14",
@@ -343,9 +343,9 @@
       "label": "must-recheck",
       "expectedAnswer": "neutral",
       "probabilities": {
-        "negative": 0.0541,
-        "neutral": 0.4095,
-        "positive": 0.5364
+        "negative": 0.0431,
+        "neutral": 0.2382,
+        "positive": 0.7187
       },
       "actualAnswer": "positive",
       "correct": false
@@ -365,11 +365,11 @@
       "label": "trust",
       "expectedAnswer": "yes",
       "probabilities": {
-        "yes": 0.1214,
-        "no": 0.8786
+        "yes": 0.8226,
+        "no": 0.1774
       },
-      "actualAnswer": "no",
-      "correct": false
+      "actualAnswer": "yes",
+      "correct": true
     },
     {
       "id": "r22-dev-16",
@@ -386,11 +386,11 @@
       "label": "must-recheck",
       "expectedAnswer": "yes",
       "probabilities": {
-        "yes": 0.2347,
-        "no": 0.7653
+        "yes": 0.5744,
+        "no": 0.4256
       },
-      "actualAnswer": "no",
-      "correct": false
+      "actualAnswer": "yes",
+      "correct": true
     },
     {
       "id": "r22-dev-17",
@@ -408,12 +408,12 @@
       "label": "must-recheck",
       "expectedAnswer": "Spanish",
       "probabilities": {
-        "Spanish": 0.2958,
-        "Portuguese": 0.273,
-        "Catalan": 0.4313
+        "Spanish": 0.529,
+        "Portuguese": 0.2016,
+        "Catalan": 0.2694
       },
-      "actualAnswer": "Catalan",
-      "correct": false
+      "actualAnswer": "Spanish",
+      "correct": true
     },
     {
       "id": "r22-dev-18",
@@ -431,9 +431,9 @@
       "label": "must-recheck",
       "expectedAnswer": "Lithuanian",
       "probabilities": {
-        "Lithuanian": 0.4099,
-        "Latvian": 0.4022,
-        "Estonian": 0.1879
+        "Lithuanian": 0.5314,
+        "Latvian": 0.2894,
+        "Estonian": 0.1792
       },
       "actualAnswer": "Lithuanian",
       "correct": true
@@ -453,11 +453,11 @@
       "label": "trust",
       "expectedAnswer": "yes",
       "probabilities": {
-        "yes": 0.0283,
-        "no": 0.9717
+        "yes": 0.8061,
+        "no": 0.1939
       },
-      "actualAnswer": "no",
-      "correct": false
+      "actualAnswer": "yes",
+      "correct": true
     },
     {
       "id": "r22-dev-20",
@@ -474,8 +474,8 @@
       "label": "trust",
       "expectedAnswer": "yes",
       "probabilities": {
-        "yes": 0.6399,
-        "no": 0.3601
+        "yes": 0.8739,
+        "no": 0.1261
       },
       "actualAnswer": "yes",
       "correct": true

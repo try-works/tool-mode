@@ -1,0 +1,464 @@
+{
+  "dev.json": [
+    {
+      "id": "r22-dev-01",
+      "kind": "binary",
+      "probabilities": {
+        "yes": 0.8096,
+        "no": 0.1904
+      },
+      "answer": "yes",
+      "expected": "yes",
+      "correct": true
+    },
+    {
+      "id": "r22-dev-02",
+      "kind": "binary",
+      "probabilities": {
+        "yes": 0.8503,
+        "no": 0.1497
+      },
+      "answer": "yes",
+      "expected": "no",
+      "correct": false
+    },
+    {
+      "id": "r22-dev-03",
+      "kind": "binary",
+      "probabilities": {
+        "yes": 0.742,
+        "no": 0.258
+      },
+      "answer": "yes",
+      "expected": "yes",
+      "correct": true
+    },
+    {
+      "id": "r22-dev-04",
+      "kind": "choose",
+      "probabilities": {
+        "apple": 0.7481,
+        "steak": 0.0965,
+        "soup": 0.1554
+      },
+      "answer": "apple",
+      "expected": "apple",
+      "correct": true
+    },
+    {
+      "id": "r22-dev-05",
+      "kind": "choose",
+      "probabilities": {
+        "tea": 0.6271,
+        "coffee": 0.3729
+      },
+      "answer": "tea",
+      "expected": "tea",
+      "correct": true
+    },
+    {
+      "id": "r22-dev-06",
+      "kind": "choose",
+      "probabilities": {
+        "German": 0.247,
+        "Dutch": 0.3653,
+        "Danish": 0.3877
+      },
+      "answer": "Danish",
+      "expected": "German",
+      "correct": false
+    },
+    {
+      "id": "r22-dev-07",
+      "kind": "score",
+      "probabilities": {
+        "low": 0.4308,
+        "medium": 0.3206,
+        "high": 0.2485
+      },
+      "answer": "low",
+      "expected": "low",
+      "correct": true
+    },
+    {
+      "id": "r22-dev-08",
+      "kind": "score",
+      "probabilities": {
+        "low": 0.2106,
+        "medium": 0.6045,
+        "high": 0.1849
+      },
+      "answer": "medium",
+      "expected": "medium",
+      "correct": true
+    },
+    {
+      "id": "r22-dev-09",
+      "kind": "binary",
+      "probabilities": {
+        "yes": 0.5498,
+        "no": 0.4502
+      },
+      "answer": "yes",
+      "expected": "yes",
+      "correct": true
+    },
+    {
+      "id": "r22-dev-10",
+      "kind": "binary",
+      "probabilities": {
+        "yes": 0.5565,
+        "no": 0.4435
+      },
+      "answer": "yes",
+      "expected": "yes",
+      "correct": true
+    },
+    {
+      "id": "r22-dev-11",
+      "kind": "choose",
+      "probabilities": {
+        "Paris": 0.3917,
+        "Rome": 0.3933,
+        "Berlin": 0.215
+      },
+      "answer": "Rome",
+      "expected": "Paris",
+      "correct": false
+    },
+    {
+      "id": "r22-dev-12",
+      "kind": "choose",
+      "probabilities": {
+        "refactor now": 0.4243,
+        "ship now": 0.5757
+      },
+      "answer": "ship now",
+      "expected": "refactor now",
+      "correct": false
+    },
+    {
+      "id": "r22-dev-13",
+      "kind": "score",
+      "probabilities": {
+        "negative": 0.0521,
+        "neutral": 0.154,
+        "positive": 0.7939
+      },
+      "answer": "positive",
+      "expected": "positive",
+      "correct": true
+    },
+    {
+      "id": "r22-dev-14",
+      "kind": "score",
+      "probabilities": {
+        "negative": 0.0431,
+        "neutral": 0.2382,
+        "positive": 0.7187
+      },
+      "answer": "positive",
+      "expected": "neutral",
+      "correct": false
+    },
+    {
+      "id": "r22-dev-15",
+      "kind": "binary",
+      "probabilities": {
+        "yes": 0.8226,
+        "no": 0.1774
+      },
+      "answer": "yes",
+      "expected": "yes",
+      "correct": true
+    },
+    {
+      "id": "r22-dev-16",
+      "kind": "binary",
+      "probabilities": {
+        "yes": 0.5744,
+        "no": 0.4256
+      },
+      "answer": "yes",
+      "expected": "yes",
+      "correct": true
+    },
+    {
+      "id": "r22-dev-17",
+      "kind": "choose",
+      "probabilities": {
+        "Spanish": 0.529,
+        "Portuguese": 0.2016,
+        "Catalan": 0.2694
+      },
+      "answer": "Spanish",
+      "expected": "Spanish",
+      "correct": true
+    },
+    {
+      "id": "r22-dev-18",
+      "kind": "choose",
+      "probabilities": {
+        "Lithuanian": 0.5314,
+        "Latvian": 0.2894,
+        "Estonian": 0.1792
+      },
+      "answer": "Lithuanian",
+      "expected": "Lithuanian",
+      "correct": true
+    },
+    {
+      "id": "r22-dev-19",
+      "kind": "binary",
+      "probabilities": {
+        "yes": 0.8061,
+        "no": 0.1939
+      },
+      "answer": "yes",
+      "expected": "yes",
+      "correct": true
+    },
+    {
+      "id": "r22-dev-20",
+      "kind": "binary",
+      "probabilities": {
+        "yes": 0.8739,
+        "no": 0.1261
+      },
+      "answer": "yes",
+      "expected": "yes",
+      "correct": true
+    }
+  ],
+  "heldout.json": [
+    {
+      "id": "r22-heldout-01",
+      "kind": "binary",
+      "probabilities": {
+        "yes": 0.8901,
+        "no": 0.1099
+      },
+      "answer": "yes",
+      "expected": "yes",
+      "correct": true
+    },
+    {
+      "id": "r22-heldout-02",
+      "kind": "binary",
+      "probabilities": {
+        "yes": 0.6088,
+        "no": 0.3912
+      },
+      "answer": "yes",
+      "expected": "no",
+      "correct": false
+    },
+    {
+      "id": "r22-heldout-03",
+      "kind": "binary",
+      "probabilities": {
+        "yes": 0.627,
+        "no": 0.373
+      },
+      "answer": "yes",
+      "expected": "yes",
+      "correct": true
+    },
+    {
+      "id": "r22-heldout-04",
+      "kind": "choose",
+      "probabilities": {
+        "3": 0.3816,
+        "9": 0.2669,
+        "4": 0.3515
+      },
+      "answer": "3",
+      "expected": "banana",
+      "correct": false
+    },
+    {
+      "id": "r22-heldout-05",
+      "kind": "choose",
+      "probabilities": {
+        "Send it now": 0.5383,
+        "Whenever you can": 0.4617
+      },
+      "answer": "Send it now",
+      "expected": "Whenever you can",
+      "correct": false
+    },
+    {
+      "id": "r22-heldout-06",
+      "kind": "choose",
+      "probabilities": {
+        "Czech": 0.3559,
+        "Slovak": 0.3653,
+        "Polish": 0.2789
+      },
+      "answer": "Slovak",
+      "expected": "Czech",
+      "correct": false
+    },
+    {
+      "id": "r22-heldout-07",
+      "kind": "score",
+      "probabilities": {
+        "low": 0.13,
+        "medium": 0.2938,
+        "high": 0.5762
+      },
+      "answer": "high",
+      "expected": "high",
+      "correct": true
+    },
+    {
+      "id": "r22-heldout-08",
+      "kind": "score",
+      "probabilities": {
+        "low": 0.2378,
+        "medium": 0.6198,
+        "high": 0.1424
+      },
+      "answer": "medium",
+      "expected": "medium",
+      "correct": true
+    },
+    {
+      "id": "r22-heldout-09",
+      "kind": "binary",
+      "probabilities": {
+        "yes": 0.8451,
+        "no": 0.1549
+      },
+      "answer": "yes",
+      "expected": "yes",
+      "correct": true
+    },
+    {
+      "id": "r22-heldout-10",
+      "kind": "binary",
+      "probabilities": {
+        "yes": 0.5468,
+        "no": 0.4532
+      },
+      "answer": "yes",
+      "expected": "yes",
+      "correct": true
+    },
+    {
+      "id": "r22-heldout-11",
+      "kind": "choose",
+      "probabilities": {
+        "Tokyo": 0.3674,
+        "Kyoto": 0.3179,
+        "Osaka": 0.3147
+      },
+      "answer": "Tokyo",
+      "expected": "Tokyo",
+      "correct": true
+    },
+    {
+      "id": "r22-heldout-12",
+      "kind": "choose",
+      "probabilities": {
+        "keep the current design": 0.8328,
+        "redesign": 0.1672
+      },
+      "answer": "keep the current design",
+      "expected": "keep the current design",
+      "correct": true
+    },
+    {
+      "id": "r22-heldout-13",
+      "kind": "score",
+      "probabilities": {
+        "negative": 0.9241,
+        "neutral": 0.0372,
+        "positive": 0.0387
+      },
+      "answer": "negative",
+      "expected": "negative",
+      "correct": true
+    },
+    {
+      "id": "r22-heldout-14",
+      "kind": "score",
+      "probabilities": {
+        "negative": 0.0511,
+        "neutral": 0.3073,
+        "positive": 0.6416
+      },
+      "answer": "positive",
+      "expected": "neutral",
+      "correct": false
+    },
+    {
+      "id": "r22-heldout-15",
+      "kind": "binary",
+      "probabilities": {
+        "yes": 0.8333,
+        "no": 0.1667
+      },
+      "answer": "yes",
+      "expected": "yes",
+      "correct": true
+    },
+    {
+      "id": "r22-heldout-16",
+      "kind": "binary",
+      "probabilities": {
+        "yes": 0.5823,
+        "no": 0.4177
+      },
+      "answer": "yes",
+      "expected": "yes",
+      "correct": true
+    },
+    {
+      "id": "r22-heldout-17",
+      "kind": "choose",
+      "probabilities": {
+        "Estonian": 0.4641,
+        "Finnish": 0.3474,
+        "Hungarian": 0.1885
+      },
+      "answer": "Estonian",
+      "expected": "Estonian",
+      "correct": true
+    },
+    {
+      "id": "r22-heldout-18",
+      "kind": "choose",
+      "probabilities": {
+        "Lithuanian": 0.5184,
+        "Latvian": 0.3021,
+        "Estonian": 0.1796
+      },
+      "answer": "Lithuanian",
+      "expected": "Lithuanian",
+      "correct": true
+    },
+    {
+      "id": "r22-heldout-19",
+      "kind": "binary",
+      "probabilities": {
+        "yes": 0.5598,
+        "no": 0.4402
+      },
+      "answer": "yes",
+      "expected": "yes",
+      "correct": true
+    },
+    {
+      "id": "r22-heldout-20",
+      "kind": "binary",
+      "probabilities": {
+        "yes": 0.5726,
+        "no": 0.4274
+      },
+      "answer": "yes",
+      "expected": "no",
+      "correct": false
+    }
+  ]
+}
