@@ -36,11 +36,6 @@
           "os": "win32",
           "arch": "x64",
           "accelerator": "cpu"
-        },
-        {
-          "os": "darwin",
-          "arch": "arm64",
-          "accelerator": "cpu"
         }
       ]
     }
