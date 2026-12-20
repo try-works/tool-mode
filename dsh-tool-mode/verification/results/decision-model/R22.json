@@ -271,5 +271,16 @@
       "confidentAccuracyCostOk": true
     },
     "note": "operator-directed re-optimization after 0.9 was shown non-optimal; ReviewedAt set to the application time 2026-12-20T23:16:48.000Z"
+  },
+  "reviewDefects": {
+    "at": "2026-12-21",
+    "report": "verification/results/decision-model/r22-review-defects-2026-12-21.json",
+    "rows": [
+      "r22-heldout-04 options are [3,9,4] for a banana/hammer/stone prompt",
+      "r22-heldout-20 expectedAnswer no for \"Is sad a negative word?\" (truth yes)",
+      "stale draftLabelBasis \"unambiguous arithmetic\" on 5-6 rows"
+    ],
+    "effectOnReplay": "none at trustMargin 0.54: both affected rows are tentative; confidence metrics unchanged",
+    "status": "reported to the operator; fixtures unchanged pending a fresh review"
   }
 }

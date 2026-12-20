@@ -1,0 +1,45 @@
+{
+  "foundAt": "2026-12-21",
+  "scope": "r22 fixtures after the operator review / trustMargin 0.54 replay",
+  "items": [
+    {
+      "id": "r22-heldout-04",
+      "issue": "options [\"3\",\"9\",\"4\"] do not match the prompt (banana, hammer, stone); expectedAnswer banana is not one of the options",
+      "likely": "corrupted in the original M0 fixture commit (d4e6373), before the operator review",
+      "effect": "the row's probabilities were captured over meaningless numbered options; the row is tentative at 0.54 so metrics unaffected",
+      "proposed": "options = [\"banana\",\"hammer\",\"stone\"]; recapture this row"
+    },
+    {
+      "id": "r22-heldout-20",
+      "issue": "prompt 'Is \"sad\" a negative word?' has draftExpectedAnswer \"no\"; the truthful answer is yes",
+      "likely": "data-entry error; its draftLabelBasis also says 'unambiguous arithmetic'",
+      "effect": "we recorded correct=false for a model answer of yes; the row is tentative at 0.54 so metrics unaffected",
+      "proposed": "draftExpectedAnswer = \"yes\"; fix basis; recapture correctness"
+    },
+    {
+      "ids": [
+        "r22-dev-01",
+        "r22-dev-15",
+        "r22-dev-20",
+        "r22-heldout-01",
+        "r22-heldout-15"
+      ],
+      "issue": "draftLabelBasis says 'unambiguous arithmetic' for non-arithmetic lexicon questions",
+      "likely": "stale basis after the draft revision",
+      "effect": "cosmetic (basis only)"
+    },
+    {
+      "ids": [
+        "r22-dev-01",
+        "r22-dev-15",
+        "r22-dev-20",
+        "r22-heldout-01",
+        "r22-heldout-15",
+        "r22-heldout-20"
+      ],
+      "issue": "draftLabelBasis is stale",
+      "note": "included in the previous item list; see above"
+    }
+  ],
+  "note": "The operator approved these fixtures as reviewed (2026-12-20T22:58:02.683Z) before the defects were found. The defects do not change the 0.54 replay outcome (tentative rows in question); fixing them would need a fresh operator review. No fixture bytes were changed by this report."
+}
