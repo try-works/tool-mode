@@ -20,7 +20,7 @@
       "id": "minilm-l6",
       "assetSet": "minilm-l6-onnx",
       "assetLock": "./models.lock.json",
-      "platforms": [{ "os": "win32", "arch": "x64", "accelerator": "cpu" }]
+      "platforms": [{ "os": "win32", "arch": "x64", "accelerator": "cpu" }, { "os": "darwin", "arch": "arm64", "accelerator": "cpu" }]
     }
   ],
   "tools": [],
