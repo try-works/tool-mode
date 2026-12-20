@@ -71,6 +71,21 @@ export interface AuthoringSurfaceDeps {
     readonly verifiedBy: string
     readonly scopeKey: string
   }) => void
+  /** R27: a RULE-VERIFIED shadow outcome computed from the R26 synthesized-rule invariant (never a caller boolean). */
+  readonly recordRuleVerifiedOutcome: (input: {
+    readonly band: string
+    readonly prediction: string
+    readonly workspaceKey: string
+    readonly rootSessionId: string
+    readonly input: unknown
+    readonly output: unknown
+    readonly outputSchema: unknown
+    readonly inputSchema?: unknown
+    readonly perItem?: boolean
+    readonly validate: (schema: unknown, value: unknown) => boolean
+  }) => { readonly recorded: true; readonly band: string; readonly rule: string; readonly verifiedOutcome: boolean }
+  /** R27: the host's JSON-Schema validator injected into the invariant check. */
+  readonly validateSchema: (schema: unknown, value: unknown) => boolean
   /** R27: the ONLY shadow outcome channel — a caller-reported row; no machine check exists. */
   readonly recordShadowOutcome: (input: {
     readonly band: string
@@ -378,6 +393,8 @@ export function registerAuthoringTools(deps: AuthoringSurfaceDeps): void {
   const evidenceFor = deps.evidenceFor
   const recordVerification = deps.recordVerification
   const recordShadowOutcome = deps.recordShadowOutcome
+  const recordRuleVerifiedOutcome = deps.recordRuleVerifiedOutcome
+  const validateSchema = deps.validateSchema
   const recordArtifactFailure = deps.recordArtifactFailure
   /** Accept either the stored name or workflow_<name>; stored name wins. */
   const getWorkflowByEitherName = (key: string, context: BuiltScopeContext['context']) => {
@@ -411,7 +428,7 @@ ctx.tools.register(defineTool({
     action: {
       type: 'string',
       required: true,
-      enum: ['save', 'clone', 'list', 'get', 'delete', 'run', 'promote', 'demote', 'record-verification', 'record-shadow-outcome'],
+      enum: ['save', 'clone', 'list', 'get', 'delete', 'run', 'promote', 'demote', 'record-verification', 'record-shadow-outcome', 'record-rule-verified-outcome'],
       description: 'save: create or update (bumps the version). clone: copy to a new name. list/get/delete/run: by name or id. delete is scope-exact and reports deletedScopes/remainingScopes; a wrong-kind name POINTS at its own tool. promote/demote: move the artifact between scopes.',
     },
     name: { type: 'string', description: 'Workflow name (lowercase kebab/snake, 2-64 chars) or its id.' },
@@ -440,7 +457,11 @@ ctx.tools.register(defineTool({
     prediction: { type: 'string', description: 'record-shadow-outcome only: the shadow prediction text.' },
     /** R27 record-shadow-outcome: the caller-reported truth. */
     verifiedOutcome: { type: 'boolean', description: 'record-shadow-outcome only: the caller-reported verified outcome.' },
-    outcomeKind: { type: 'string', enum: ['caller-reported'], description: 'record-shadow-outcome only: only caller-reported is accepted; rule-verified has no machine-check channel.' },
+    outcomeKind: { type: 'string', enum: ['caller-reported'], description: 'record-shadow-outcome only: only caller-reported is accepted; use record-rule-verified-outcome for the machine-checked channel.' },
+    /** R27 record-rule-verified-outcome: the artifact output the R26 synthesized-rule invariant checks. */
+    artifactOutput: { type: 'json', description: 'record-rule-verified-outcome only: the artifact output the R26 invariant machine-checks.' },
+    /** R27 record-rule-verified-outcome: the declared output JSON Schema that selects the R26 invariant. */
+    outputSchema: { type: 'json', description: 'record-rule-verified-outcome only: the artifact declared output JSON Schema.' },
     all: { type: 'boolean', description: 'list only: include shadowed rows as well as the winners.' },
     limit: { type: 'number', description: 'list only: page size (default 20, max 100).' },
     cursor: { type: 'string', description: 'list only: nextCursor from a previous page.' },
@@ -724,7 +745,31 @@ ctx.tools.register(defineTool({
       })
       return { recorded: true, callerReported: true, band: recorded.band, scopeKey: scope.rootSessionId } as never
     }
-    throw new Error('unknown action "' + String(action) + '"; expected save, clone, list, get, delete, run, promote, demote, record-verification or record-shadow-outcome')
+    if (action === 'record-rule-verified-outcome') {
+      const band = typeof request['band'] === 'string' ? request['band'] : ''
+      const prediction = typeof request['prediction'] === 'string' ? request['prediction'] : ''
+      const artifactOutput = request['artifactOutput']
+      const outputSchema = request['outputSchema']
+      if (typeof outputSchema !== 'object' || outputSchema === null || Array.isArray(outputSchema)) {
+        throw new Error('record-rule-verified-outcome needs outputSchema (the artifact declared output JSON Schema)')
+      }
+      if (scope.rootSessionId === undefined) {
+        throw new Error('record-rule-verified-outcome requires a caller session scope')
+      }
+      const recorded = recordRuleVerifiedOutcome({
+        band, prediction,
+        workspaceKey: scope.workspaceKey,
+        rootSessionId: scope.rootSessionId,
+        input: request['input'],
+        output: artifactOutput,
+        outputSchema,
+        ...(request['inputSchema'] === undefined ? {} : { inputSchema: request['inputSchema'] }),
+        ...(request['perItem'] === true ? { perItem: true } : {}),
+        validate: validateSchema,
+      })
+      return { recorded: true, ruleVerified: true, band: recorded.band, rule: recorded.rule, verifiedOutcome: recorded.verifiedOutcome, scopeKey: scope.rootSessionId } as never
+    }
+    throw new Error('unknown action "' + String(action) + '"; expected save, clone, list, get, delete, run, promote, demote, record-verification, record-shadow-outcome or record-rule-verified-outcome')
   },
 }))
 
@@ -741,7 +786,7 @@ ctx.tools.register(defineTool({
     action: {
       type: 'string',
       required: true,
-      enum: ['define', 'clone', 'from-run', 'list', 'get', 'delete', 'promote', 'demote', 'record-verification', 'record-shadow-outcome'],
+      enum: ['define', 'clone', 'from-run', 'list', 'get', 'delete', 'promote', 'demote', 'record-verification', 'record-shadow-outcome', 'record-rule-verified-outcome'],
       description: 'define: create/update and register. clone: copy to a new name. from-run: scaffold a tool from a captured successful run. list/get/delete: by name or id. delete is scope-exact and reports deletedScopes/remainingScopes; a wrong-kind name POINTS at its own tool. promote/demote: move between scopes.',
     },
     name: { type: 'string', description: 'The authored tool name: agent_ followed by lowercase letters, digits or underscores.' },
@@ -791,7 +836,11 @@ ctx.tools.register(defineTool({
     prediction: { type: 'string', description: 'record-shadow-outcome only: the shadow prediction text.' },
     /** R27 record-shadow-outcome: the caller-reported truth. */
     verifiedOutcome: { type: 'boolean', description: 'record-shadow-outcome only: the caller-reported verified outcome.' },
-    outcomeKind: { type: 'string', enum: ['caller-reported'], description: 'record-shadow-outcome only: only caller-reported is accepted; rule-verified has no machine-check channel.' },
+    outcomeKind: { type: 'string', enum: ['caller-reported'], description: 'record-shadow-outcome only: only caller-reported is accepted; use record-rule-verified-outcome for the machine-checked channel.' },
+    /** R27 record-rule-verified-outcome: the artifact output the R26 synthesized-rule invariant checks. */
+    artifactOutput: { type: 'json', description: 'record-rule-verified-outcome only: the artifact output the R26 invariant machine-checks.' },
+    /** R27 record-rule-verified-outcome: the declared output JSON Schema that selects the R26 invariant. */
+    outputSchema: { type: 'json', description: 'record-rule-verified-outcome only: the artifact declared output JSON Schema.' },
     all: { type: 'boolean', description: 'list only: include shadowed rows as well as the winners.' },
     limit: { type: 'number', description: 'list only: page size (default 20, max 100).' },
     cursor: { type: 'string', description: 'list only: nextCursor from a previous page.' },
@@ -1145,7 +1194,31 @@ ctx.tools.register(defineTool({
       })
       return { recorded: true, callerReported: true, band: recorded.band, scopeKey: scope.rootSessionId } as never
     }
-    throw new Error('unknown action "' + String(action) + '"; expected define, clone, from-run, list, get, delete, promote, demote, record-verification or record-shadow-outcome')
+    if (action === 'record-rule-verified-outcome') {
+      const band = typeof request['band'] === 'string' ? request['band'] : ''
+      const prediction = typeof request['prediction'] === 'string' ? request['prediction'] : ''
+      const artifactOutput = request['artifactOutput']
+      const outputSchema = request['outputSchema']
+      if (typeof outputSchema !== 'object' || outputSchema === null || Array.isArray(outputSchema)) {
+        throw new Error('record-rule-verified-outcome needs outputSchema (the artifact declared output JSON Schema)')
+      }
+      if (scope.rootSessionId === undefined) {
+        throw new Error('record-rule-verified-outcome requires a caller session scope')
+      }
+      const recorded = recordRuleVerifiedOutcome({
+        band, prediction,
+        workspaceKey: scope.workspaceKey,
+        rootSessionId: scope.rootSessionId,
+        input: request['input'],
+        output: artifactOutput,
+        outputSchema,
+        ...(request['inputSchema'] === undefined ? {} : { inputSchema: request['inputSchema'] }),
+        ...(request['perItem'] === true ? { perItem: true } : {}),
+        validate: validateSchema,
+      })
+      return { recorded: true, ruleVerified: true, band: recorded.band, rule: recorded.rule, verifiedOutcome: recorded.verifiedOutcome, scopeKey: scope.rootSessionId } as never
+    }
+    throw new Error('unknown action "' + String(action) + '"; expected define, clone, from-run, list, get, delete, promote, demote, record-verification, record-shadow-outcome or record-rule-verified-outcome')
   },
 }))
 }

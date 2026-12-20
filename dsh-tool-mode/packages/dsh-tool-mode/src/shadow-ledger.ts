@@ -16,6 +16,14 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
+import {
+  INVARIANT_SHAPES,
+  resolveInvariant,
+  type ArtifactShapeDeclaration,
+  type InvariantSchemaValidator,
+  type InvariantShapeName,
+} from './artifact-invariant.js'
+
 /** The fixed R23 task families. */
 export const SHADOW_FAMILIES = ['language', 'extraction', 'rerank', 'embedding', 'transcription', 'vision', 'judgment', 'planning'] as const
 export type ShadowFamily = (typeof SHADOW_FAMILIES)[number]
@@ -41,6 +49,8 @@ export interface ShadowRow {
   readonly at: string
   readonly verifiedOutcome: boolean
   readonly outcomeKind: ShadowOutcomeKind
+  /** The R26 synthesized-rule invariant that produced a rule-verified outcome (audit). */
+  readonly invariant?: InvariantShapeName | undefined
 }
 
 /** The persisted ledger document. */
@@ -54,7 +64,7 @@ export type ShadowRowInput = Omit<ShadowRow, 'shadow'>
 
 /** Named refusals from the caller-reported writer (never a silent overwrite). */
 export class ShadowLedgerWriteError extends Error {
-  readonly code: 'SHADOW_LEDGER_CORRUPT' | 'SHADOW_RULE_VERIFIED_REFUSED' | 'SHADOW_OUTCOME_INVALID'
+  readonly code: 'SHADOW_LEDGER_CORRUPT' | 'SHADOW_RULE_VERIFIED_REFUSED' | 'SHADOW_OUTCOME_INVALID' | 'SHADOW_RULE_UNVERIFIED'
   constructor(code: ShadowLedgerWriteError['code'], message: string) {
     super(message)
     this.name = 'ShadowLedgerWriteError'
@@ -126,6 +136,8 @@ function validRow(value: unknown): value is ShadowRow {
     && typeof row['at'] === 'string' && row['at'].length > 0
     && typeof row['verifiedOutcome'] === 'boolean'
     && (row['outcomeKind'] === 'rule-verified' || row['outcomeKind'] === 'caller-reported')
+    && (row['invariant'] === undefined
+      || (typeof row['invariant'] === 'string' && (INVARIANT_SHAPES as readonly string[]).includes(row['invariant'])))
 }
 
 /**
@@ -154,6 +166,7 @@ export function appendShadowRow(document: ShadowLedgerDocument, input: ShadowRow
     at,
     verifiedOutcome: input.verifiedOutcome,
     outcomeKind: input.outcomeKind,
+    ...(input.invariant === undefined ? {} : { invariant: input.invariant }),
   }
   return { version: SHADOW_LEDGER_VERSION, rows: [...document.rows, row].slice(-MAX_SHADOW_ROWS) }
 }
@@ -253,4 +266,82 @@ export function recordCallerReportedOutcome(input: CallerReportedOutcomeInput): 
   })
   saveShadowLedger(input.path, next)
   return { recorded: true, band: input.band, rows: next.rows.length }
+}
+
+/**
+ * R27: a RULE-VERIFIED shadow outcome, produced by running the R26 synthesized-rule registry.
+ *
+ * The verified outcome is COMPUTED here from `resolveInvariant(shape).check({input,output,validate})`;
+ * the caller cannot supply a boolean. With no resolvable invariant there is no machine check and
+ * the write is refused with SHADOW_RULE_UNVERIFIED (the caller-reported channel remains labelled
+ * and can never graduate a band). A machine check supersedes earlier caller-reported marks for the
+ * same band + prediction. A corrupt ledger is refused without overwriting its bytes.
+ */
+export interface RuleVerifiedOutcomeInput {
+  readonly path: string
+  readonly band: string
+  readonly prediction: string
+  readonly shape: ArtifactShapeDeclaration
+  readonly input: unknown
+  readonly output: unknown
+  readonly validate: InvariantSchemaValidator
+  readonly at?: string | undefined
+}
+
+export interface RuleVerifiedOutcomeResult {
+  readonly recorded: true
+  readonly band: string
+  readonly rows: number
+  readonly rule: InvariantShapeName
+  readonly verifiedOutcome: boolean
+}
+
+/**
+ * Record a RULE-VERIFIED shadow outcome by running the machine check; never trust a caller boolean.
+ * @param input - path, band, prediction, the artifact's declared shape, the (input, output) pair and the host validator.
+ * @returns the recorded band, row count, the invariant that ran and the outcome the check computed.
+ */
+export function recordRuleVerifiedOutcome(input: RuleVerifiedOutcomeInput): RuleVerifiedOutcomeResult {
+  if (typeof input.path !== 'string' || input.path.length === 0) {
+    throw new ShadowLedgerWriteError('SHADOW_OUTCOME_INVALID', 'a rule-verified outcome requires a ledger path')
+  }
+  if (typeof input.band !== 'string' || !isShadowBand(input.band)) {
+    throw new ShadowLedgerWriteError('SHADOW_OUTCOME_INVALID', 'unknown band ' + JSON.stringify(input.band))
+  }
+  if (typeof input.prediction !== 'string' || input.prediction.length === 0) {
+    throw new ShadowLedgerWriteError('SHADOW_OUTCOME_INVALID', 'prediction must be a non-empty string')
+  }
+  const invariant = resolveInvariant(input.shape)
+  if (invariant === undefined) {
+    throw new ShadowLedgerWriteError(
+      'SHADOW_RULE_UNVERIFIED',
+      'no R26 synthesized-rule invariant resolves for this artifact shape, so there is no machine check; use the caller-reported channel instead',
+    )
+  }
+  const verifiedOutcome = invariant.check({ input: input.input, output: input.output, validate: input.validate })
+  let document: ShadowLedgerDocument
+  if (existsSync(input.path)) {
+    const loaded = loadShadowLedger(input.path)
+    if (loaded.status !== 'enabled') {
+      throw new ShadowLedgerWriteError(
+        'SHADOW_LEDGER_CORRUPT',
+        'the shadow ledger is corrupt and is never overwritten: ' + loaded.reason,
+      )
+    }
+    document = loaded.document
+  } else {
+    document = { version: SHADOW_LEDGER_VERSION, rows: [] }
+  }
+  // Machine truth supersedes an earlier caller-reported mark for the same band + prediction.
+  const priorRows = document.rows.filter(row => !(row.outcomeKind === 'caller-reported' && row.band === input.band && row.prediction === input.prediction))
+  const next = appendShadowRow({ version: SHADOW_LEDGER_VERSION, rows: priorRows }, {
+    band: input.band,
+    prediction: input.prediction,
+    verifiedOutcome,
+    outcomeKind: 'rule-verified',
+    invariant: invariant.id,
+    at: input.at ?? new Date().toISOString(),
+  })
+  saveShadowLedger(input.path, next)
+  return { recorded: true, band: input.band, rows: next.rows.length, rule: invariant.id, verifiedOutcome }
 }

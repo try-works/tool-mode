@@ -1,21 +1,25 @@
 {
   "requirementId": "R27",
   "requirement": "R27 shadow warm-up + graduation",
-  "status": "PARTIAL: served-path withholding + caller-reported ledger writer PASS (unit/integration); rule-verified outcome channel and live probe NOT_RUN",
+  "status": "PARTIAL: served-path withholding + caller-reported ledger writer + rule-verified machine-check channel PASS (unit/integration); live fresh-install probe NOT_RUN; graduation thresholds remain proposed pending human review",
   "implemented": [
     "shadow ledger fixed taxonomy, bounded 2000, scope key, corrupt=disabled",
     "shadow graduation: reviewed threshold only, rule-verified denominator, >=100 + threshold, per-band",
     "router shadow hooks",
     "local contracts 2.1.0 optional shadow; host wrapper withholds answer for enabled/ungraduated bands with declared-schema guard",
     "mounted-host integration test (canned provider)",
-    "record-shadow-outcome action writes CALLER-REPORTED rows per scope; refuses rule-verified claims; corrupt ledger refused"
+    "record-shadow-outcome action writes CALLER-REPORTED rows per scope; refuses rule-verified claims; corrupt ledger refused",
+    "rule-verified shadow outcome channel: recordRuleVerifiedOutcome computes verifiedOutcome by running the R26 synthesized-rule invariant over the declared shape and (input, output); no caller boolean is accepted",
+    "rule-verified channel refuses SHADOW_RULE_UNVERIFIED when no invariant resolves, refuses a corrupt ledger without overwriting, supersedes a caller-reported mark for the same band + prediction, and records the invariant id on the row (audit)",
+    "record-rule-verified-outcome action on tool_mode_tools / tool_mode_workflows: host validates with Ajv and runs the invariant; an injected machine check (test) proves 100 rule-verified rows reach the graduation floor while caller-reported rows stay outside the denominator"
   ],
   "tests": [
     "tests/shadow-ledger.test.ts",
     "tests/task-router-tier2.test.ts",
     "tests/shadow-routing.test.ts",
     "tests/shadow-decision-integration.test.ts",
-    "tests/shadow-outcome-action.test.ts"
+    "tests/shadow-outcome-action.test.ts",
+    "tests/shadow-rule-verified.test.ts"
   ],
   "evidence": [
     "red/m5-r27-shadow.log",
@@ -23,11 +27,14 @@
     "red/m5-r27-contract.log",
     "red/m5-r27-served.log",
     "red/m5-r27-outcome.log",
-    "green/m5-r24-r27-focused.log"
+    "green/m5-r24-r27-focused.log",
+    "red/r27-rule-verified.log (red: recordRuleVerifiedOutcome absent)",
+    "green/r27-rule-verified.log (27 pass: rule-verified channel + action + ledger)"
   ],
   "remaining": [
-    "rule-verified outcome machine-check/correlation channel (caller-reported cannot graduate)",
-    "live fresh-install shadow probe measuring per-band accuracy and asserting no served answer changed"
+    "live fresh-install shadow probe measuring per-band accuracy and asserting no served answer changed",
+    "correlate a live solver answer with a machine-checked artifact outcome (the channel exists; no live run recorded)",
+    "human review/sign-off of config/shadow-graduation.json (graduationThreshold + graduationThresholdReviewedAt), then re-measure and regenerate verification"
   ],
   "recordedAt": "2026-11-22"
 }

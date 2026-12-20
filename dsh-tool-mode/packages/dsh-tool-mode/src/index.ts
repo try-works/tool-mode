@@ -56,7 +56,8 @@ import { loadTaskShapePatterns, type TaskShapeFamily, type TaskShapePatterns } f
 import { routeTaskShape, toolForTaskFamily } from './task-router.ts'
 import { buildOnDeviceCapabilityIndex, type OnDeviceCatalogModel } from './on-device-surface.ts'
 import { bandFromDecision, declaresShadow, shadowDecisionResult, shadowGraduationFor } from './shadow-routing.ts'
-import { recordCallerReportedOutcome, shadowLedgerPath } from './shadow-ledger.ts'
+import { recordCallerReportedOutcome, recordRuleVerifiedOutcome, shadowLedgerPath } from './shadow-ledger.ts'
+import { Ajv } from 'ajv'
 import { compactInputSignature } from './input-shape.ts'
 import { registerRuntimeTools } from './runtime-surface.ts'
 import { createModelToolsControl } from './discovery-surface.ts'
@@ -4980,6 +4981,36 @@ export async function apply(ctx: Context, config: Config = {}): Promise<void> {
           verifiedOutcome: input.verifiedOutcome,
           ...(input.outcomeKind === undefined ? {} : { outcomeKind: input.outcomeKind }),
         })
+      },
+      /**
+       * R27: the RULE-VERIFIED shadow channel. The outcome is computed from the R26
+       * synthesized-rule invariant over the declared shape, never from a caller boolean.
+       */
+      recordRuleVerifiedOutcome: input => {
+        const directory = join(dirname(config.stateFile ?? ''), 'shadow')
+        const path = shadowLedgerPath(directory, input.workspaceKey, input.rootSessionId)
+        const shape = {
+          outputSchema: input.outputSchema as never,
+          ...(input.inputSchema === undefined ? {} : { inputSchema: input.inputSchema as never }),
+          ...(input.perItem === true ? { perItem: true } : {}),
+        }
+        return recordRuleVerifiedOutcome({
+          path,
+          band: input.band,
+          prediction: input.prediction,
+          input: input.input,
+          output: input.output,
+          shape,
+          validate: input.validate as never,
+        })
+      },
+      validateSchema: (schema, value) => {
+        try {
+          const validate = new Ajv({ strict: false }).compile(schema as object)
+          return validate(value) === true
+        } catch {
+          return false
+        }
       },
       // F3: the authoring surface reports a failure WITHOUT the error object, so the
       // bounded fallback is recorded; the two index catches pass the derived class.

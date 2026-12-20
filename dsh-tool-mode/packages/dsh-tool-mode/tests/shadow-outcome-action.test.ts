@@ -108,3 +108,45 @@ describe('R27 caller-reported shadow outcome action', () => {
     assert.equal(ledgerFiles(stateFile).length, 2, 'a different root session has its own ledger file')
   })
 })
+
+describe('R27 rule-verified shadow outcome action (machine-check channel)', () => {
+  it('records a rule-verified row through the real tool: the R26 invariant computes the outcome', async () => {
+    const { ctx, stateFile } = await mount()
+    const result = await execute(ctx, {
+      action: 'record-rule-verified-outcome',
+      band: 'extraction:in-scope',
+      prediction: 'counts-a',
+      artifactOutput: { counts: { a: 2, b: 1 }, total: 3 },
+      outputSchema: {
+        type: 'object', required: ['counts', 'total'],
+        properties: { counts: { type: 'object' }, total: { type: 'integer' } },
+      },
+      input: {},
+    }, { id: 'session-shadow-rule-1' })
+    assert.equal(result.isError, false, JSON.stringify(result))
+    const value = result.value as Record<string, unknown>
+    assert.equal(value['recorded'], true)
+    assert.equal(value['ruleVerified'], true)
+    assert.equal(value['rule'], 'counts_total')
+    assert.equal(value['verifiedOutcome'], true)
+    const rows = rowsOf(stateFile)
+    assert.equal(rows[0]?.['outcomeKind'], 'rule-verified')
+    assert.equal(rows[0]?.['verifiedOutcome'], true)
+    assert.equal(rows[0]?.['invariant'], 'counts_total')
+  })
+
+  it('refuses when no R26 invariant resolves for the declared shape (no caller boolean is accepted)', async () => {
+    const { ctx } = await mount()
+    const result = await execute(ctx, {
+      action: 'record-rule-verified-outcome',
+      band: 'extraction:in-scope',
+      prediction: 'bare-counts',
+      artifactOutput: { counts: { a: 2, b: 1 } },
+      outputSchema: { type: 'object', required: ['counts'], properties: { counts: { type: 'object' } } },
+      input: {},
+      verifiedOutcome: true,
+    }, { id: 'session-shadow-rule-2' })
+    assert.equal(result.isError, true)
+    assert.match(JSON.stringify(result), /SHADOW_RULE_UNVERIFIED|no R26 synthesized-rule invariant|rule-verified/i)
+  })
+})

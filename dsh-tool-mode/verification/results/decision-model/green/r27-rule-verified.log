@@ -1,0 +1,47 @@
+▶ shadow ledger
+  ✔ bands are the fixed R23 family x R20 scope taxonomy; unknown members yield no band (0.274042ms)
+  ✔ appends rows only with a verified outcome and a known band, always shadow:true (0.480708ms)
+  ✔ a missing or corrupt ledger disables shadow and never throws (1.023542ms)
+  ✔ is bounded at 2000 rows and evicts the oldest (7.544167ms)
+  ✔ the file key is deterministic per workspace+root session and scope-isolated (0.388958ms)
+✔ shadow ledger (10.177417ms)
+▶ per-band graduation
+  ✔ needs BOTH >=100 rule-verified samples and a reviewed threshold (99 vs 100) (0.522333ms)
+  ✔ caller-reported outcomes are labelled but never the accuracy denominator and cannot graduate (0.375208ms)
+  ✔ graduates per band independently and deterministically (0.52925ms)
+  ✔ the committed PROPOSED threshold config BLOCKS graduation with a named code (no default) (0.171125ms)
+  ✔ an unreadable, unreviewed or invalid threshold config is BLOCKED, never a default (0.678958ms)
+✔ per-band graduation (2.391875ms)
+▶ R27 caller-reported shadow outcome recording
+  ✔ creates the version-1 ledger on the first row and labels it caller-reported (0.3605ms)
+  ✔ appends multiple rows and keeps the caller-reported label (0.413167ms)
+  ✔ refuses an unknown band, an empty prediction, and a rule-verified claim (0.165167ms)
+  ✔ refuses a corrupt ledger and leaves its bytes untouched (0.222208ms)
+✔ R27 caller-reported shadow outcome recording (1.21325ms)
+▶ R27 caller-reported shadow outcome action
+  ✔ records a caller-reported row in the per-scope ledger under <stateFile>/shadow (57.017083ms)
+  ✔ refuses without a caller identity/session scope (16.45575ms)
+  ✔ refuses a rule-verified claim and an unknown band (16.516459ms)
+  ✔ uses a deterministic per-scope path: same scope appends, a different scope gets its own file (19.04175ms)
+✔ R27 caller-reported shadow outcome action (109.538709ms)
+▶ R27 rule-verified shadow outcome action (machine-check channel)
+  ✔ records a rule-verified row through the real tool: the R26 invariant computes the outcome (16.3495ms)
+  ✔ refuses when no R26 invariant resolves for the declared shape (no caller boolean is accepted) (15.737375ms)
+✔ R27 rule-verified shadow outcome action (machine-check channel) (32.202833ms)
+▶ R27 rule-verified shadow outcome channel
+  ✔ a passing synthesized rule records a rule-verified true outcome computed by the host (2.036209ms)
+  ✔ a failing machine check is still a rule-verified outcome (verifiedOutcome false), not a caller claim (0.334875ms)
+  ✔ refuses with SHADOW_RULE_UNVERIFIED when no synthesized-rule invariant resolves (0.403958ms)
+  ✔ uses the declared output schema shape (schema_valid) and the injected validator (0.196833ms)
+  ✔ refuses a corrupt ledger without overwriting its bytes (0.212666ms)
+  ✔ a rule-verified outcome supersedes an earlier caller-reported mark for the same band + prediction (0.381875ms)
+  ✔ rule-verified rows alone meet the graduation floor; caller-reported rows never count (14.789625ms)
+✔ R27 rule-verified shadow outcome channel (18.84875ms)
+ℹ tests 27
+ℹ suites 6
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 399.954625
