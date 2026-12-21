@@ -15,7 +15,7 @@
               "file": "decoder.webgpu.onnx",
               "bytes": 24472430,
               "source": "https://huggingface.co/desert-ant-labs/voz/resolve/ed1294271423bbaede51aaef56a70ff44ee620b1/web/decoder.webgpu.onnx",
-              "digest": "c07e489aac6f5623ef418ede8bcee2bad14c59fd74f746d26ffa0fde3cadc2cb",
+              "digest": "e80bef7b3b1984cb6f11fd057b2dc1f1af8db6aecadbce8c00a6e705ac349cad",
               "executable": false
             },
             {
