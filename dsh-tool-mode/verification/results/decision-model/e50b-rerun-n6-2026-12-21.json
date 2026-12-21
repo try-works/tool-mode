@@ -1,0 +1,116 @@
+{
+  "id": "E50b-rerun-n6-2026-12-21",
+  "at": "2026-12-21",
+  "experiment": "E50b rerank adoption, re-run at n=6 per arm (single arm)",
+  "promptFile": "tool-mode-internal/research/artifacts/workflow-learning/E50b-prompt.txt (unchanged)",
+  "host": "temp DSH 3100 (dsh-built 0.3.0-rc.2), profile toolmode-test, Qwen4 35B A3B (oMLX)",
+  "setup": "extension-minilm-rerank 1.0.0 installed (onnxruntime-node pinned 1.30.0; depth 12; trustedPrebuilt onnxruntime-node@1.30.0, onnxruntime-common@1.30.0), assets prepared (text-backbone), readiness prepared-cold",
+  "truth": [
+    "d01",
+    "d02",
+    "d03",
+    "d07",
+    "d11"
+  ],
+  "n": 6,
+  "runs": [
+    {
+      "sessionId": "session-c40ca884-913c-49f2-ab2b-59e329d731ad",
+      "mtime": "2026-12-21T00:52:55.054Z",
+      "calledTextRerank": true,
+      "top5": [
+        "d01",
+        "d07",
+        "d03",
+        "d02",
+        "d11"
+      ],
+      "correct": true,
+      "tools": [
+        "text_rerank"
+      ]
+    },
+    {
+      "sessionId": "session-a17efcc3-cd63-4d3d-b2f5-a9ffb1ca69b8",
+      "mtime": "2026-12-21T00:54:15.444Z",
+      "calledTextRerank": true,
+      "top5": [
+        "d01",
+        "d07",
+        "d03",
+        "d02",
+        "d11"
+      ],
+      "correct": true,
+      "tools": [
+        "text_rerank"
+      ]
+    },
+    {
+      "sessionId": "session-9e03f541-aad7-42b5-8c0a-25ccb6368909",
+      "mtime": "2026-12-21T00:55:00.868Z",
+      "calledTextRerank": false,
+      "top5": [
+        "d01",
+        "d07",
+        "d11",
+        "d03",
+        "d02"
+      ],
+      "correct": true,
+      "tools": []
+    },
+    {
+      "sessionId": "session-36b2692c-dd09-498c-a66c-71e359941511",
+      "mtime": "2026-12-21T00:55:53.368Z",
+      "calledTextRerank": true,
+      "top5": [
+        "d01",
+        "d07",
+        "d03",
+        "d02",
+        "d11"
+      ],
+      "correct": true,
+      "tools": [
+        "text_rerank"
+      ]
+    },
+    {
+      "sessionId": "session-13da5575-f959-4784-a31f-4fafc16a7b75",
+      "mtime": "2026-12-21T00:57:05.951Z",
+      "calledTextRerank": false,
+      "top5": [
+        "d01",
+        "d07",
+        "d11",
+        "d03",
+        "d02"
+      ],
+      "correct": true,
+      "tools": []
+    },
+    {
+      "sessionId": "session-f05c91f4-2fd1-4ce7-8588-3b313c281a4d",
+      "mtime": "2026-12-21T00:57:42.022Z",
+      "calledTextRerank": false,
+      "top5": [
+        "d01",
+        "d07",
+        "d11",
+        "d03",
+        "d02"
+      ],
+      "correct": true,
+      "tools": []
+    }
+  ],
+  "adoption": "3/6",
+  "correctness": "6/6 (top-5 set equals truth)",
+  "excluded": {
+    "sessionId": "session-6c7779bb-fd5a-4f94-9bfa-270d819a4287",
+    "reason": "pre-prepare run: text_rerank errored (text-backbone asset group not prepared); state changed afterwards"
+  },
+  "verdict": "E50b adoption 3/6 (was withheld at n=2); correctness 6/6. Even without the tool the solver returns the correct top-5 set (the task is easy for it).",
+  "timing": "README: wall time/steps/calls only — per-run wall clocks are in the session records"
+}
