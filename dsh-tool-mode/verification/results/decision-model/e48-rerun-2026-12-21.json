@@ -188,5 +188,41 @@
     "all_18of20": true,
     "all_total_60": true
   },
-  "armB": "pending"
+  "armB": [
+    {
+      "sessionId": "035e9d49",
+      "called": true,
+      "keys": 20,
+      "three": 20,
+      "total": 60,
+      "counts": {
+        "ar": 3,
+        "cs": 3,
+        "de": 3,
+        "el": 3,
+        "es": 3,
+        "et": 3,
+        "fi": 3,
+        "hu": 3,
+        "it": 3,
+        "ja": 3,
+        "lt": 3,
+        "lv": 3,
+        "nl": 3,
+        "pl": 3,
+        "pt": 3,
+        "ro": 3,
+        "sv": 3,
+        "tr": 3,
+        "vi": 3,
+        "zh": 3
+      }
+    }
+  ],
+  "armB_summary": {
+    "n_valid": 1,
+    "valid_scores": [
+      20
+    ]
+  }
 }
