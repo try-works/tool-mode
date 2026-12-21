@@ -11,6 +11,7 @@
 /* oxlint-disable anti-slop/require-safety-comment-for-type-assertion, anti-slop/no-chained-type-assertions, anti-slop/no-conditional-empty-object-spread, anti-slop/no-shape-in-symbol-names, anti-slop/no-unknown-parameters, anti-slop/no-unsafe-dictionary-type, anti-slop/no-runtime-typeof -- SAFETY: this is the model-management JSON/registry boundary; untrusted stored JSON is validated, then registry values are cast at the DSH seam. */
 
 import { dirname, resolve } from 'node:path'
+import { toolSchemas } from './tools-registry-compat.ts'
 import type { Context } from '@deepseek-ai/cordis'
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import type { LifecycleAuditEvent } from '@try-works/tool-mode-extension-sdk'
@@ -253,7 +254,7 @@ export function createModelToolsControl(deps: ModelToolsDeps) {
      * Read once per execute so one row cannot disagree with another about what is
      * registered at this instant.
      */
-    const publishedToolNames = new Set(ctx.tools.schemas().map(schema => schema.name))
+    const publishedToolNames = new Set(toolSchemas(ctx).map(schema => schema.name))
     const snapshot = async (items: readonly ResolvedModel[]) => Promise.all(items.map(async item => {
       const record = installed.get(item.entry.id)
       /**
@@ -334,7 +335,7 @@ export function createModelToolsControl(deps: ModelToolsDeps) {
        * the control tool the agent already has keeps the surface reachable without adding a
        * second way in.
        */
-      const registered = ctx.tools.schemas().map(schema => schema.name).sort()
+      const registered = toolSchemas(ctx).map(schema => schema.name).sort()
       const exported = mcpHost.listTools().map(tool => tool.name).sort()
       const exportedSet = new Set(exported)
       const withheldTools = registered.filter(name => !exportedSet.has(name))

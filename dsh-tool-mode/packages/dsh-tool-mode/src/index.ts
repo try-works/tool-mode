@@ -14,6 +14,7 @@
  */
 
 import type { Context } from '@deepseek-ai/cordis'
+import { toolSchemas } from './tools-registry-compat.ts'
 import z from '@deepseek-ai/schemastery'
 import { defineTool, type ParameterSchemaSpec, type ValueSchemaSpec } from '@deepseek-ai/dsh-tools'
 // Type-only: resolves the required ctx.skills service declaration. The skill
@@ -1849,7 +1850,7 @@ export async function apply(ctx: Context, config: Config = {}): Promise<void> {
   const readToolSources = async (): Promise<readonly ToolSourceRow[]> => {
     const describe = await extensionsService.describeFast()
     const owned = pluginOwnedToolNames()
-    return ctx.tools.schemas().map((tool) => {
+    return toolSchemas(ctx).map((tool) => {
       const resolved = resolveToolOwner(tool.name, describe.extensions)
       const owner = resolved.kind === 'unknown' && owned.has(tool.name)
         ? { owner: TOOL_MODE_OWNER, kind: 'tool-mode' as const, origin: 'tool-mode' as const }
@@ -1902,7 +1903,7 @@ export async function apply(ctx: Context, config: Config = {}): Promise<void> {
       const report = await readUsageReport({ range: '30d' }, { backfill: false })
       return {
         tools: buildToolInventory({
-          registry: ctx.tools.schemas(),
+          registry: toolSchemas(ctx),
           extensions: describe.extensions,
           usage: report.tools,
           mcpExposed: mcpHost.listTools().map(tool => tool.name),
@@ -2006,7 +2007,7 @@ export async function apply(ctx: Context, config: Config = {}): Promise<void> {
   const disabledSkills = parseDisabledSkills(config.skills?.disabled, process.env['DSH_TOOL_MODE_DISABLE_SKILLS'])
   const confidentialTools = new Set(config.confidentialTools ?? [])
   const { resolve: bindingPreflight, bindable: bindableName } = createBindingResolver({
-    toolNames: () => ctx.tools.schemas().map(schema => schema.name),
+    toolNames: () => toolSchemas(ctx).map(schema => schema.name),
     toolExists: name => ctx.tools.get(name) !== undefined,
     confidential: () => confidentialTools,
     externalGrant: () => externalGrantContext.current(),
@@ -3617,10 +3618,10 @@ export async function apply(ctx: Context, config: Config = {}): Promise<void> {
     // An EXTERNAL caller keeps its transport-derived grant (SEC-04) and never inherits
     // this.
     grant: () => externalGrantContext.current()
-      ?? [...grant.allowedTools, ...ctx.tools.schemas().map(schema => schema.name), ...authoredToolNames],
+      ?? [...grant.allowedTools, ...toolSchemas(ctx).map(schema => schema.name), ...authoredToolNames],
     // Read at RUN time, not once: extension restore registers tools after this closure
     // is created, and a program must see the live registry, not a stale snapshot.
-    visible: () => ctx.tools.schemas().map(schema => schema.name),
+    visible: () => toolSchemas(ctx).map(schema => schema.name),
     confidential: () => [...confidentialTools],
     resolve: name => async (args: Record<string, unknown>) => {      // A binding dispatches through the SAME registry pipeline a native call uses
       // (ARCH-01), so a program cannot reach a tool the registry would refuse.
@@ -4451,7 +4452,7 @@ export async function apply(ctx: Context, config: Config = {}): Promise<void> {
        * the digest is used even when inappropriate, so a capability index must not compete).
        */
       const registeredToolNames = (): Set<string> =>
-        new Set(ctx.tools.schemas().map(schema => schema.name))
+        new Set(toolSchemas(ctx).map(schema => schema.name))
       const callableCatalogModels = (names: Set<string>): OnDeviceCatalogModel[] => {
         const models: OnDeviceCatalogModel[] = []
         for (const item of resolved) {
@@ -4648,7 +4649,7 @@ export async function apply(ctx: Context, config: Config = {}): Promise<void> {
       // tool resolves the caller's scope at call time. Re-registering would churn
       // the registry and break a program that already holds the binding.
       if (workflowDisposers.has(toolName)) return true
-      if (ctx.tools.schemas().some(schema => schema.name === toolName)) {
+      if (toolSchemas(ctx).some(schema => schema.name === toolName)) {
         ctx.logger.warn('model-tools: workflow ' + workflow.name + ' was not registered: a tool with that name already exists')
         return false
       }
@@ -4744,7 +4745,7 @@ export async function apply(ctx: Context, config: Config = {}): Promise<void> {
         const storedName = workflow.name
         const aliasName = storedName !== toolName
           && /^[A-Za-z_$][A-Za-z0-9_$]{0,253}$/.test(storedName)
-          && !ctx.tools.schemas().some(schema => schema.name === storedName)
+          && !toolSchemas(ctx).some(schema => schema.name === storedName)
           ? storedName
           : undefined
         // Same definition under the alias; only the advertised name differs. A collision
@@ -4814,7 +4815,7 @@ export async function apply(ctx: Context, config: Config = {}): Promise<void> {
        * chosen verb instead of permanently blocked by the alias.
        */
       releaseWorkflowAlias(definition.name)
-      if (ctx.tools.schemas().some(schema => schema.name === definition.name)) {
+      if (toolSchemas(ctx).some(schema => schema.name === definition.name)) {
         ctx.logger.warn(
           'model-tools: authored tool ' + definition.name + ' was not registered: a tool with that name already exists',
         )
@@ -5894,13 +5895,13 @@ export async function apply(ctx: Context, config: Config = {}): Promise<void> {
            */
           let planningSnapshot: ToolSchemaSnapshot | undefined
           const planningLiveLeaf = (): ReadonlySet<string> => filterPlanningLiveTools(
-            ctx.tools.schemas().map(schema => schema.name),
+            toolSchemas(ctx).map(schema => schema.name),
             PLANNING_EXCLUDED_TOOLS,
             externalGrantContext.current(),
           )
           const capturePlanningSnapshot = (): ToolSchemaSnapshot => {
             planningSnapshot ??= captureToolSchemaSnapshot(
-              ctx.tools.schemas() as unknown as readonly RegistryToolSchema[],
+              toolSchemas(ctx) as unknown as readonly RegistryToolSchema[],
               {
                 generation: extensionLifecycle?.generation ?? host.activationGeneration,
                 excluded: PLANNING_EXCLUDED_TOOLS,

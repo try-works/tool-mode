@@ -62,7 +62,7 @@ export interface OnDeviceCatalogModel {
 
 /** The live facts the index is rendered from. */
 export interface OnDeviceCapabilityInput {
-  /** Every tool name registered for this caller RIGHT NOW (`ctx.tools.schemas()`). */
+  /** Every tool name registered for this caller RIGHT NOW (`toolSchemas(ctx)`). */
   readonly registeredTools: readonly string[]
   /** Installed catalog models whose published tool is registered. */
   readonly catalogModels?: readonly OnDeviceCatalogModel[]

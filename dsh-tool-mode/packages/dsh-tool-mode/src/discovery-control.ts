@@ -12,6 +12,7 @@
 /* oxlint-disable anti-slop/require-safety-comment-for-type-assertion, anti-slop/no-chained-type-assertions, anti-slop/no-conditional-empty-object-spread, anti-slop/no-known-value-widening, anti-slop/no-shape-in-symbol-names, anti-slop/no-unknown-parameters, anti-slop/no-unknown-returns, anti-slop/no-unsafe-dictionary-type, anti-slop/no-runtime-typeof -- SAFETY: this is the registry/catalog discovery boundary; entries are validated by the catalog/registry types and then cast at the DSH tool seam. */
 
 import type { Context } from '@deepseek-ai/cordis'
+import { toolSchemas } from './tools-registry-compat.ts'
 import { defineTool, type ParameterSchemaSpec } from '@deepseek-ai/dsh-tools'
 import { STANDARD_CONTRACTS } from '@try-works/tool-mode-contracts'
 import { modelOperations } from './catalog.ts'
@@ -185,13 +186,13 @@ export function registerDiscoveryControlTools(deps: DiscoveryControlDeps): void 
    * deciding whether a describe call is worth making needs this one bit.
    */
   const schemaAvailableFor = (name: string): boolean => {
-    const parameters = ctx.tools.schemas().find(schema => schema.name === name)?.parameters
+    const parameters = toolSchemas(ctx).find(schema => schema.name === name)?.parameters
     const output = ctx.tools.get(name)?.output.schema
     return Object.keys(parameters ?? {}).length > 0 || Object.keys(output ?? {}).length > 0
   }
   const describeOne = async (name: string, scope: BuiltScopeContext | undefined, exec: { agent?: unknown }) => {
     const { resolved, installed } = deps.view()
-    const registrySchema = ctx.tools.schemas().find(schema => schema.name === name)
+    const registrySchema = toolSchemas(ctx).find(schema => schema.name === name)
     const definition = ctx.tools.get(name)
     /**
      * R8: an authored row carries facts the registry schema cannot — the verifiability
@@ -371,7 +372,7 @@ export function registerDiscoveryControlTools(deps: DiscoveryControlDeps): void 
        * \`tools\`; every other catalog row is explained in \`unavailable\` with the same
        * state and reason \`model_tools\` publishes.
        */
-      const registered = new Set(ctx.tools.schemas().map(schema => schema.name))
+      const registered = new Set(toolSchemas(ctx).map(schema => schema.name))
       const tools = []
       const unavailable = []
       for (const item of resolved) {
@@ -465,7 +466,7 @@ export function registerDiscoveryControlTools(deps: DiscoveryControlDeps): void 
         ...ownedExtensionToolNames,
         ...declarativeRecipeDigests.keys(),
       ])
-      for (const schema of ctx.tools.schemas()) {
+      for (const schema of toolSchemas(ctx)) {
         if (!owned.has(schema.name)) continue
         if (listed.has(schema.name)) continue
         if (permitted !== undefined && !permitted.has(schema.name)) continue

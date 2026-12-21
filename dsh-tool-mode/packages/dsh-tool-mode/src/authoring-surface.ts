@@ -12,6 +12,7 @@
 /* oxlint-disable anti-slop/require-safety-comment-for-type-assertion, anti-slop/no-chained-type-assertions, anti-slop/no-conditional-empty-object-spread, anti-slop/no-unknown-parameters, anti-slop/no-unsafe-dictionary-type, anti-slop/no-runtime-typeof -- SAFETY: this module is the JSON/registry boundary for agent-authored artifacts: it validates untrusted stored JSON and then casts DSH registry values at the plugin seam (the same boundary the previous in-index block documented). */
 
 import type { Context } from '@deepseek-ai/cordis'
+import { toolSchemas } from './tools-registry-compat.ts'
 import type { AsyncLocalStorage } from 'node:async_hooks'
 import { defineTool, type ParameterSchemaSpec, type ValueSchemaSpec } from '@deepseek-ai/dsh-tools'
 import {
@@ -995,7 +996,7 @@ ctx.tools.register(defineTool({
       const stored = authoringStore.getTool(nameOrId, scope.context)
       // R1-A collision: a workflow's stored-name alias yields to a real authored tool.
       if (stored === undefined) releaseWorkflowAlias?.(nameOrId)
-      if (stored === undefined && !authoredToolNames.has(nameOrId) && ctx.tools.schemas().some(schema => schema.name === nameOrId)) {
+      if (stored === undefined && !authoredToolNames.has(nameOrId) && toolSchemas(ctx).some(schema => schema.name === nameOrId)) {
         throw new Error('a tool named "' + nameOrId + '" is already registered; choose another agent_* name')
       }
       const purpose = typeof request['purpose'] === 'string' ? request['purpose'] : undefined
