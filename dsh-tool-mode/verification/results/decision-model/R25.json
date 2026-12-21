@@ -37,5 +37,12 @@
     "result": "verification/results/decision-model/speech-vision-capability-inputs-2026-12-21.json",
     "status": "PARTIAL: correctness evidence (audio-en-01 exact; image-en-circle-7 partial); fresh-solver adoption NOT_RUN",
     "note": "the plan-named D:\\DEV fixtures are not on this machine; these in-repo capability-inputs carry manifest-recorded ground truth"
+  },
+  "adoption2026_12_21": {
+    "record": "verification/results/decision-model/r25-adoption-2026-12-21.json",
+    "host": "temp DSH 3100 (dsh-built 0.3.0-rc.2), profile toolmode-test, Qwen4 35B A3B (oMLX)",
+    "speech": "2/2 fresh solvers called stt_transcribe and returned the exact ground-truth transcript (en-01-16k.wav)",
+    "vision": "0/2 — the solver used its native read_image (multimodal), no describe_image/mirage_describe call",
+    "verdict": "R25 acceptance: speech PASS; vision FAIL (not in-band for the multimodal solver)"
   }
 }
