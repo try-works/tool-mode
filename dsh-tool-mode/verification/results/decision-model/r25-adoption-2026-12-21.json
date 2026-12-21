@@ -50,5 +50,28 @@
     "session-443fd3f4: stt_transcribe path rejected (outside approved roots) → added approvedRoots to the temp profile model-tools config",
     "session-85dec18c: stt_transcribe rejected 22050 Hz WAV (needs PCM16 16 kHz mono) → afconvert copy en-01-16k.wav"
   ],
-  "vision": "IN PROGRESS: first fresh vision session (session-fe48885a) called read_image (native vision read) — no mirage_describe call yet"
+  "vision": {
+    "prompt": "Describe the image: /Users/erik/Documents/deepseek-harness/capability-inputs/images/en-circle-7.png",
+    "runs": [
+      {
+        "session": "session-fe48885a-5cfb-4b97-9219-0543fdabb2e0",
+        "calls": [
+          "read_image"
+        ],
+        "mirage_called": false,
+        "answer": "CIRCLE 7, crimson circle — correct from the native image read"
+      },
+      {
+        "session": "session-a21b993b-29b5-4494-9748-2535b898151b",
+        "calls": [
+          "read_image"
+        ],
+        "mirage_called": false,
+        "answer": "completed (native read_image)"
+      }
+    ],
+    "adoption": "0/2 — the solver used its native read_image (multimodal model), no describe_image/mirage_describe call",
+    "conclusion": "vision is NOT in-band for this multimodal solver: the solver can see the image itself"
+  },
+  "verdict": "speech adoption 2/2 PASS; vision adoption 0/2 FAIL (not in-band for the multimodal solver)"
 }
