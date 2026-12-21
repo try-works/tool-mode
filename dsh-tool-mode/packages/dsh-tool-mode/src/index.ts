@@ -3630,16 +3630,44 @@ export async function apply(ctx: Context, config: Config = {}): Promise<void> {
       const callerToken = caller?.token
       // TASK-65: the nested execution is marked so the called tool's own receipt is
       // suppressed (the composition trace owns this execution's identity).
-      const result = await nestedToolExecution.run(true, () => ctx.tools.execute({
-        signal: new AbortController().signal,
-        callId: `ptc_${name}_${Date.now().toString(36)}` as never,
-        name,
-        arguments: args,
-        // SAFETY: the outer tool execution already validated this context; this
-        // only forwards the SAME agent and host token to the nested call.
-        ...callerAgent === undefined ? {} : { agent: callerAgent as never },
-        ...callerToken === undefined ? {} : { parent: callerToken as never },
-      }))
+      let result: any
+      try {
+        const callId = 'ptc_' + name + '_' + Date.now().toString(36)
+        const signal = new AbortController().signal
+        let batchFailure: unknown
+        try {
+          // 0.3.x dsh-tools: execute() takes a BATCH input { calls: [{ id, name, arguments }] }.
+          const batch: any = await nestedToolExecution.run(true, () => ctx.tools.execute({
+            calls: [{ id: callId, name, arguments: JSON.stringify(args ?? {}) }],
+            signal,
+            ...callerAgent === undefined ? {} : { agent: callerAgent as never },
+          } as never))
+          result = batch?.results?.[0]?.result
+        } catch (batchError) {
+          batchFailure = batchError
+        }
+        if (result === undefined) {
+          // 0.2.x host: execute() takes the single call itself.
+          try {
+            result = await nestedToolExecution.run(true, () => ctx.tools.execute({
+              signal,
+              callId: callId as never,
+              name,
+              arguments: args,
+              ...callerAgent === undefined ? {} : { agent: callerAgent as never },
+              ...callerToken === undefined ? {} : { parent: callerToken as never },
+            }))
+          } catch (legacyError) {
+            throw batchFailure ?? legacyError
+          }
+        }
+      } catch (error) {
+        const e = error as { message?: string; cause?: unknown }
+        const cause = e?.cause
+        const causeText = cause instanceof Error ? (cause.stack ?? cause.message) : (typeof cause === 'string' ? cause : JSON.stringify(cause))
+        throw new Error('ptc binding dispatch failed: ' + (e?.message ?? String(error)) + ' | cause: ' + String(causeText).slice(0, 1200))
+      }
+
       if (result.isError) throw new Error(result.error?.message ?? `${name} failed`)
       return result.value
     },
