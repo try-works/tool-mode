@@ -23,7 +23,7 @@
               "file": "embedding.f16",
               "bytes": 10487040,
               "source": "https://huggingface.co/desert-ant-labs/voz/resolve/ed1294271423bbaede51aaef56a70ff44ee620b1/web/embedding.f16",
-              "digest": "3173388aaf6b5b4ae292d8777940bb8fb5c7c02e30adf708b9dde4d909c2000f",
+              "digest": "07163e5f6f8a68f9ffeed7a8ff770c68098c2db216232321912188bd614b9a72",
               "executable": false
             },
             {
@@ -31,7 +31,7 @@
               "file": "encoder.onnx",
               "bytes": 813056,
               "source": "https://huggingface.co/desert-ant-labs/voz/resolve/ed1294271423bbaede51aaef56a70ff44ee620b1/web/encoder.onnx",
-              "digest": "6c0df35dea7cb88617f81412ebb752a0c5864c5421c97a250733a8f5e0453252",
+              "digest": "ac316927d8b4d726932ea876617447847a57e35b2053db6b42db6868a91f8f05",
               "executable": false
             },
             {
@@ -39,7 +39,7 @@
               "file": "encoder.onnx.data",
               "bytes": 348981248,
               "source": "https://huggingface.co/desert-ant-labs/voz/resolve/ed1294271423bbaede51aaef56a70ff44ee620b1/web/encoder.onnx.data",
-              "digest": "323282eb1c182d24af086e3818029b763d001bf18b31c8e4b2542e8d553b8eab",
+              "digest": "3338df284d31ba23e94ef8f0c397e7fa69a36dc634b4569a4739f94d72a38228",
               "executable": false
             },
             {
