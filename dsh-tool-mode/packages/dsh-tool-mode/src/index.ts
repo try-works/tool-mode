@@ -33,6 +33,7 @@ import { createContributionRegistrar, type RegistrableTool } from './extension-r
 import { createInvocationAuthority, resolveApprovedRoots } from './authority.ts'
 import { createExternalGrantContext, createProgramRunner, TOOL_MODE_RUN_CONTRACT, PTC_SERVICE, type RunReport } from './tool-mode-run.ts'
 import {
+  authoredToolDescription,
   agentToolContract,
   DEFAULT_DRAFT_TTL_MS,
   createAgentAuthoringStore,
@@ -4865,7 +4866,7 @@ export async function apply(ctx: Context, config: Config = {}): Promise<void> {
       try {
         const dispose = ctx.tools.register(defineTool({
           name: definition.name,
-          description: definition.description,
+          description: authoredToolDescription(definition),
           parameters,
           output: {
             // The authored contract accepts any JSON root: a program returns its value

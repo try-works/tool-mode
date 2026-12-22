@@ -14,7 +14,7 @@ import { after, describe, it } from 'node:test'
 import { join } from 'node:path'
 
 import { buildDirectiveDigest } from '../src/library-digest.ts'
-import { createAgentAuthoringStore } from '../src/agent-authoring.ts'
+import { authoredToolDescription, createAgentAuthoringStore } from '../src/agent-authoring.ts'
 import { callTool, cleanup, mountPluginWithTongue, resultText, tempDir } from './helpers.ts'
 
 after(async () => { await cleanup() })
@@ -93,5 +93,57 @@ describe('artifact-specific verification', () => {
     assert.match(text, /agent_verified/)
     assert.match(text, /Verify: Fails on short 3-record language blocks/)
     assert.doesNotMatch(text, /Verify its output on edge cases/)
+  })
+
+  it('authoredToolDescription appends a labelled verification note only when present', () => {
+    assert.equal(
+      authoredToolDescription({ description: 'Count languages.', verification: 'Fails on short blocks; verify against the index.' }),
+      'Count languages.\n\nVerification: Fails on short blocks; verify against the index.',
+    )
+    assert.equal(authoredToolDescription({ description: 'Count languages.' }), 'Count languages.')
+    assert.equal(authoredToolDescription({ description: 'Count languages.', verification: '   ' }), 'Count languages.')
+    assert.equal(
+      authoredToolDescription({ description: 'Count languages.', verification: '  Check negatives.  ' }),
+      'Count languages.\n\nVerification: Check negatives.',
+    )
+  })
+
+  it('registers an authored tool whose model-facing description carries its verification note', async () => {
+    const ctx = await mountPluginWithTongue()
+    const defined = await callTool(ctx, 'tool_mode_tools', {
+      action: 'define',
+      name: 'agent_verif_desc',
+      description: 'Count languages.',
+      verification: 'Fails on short 3-record language blocks; verify counts against the index.',
+      inputSchema: { type: 'object', properties: { texts: { type: 'array', items: { type: 'string' } } } },
+      program: 'return { total: input.texts.length }',
+      tools: [],
+      scope: 'workspace',
+    })
+    assert.equal(defined.isError, false, resultText(defined))
+    const plain = await callTool(ctx, 'tool_mode_tools', {
+      action: 'define',
+      name: 'agent_plain_desc',
+      description: 'Plain helper.',
+      inputSchema: { type: 'object', properties: {} },
+      program: 'return { ok: true }',
+      tools: [],
+      scope: 'workspace',
+    })
+    assert.equal(plain.isError, false, resultText(plain))
+    const schemas = ctx.tools.schemas() as { name: string; description?: string }[]
+    const verifiedSchema = schemas.find(schema => schema.name === 'agent_verif_desc')
+    const plainSchema = schemas.find(schema => schema.name === 'agent_plain_desc')
+    assert.ok(verifiedSchema)
+    assert.ok(plainSchema)
+    assert.equal(
+      verifiedSchema.description,
+      'Count languages.\n\nVerification: Fails on short 3-record language blocks; verify counts against the index.',
+    )
+    assert.equal(plainSchema.description, 'Plain helper.')
+    const got = await callTool(ctx, 'tool_mode_tools', { action: 'get', name: 'agent_verif_desc' })
+    assert.equal(got.isError, false, resultText(got))
+    const fetched = JSON.parse(resultText(got)) as { tool?: { description?: string } }
+    assert.equal(fetched.tool?.description, 'Count languages.')
   })
 })

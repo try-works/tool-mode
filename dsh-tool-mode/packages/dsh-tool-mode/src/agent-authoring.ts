@@ -915,6 +915,22 @@ function normalizeVerification(value: string | undefined): string | undefined {
 }
 
 /**
+ * Model-facing description for a registered authored tool.
+ *
+ * Returns the plain stored description when no non-blank verification note was authored;
+ * otherwise appends the trimmed note under a plain label so the calling model sees it
+ * beside the description, not only in the library digest. The stored definition is unchanged.
+ */
+export function authoredToolDescription(
+  definition: Pick<AgentToolDefinition, 'description' | 'verification'>,
+): string {
+  const verification = normalizeVerification(definition.verification)
+  return verification === undefined
+    ? definition.description
+    : definition.description + '\n\nVerification: ' + verification
+}
+
+/**
  * Validate an OPTIONAL R8 verifiability claim.
  *
  * Unlike purpose/verification this is a CLOSED vocabulary: a caller that passes anything else
