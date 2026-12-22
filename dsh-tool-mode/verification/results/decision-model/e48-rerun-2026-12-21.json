@@ -217,12 +217,161 @@
         "vi": 3,
         "zh": 3
       }
+    },
+    {
+      "sessionId": "ad3a3581",
+      "called": true,
+      "keys": 20,
+      "three": 20,
+      "total": 60,
+      "counts": {
+        "pl": 3,
+        "el": 3,
+        "it": 3,
+        "hu": 3,
+        "ar": 3,
+        "sv": 3,
+        "lt": 3,
+        "de": 3,
+        "vi": 3,
+        "nl": 3,
+        "ja": 3,
+        "tr": 3,
+        "et": 3,
+        "fi": 3,
+        "ro": 3,
+        "lv": 3,
+        "es": 3,
+        "pt": 3,
+        "zh": 3,
+        "cs": 3
+      }
+    },
+    {
+      "sessionId": "9e9ad163",
+      "called": true,
+      "keys": 20,
+      "three": 20,
+      "total": 60,
+      "counts": {
+        "ar": 3,
+        "cs": 3,
+        "de": 3,
+        "el": 3,
+        "es": 3,
+        "et": 3,
+        "fi": 3,
+        "hu": 3,
+        "it": 3,
+        "ja": 3,
+        "lv": 3,
+        "lt": 3,
+        "nl": 3,
+        "pl": 3,
+        "pt": 3,
+        "ro": 3,
+        "sv": 3,
+        "tr": 3,
+        "vi": 3,
+        "zh": 3
+      }
+    },
+    {
+      "sessionId": "720372f4",
+      "called": true,
+      "keys": 20,
+      "three": 20,
+      "total": 60,
+      "counts": {
+        "pl": 3,
+        "el": 3,
+        "it": 3,
+        "hu": 3,
+        "ar": 3,
+        "sv": 3,
+        "lt": 3,
+        "de": 3,
+        "vi": 3,
+        "nl": 3,
+        "ja": 3,
+        "et": 3,
+        "tr": 3,
+        "fi": 3,
+        "cs": 3,
+        "ro": 3,
+        "pt": 3,
+        "es": 3,
+        "zh": 3,
+        "lv": 3
+      }
+    },
+    {
+      "sessionId": "8ef31e29",
+      "called": true,
+      "keys": 20,
+      "three": 20,
+      "total": 60,
+      "counts": {
+        "pl": 3,
+        "el": 3,
+        "it": 3,
+        "hu": 3,
+        "ar": 3,
+        "sv": 3,
+        "lt": 3,
+        "de": 3,
+        "vi": 3,
+        "nl": 3,
+        "ja": 3,
+        "tr": 3,
+        "et": 3,
+        "es": 3,
+        "fi": 3,
+        "ro": 3,
+        "pt": 3,
+        "zh": 3,
+        "cs": 3,
+        "lv": 3
+      }
+    },
+    {
+      "sessionId": "ff8656db",
+      "called": true,
+      "keys": 20,
+      "three": 20,
+      "total": 60,
+      "counts": {
+        "ar": 3,
+        "cs": 3,
+        "de": 3,
+        "el": 3,
+        "es": 3,
+        "et": 3,
+        "fi": 3,
+        "hu": 3,
+        "it": 3,
+        "ja": 3,
+        "lt": 3,
+        "lv": 3,
+        "nl": 3,
+        "pl": 3,
+        "pt": 3,
+        "ro": 3,
+        "sv": 3,
+        "tr": 3,
+        "vi": 3,
+        "zh": 3
+      }
     }
   ],
   "armB_summary": {
-    "n_valid": 1,
-    "valid_scores": [
-      20
-    ]
+    "n": 6,
+    "all_20of20": true,
+    "all_total_60": true
+  },
+  "summary": {
+    "armA": "6/6 at 18/20 (es 4 / pt 2)",
+    "armB": "6/6 at 20/20",
+    "note": "valid runs only; failed/aborted sessions excluded and not counted in n"
   }
 }
